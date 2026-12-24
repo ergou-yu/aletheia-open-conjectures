@@ -1,0 +1,10 @@
+# Preserve exact byte streams for SHA-256 audited dossiers and JSON bundles across Windows/Linux/macOS
+bundles/*.json -text
+conjectures/**/*.tex -text
+conjectures/**/*.pdf binary
+*.sha256 text eol=lf
+*.lean text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.toml text eol=lf

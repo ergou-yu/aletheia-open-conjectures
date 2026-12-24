@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-941-r1：素数宽度常行 k-行列式装饰带数阵与实分圆范数-1 Thue 方程一致无解猜想},
+  pdfauthor={Aletheia Conjecture Discovery Pipeline}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-941-r1} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-12-24}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-941-r1}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 素数宽度常行 $k$-行列式装饰带数阵与实分圆范数-$1$ Thue 方程一致无解猜想}\\[0.5em]
+  {\small\color{slate} 纯数学开放猜想完整中文描述 \quad$\cdot$\quad 数论、丢番图方程与代数射影组合（\texttt{math.NT / math.CO}）\quad$\cdot$\quad 2026-12-24}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与核对说明：}本猜想产出于 Aletheia 2026 圣诞发现周期（档案包 \texttt{artifacts/discoveries/christmas\_2026\_sumac\_discovery\_20261224.json}，CLI \texttt{bundle-audit} 校验通过）。经同厂商双隔离红蓝对抗审查（\texttt{cross\_provider\_verified=False}，红队 \texttt{94491796}、蓝队 \texttt{5b73f6de}），反通胀共识估值 \textbf{10/12}（$V_1=V_2=V_3=V_5=2,\, V_4=V_6=1$，Zone B \texttt{SERIOUS\_CONJECTURE}，0 项阻断异议，诚实封顶于 \texttt{PROGRAM\_ANCHOR} 之下）。全部奇数宽度 $w\ge 5$ 与合数 $w+1$ 已由红蓝双方独立完全证明并严格剥离至 \texttt{proved\_theorems}（\texttt{CRF2} 规范）。保持诚实边界：\texttt{machine\_verified=False}、\texttt{release\_eligible=False}。
+\end{statusbox}
+
+\section{精确数学定义与背景}
+
+经典 Conway--Coxeter 装饰带数阵（frieze pattern）要求在上下两行全 $1$ 边界之间填入 $w$ 行正整数，使每个 $2\times 2$ 菱形 $\begin{smallmatrix} & b & \\ a & & d \\ & c & \end{smallmatrix}$ 满足 $ad - bc = 1$。将局部行列式推广为任意正整数常数 $k \ge 1$，称上下边界行恒为 $1$、中间有 $w$ 行正整数且每个菱形满足 $ad - bc = k$ 的数阵为\textbf{宽度 $w$ 的正整数 $k$-装饰带数阵}。若每一行均为常数，即形如 $(1, u_1, u_2, \dots, u_w, 1)$ 且对所有 $1\le r\le w$ 满足
+\[
+u_r^2 - u_{r-1}u_{r+1} = k \qquad (u_0 = u_{w+1} = 1,\; u_r \in \ZZ_{>0},\; k \ge 1),
+\]
+则称其为\textbf{常行正整数 $k$-装饰带数阵}。
+
+对任意偶数宽度 $w = 2d$（令 $\ell = w + 1 = 2d + 1$），定义齐次切比雪夫多项式序列 $W_0(p,q)=1$、$W_1(p,q)=p-q$，满足递推 $W_{n+1}(p,q)=p W_n(p,q)-q^2 W_{n-1}(p,q)$。当 $\ell$ 为奇素数时，$W_{(\ell-1)/2}(p,q) = \Psi_\ell(p,-q)$ 恰为实分圆域 $\QQ(\cos(2\pi/\ell))$ 上代数整数 $2\cos(2\pi/\ell)$ 的齐次极小多项式，即范数型
+\[
+W_{(\ell-1)/2}(p,q) \;=\; \operatorname{Nm}_{\QQ(\cos(2\pi/\ell))/\QQ}\bigl(p + 2\cos(2\pi/\ell)\,q\bigr).
+\]
+
+\section{猜想 \texttt{CONJ-941-r1} 的精确陈述}
+
+\textbf{猜想 \texttt{CONJ-941-r1}（素数宽度常行 $k$-装饰带与实分圆范数-$1$ Thue 一致无解猜想）：}
+对任意奇素数 $\ell \ge 11$（即宽度 $w = \ell - 1 \ge 10$），不存在任何常行正整数 $k$-装饰带数阵 $(1, u_1, \dots, u_w, 1)$（$k \ge 1$）。等价地，对任意奇素数 $\ell \ge 11$，最大实分圆域范数-$1$ Thue 方程
+\[
+\operatorname{Nm}_{\QQ(\cos(2\pi/\ell))/\QQ}\bigl(p + 2\cos(2\pi/\ell)\,q\bigr) \;=\; 1
+\]
+在正性窗口
+\[
+2\cos\!\left(\frac{\pi}{\ell}\right) \;<\; \frac{p}{q} \;<\; 2
+\]
+内不存在任何互素正整数解 $(p, q)$。
+
+\section{已证明的结构边界与宽度相变对照（与开放猜想严格剥离）}
+
+本项研究首先证明了常行 $k$-装饰带数阵与切比雪夫丢番图方程的精确双射：$u_{r-1}+u_{r+1}=(p/q)u_r$（$\gcd(p,q)=1$，正性等价于 $2\cos(\pi/(w+1)) < p/q < 2$），且首行 $u_1 = N_w(p,q)/D_w(p,q)$ 满足结式 $|\operatorname{Res}(N_w,D_w)|=1$（偶 $w$）或 $2$（奇 $w$）。由此得到完整的相变全景：
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+宽度 $w$ & 对应丢番图方程 & 解的数量 & 证明/验证状态 \\
+\midrule
+$w=1, 2$ & $p\mid 2q$；$p-q=1$ & 无穷多 & 已证（线性：$k=a^2-1$，$k=a(a-1)$） \\
+$w=3$ & $p^2 - 2q^2 \in \{1, 2\}$ & 无穷多 & 已证（$\sqrt{2}$-Pell：$k=28, 1176, 41328, \dots$） \\
+$w=4$ & $p^2 - pq - q^2 = 1$ & 无穷多 & 已证（黄金比 Fibonacci-Pell：$k=27, 1536, \dots$） \\
+一切奇数 $w\ge 5$ & $V_m(p,q) \in \{1, 2\}$ & \textbf{0} & \textbf{已完全证明}（奇因子分解 + Fermat/Ljunggren 1942） \\
+一切合数奇 $w+1$ & $W_{(c-1)/2}\mid W_k = 1$ & \textbf{0} & \textbf{已完全证明}（$W_{(c-1)/2} > \sqrt{3} > 1$） \\
+$w=6$（$\ell=7$） & $p^3 - p^2 q - 2pq^2 + q^3 = 1$ & \textbf{0} & \textbf{已证明}（Baulin 1960 全部 9 组解均落于窗口外） \\
+\textbf{奇素数 $\ell=w+1\ge 11$} & \textbf{$\Psi_\ell(p,-q)=1$ 于窗口内} & \textbf{猜想为 0} & \textbf{开放猜想 \texttt{CONJ-941-r1}}（$q\le 10^4$ 及 35 项连分数 $q>10^{20}$ 均 0 解） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{核心结构障碍与计算核验摘要}
+
+\begin{enumerate}
+  \item \textbf{无局部同余障碍：}对一切奇素数 $\ell\ge 5$，均有边界平凡解 $W_{(\ell-1)/2}(2,1)=1$ 与 $|W_{(\ell-1)/2}(1,1)|=1$，排除了简单的模同余杀伤路径。
+  \item \textbf{无界单位秩障碍：}对固定奇素数 $\ell\ge 11$，Thue 定理（1909）仅保证解集有限；随着 $\ell\to\infty$，全实域 $\QQ(\cos(2\pi/\ell))$ 的单位秩 $r=(\ell-3)/2\to\infty$，Baker--Matveev 对数线性型下界随 $r$ 指数膨胀，无法直接给出跨全部素数 $\ell$ 的一致无解证明。
+  \item \textbf{精确数值核验：}蓝队精确扫描 $\ell\in\{7,11,13,17,19,23\}$ 至 $q\le 10{,}000$ 全部 0 解（极小值 $W_k$ 从 $\ell=7$ 处的 $29$ 飙升至 $\ell=23$ 处的 $5.29\times 10^{16}$）；红队对全部 22 个素数 $7\le \ell\le 97$ 计算 $2\cos(\pi/\ell)$ 的前 35 个连分数渐近分数（$q > 10^{20}$）全部 0 解。
+\end{enumerate}
+
+\section{主要原始文献}
+
+\begin{itemize}
+  \item J. H. Conway and H. S. M. Coxeter, \emph{Triangulated polygons and frieze patterns}, Math. Gaz. 57 (1973), 87--94, 175--183.
+  \item V. I. Baulin, \emph{On an indeterminate equation of the third degree with least positive discriminant}, Tul. Gos. Ped. Inst. Ucen. Zap. Fiz.-Mat. Nauk 7 (1960), 138--170.
+  \item W. Ljunggren, \emph{Zur Theorie der Gleichung $x^2+1=Dy^4$}, Avh. Norske Vid. Akad. Oslo I (1942), No. 5, 1--27.
+  \item A. Gasull, V. Ma\~nosa, and X. Xarles, \emph{Rational periodic sequences for the Lyness recurrence}, DCDS-A 32 (2012), 587--604.
+  \item A. Zabolotskii, \emph{Wild frieze patterns over the integers}, \texttt{arXiv:2609.20967} (Sep 2026).
+\end{itemize}
+
+\end{document}

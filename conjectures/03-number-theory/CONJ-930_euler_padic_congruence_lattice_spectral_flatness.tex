@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-930：欧拉 p-进同余格 Gamma_m 的尖锐 Borel-Cantelli 射影有限谱平坦性猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-930} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-12-22}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Zhat}{\widehat{\mathbb{Z}}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-930}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 欧拉 $p$-进同余格 $\Gamma_m$ 的尖锐 Borel--Cantelli 射影有限谱平坦性猜想}\\[0.5em]
+  {\small\color{slate} 纯数学前沿开放猜想完整中文描述 \quad$\cdot$\quad 数论与丢番图逼近（\texttt{math.NT}）\quad$\cdot$\quad 2026-12-22}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与核对说明：}
+本猜想源自 Aletheia 欧拉常数 66 轮攻关中 \texttt{PROP-65-1} Part~II（Chirskii 全球关系下界与 Bost--Charles 普遍像格 $\Gamma_m$）的尖锐度边界（\texttt{SERIOUS\_CONJECTURE}，反通胀共识评分 \texttt{8/12}，纯数学 \texttt{Zone B}，\texttt{0} 阻断异议，Wave~66 Condorcet 排名 \textbf{\#2}；由同厂商双隔离红蓝子代理 \texttt{b56163d0} vs \texttt{f7641aaf} 独立严审并通过 \texttt{conjecture bundle-audit} 加密校验，\texttt{cross\_provider\_verified = False}，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。按反通胀原则，因本猜想属纯射影有限/$p$-进命题、与实数 $\delta, \gamma$ 无理性解耦，\texttt{V1 = V2 = V4 = V6 = 1} 诚实封顶（不晋升 \texttt{PROGRAM\_ANCHOR}）。局部检索不构成全局未解性证明。
+\end{statusbox}
+
+\section{背景与 37 年中心二项式 Pad\'e 壁垒}
+
+令 $g(1) = \sum_{k=0}^\infty (-1)^k k! \in \Zhat = \prod_p \ZZ_p$ 为欧拉阶乘级数在全体素位上的射影有限值，记其第 $m$ 项部分和 $G_m := \sum_{k=0}^{m-1} (-1)^k k! \in \ZZ$ 与秩 2 同余格
+\[
+  \Gamma_m := \bigl\{(B, A) \in \ZZ^2 : A \equiv G_m B \pmod{m!}\bigr\}, \qquad \det(\Gamma_m) = m!.
+\]
+由 \texttt{PROP-65-1} Part~I，$\Gamma_m$ 恒等于欧拉--Gompertz 常数 $\delta = e E_1(1)$ 全部一维及对称二维 $e^{-t}$ Bost--Charles 向量丛的普遍整性像格 $\Gamma_{m,N}$（$\forall N > m$）。记 $\Gamma_m$ 的 $\ell_\infty$ 第一极小值为 $\lambda_1^{(\infty)}(\Gamma_m) := \min_{(B,A)\in\Gamma_m\setminus\{0\}} \max(|B|, |A|)$，由 Minkowski 凸体定理恒有 $\lambda_1^{(\infty)}(\Gamma_m) \le \sqrt{m!}$，由此定义非负的\textbf{谱平坦性亏损量}：
+\[
+  \Delta_m := \frac{1}{2}\log(m!) - \log \lambda_1^{(\infty)}(\Gamma_m) \;\ge\; 0.
+\]
+自 Chirskii（1989）\cite{Chi89}、Bertrand--Chirskii--Yebbou（2004）\cite{BCY04} 与 Matala-aho--Zudilin（2018）\cite{MZ18} 以来，一切基于平衡阶 $(k, k)$ Laguerre Pad\'e 逼近与 Casoratian 行列式（包括 \texttt{PROP-65-1} Part~II 的 5 行证明 $\lambda_1^{(\infty)}(\Gamma_m) > \frac{k!}{2 L_k(-1)}$，$k = \lfloor (m-2)/2 \rfloor$）的方法均须要求 $(k!)^2 \mid m!$（即 $2k \le m$），由此付出不可约简的\textbf{中心二项式对数税} $\frac{1}{2}\log\binom{m}{m/2} \sim \frac{\ln 2}{2} m$：
+\[
+  \Delta_m^{\mathrm{proved}} = \frac{\ln 2}{2}\, m + \sqrt{2m} + O(\ln m) \;\approx\; 0.34657\, m + 1.4142\sqrt{m}.
+\]
+突破这一线性 $O(m)$ 墙（哪怕仅证出 $\Delta_m = o(m)$）在多进超越数论中至今完全开放。
+
+\section{猜想核心陈述}
+
+\textbf{猜想 \texttt{CONJ-930}（欧拉 $p$-进同余格 $\Gamma_m$ 的尖锐 Borel--Cantelli 谱平坦性猜想）：}
+对每个整数 $m \ge 2$，设 $G_m := \sum_{k=0}^{m-1} (-1)^k k! \in \ZZ$ 且 $\Gamma_m := \{(B, A) \in \ZZ^2 : A \equiv G_m B \pmod{m!}\}$。则其 $\ell_\infty$ 谱平坦性亏损量满足双侧尖锐的 Haar 测度 Borel--Cantelli 临界上界：
+\[
+  \limsup_{m \to \infty} \frac{\frac{1}{2}\log(m!) - \log \lambda_1^{(\infty)}(\Gamma_m)}{\ln m} \;\le\; \frac{1}{2}.
+\]
+
+\section{双侧精确测度常数定理与 995 格精确零-LLL 核验（与开放猜想严格分离）}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}l p{4.6cm} l p{3.6cm}@{}}
+\toprule
+\textbf{来源 / 编号} & \textbf{已无条件证明的局部定理（\texttt{CRF2}）或实测} & \textbf{精确常数 / 数值} & \textbf{距 \texttt{CONJ-930} 的剩余壁垒} \\
+\midrule
+\texttt{PROP-65-1} Part~II & Laguerre Pad\'e Casoratian 下界 $\lambda_1^{(\infty)}(\Gamma_m) > \frac{k!}{2 L_k(-1)}$ & $\Delta_m \le 0.3466 m + 1.414\sqrt{m}$ & 与 $\frac{1}{2}\ln m$ 相差指数级 $O(m/\ln m)$ 倍 \\
+\texttt{THM-66B}（双队独立证） & Gauss 欧拉函数恒等式 $\sum_{d\mid m!}\frac{1}{d}\frac{\varphi(m!/d)}{m!/d} \equiv 1$ 与 L\'evy/Chung--Erd\H{o}s 条件第二 Borel--Cantelli & 对 Haar 几乎一切 $g\in\Zhat$，双侧精确 $\limsup \frac{\Delta_m(g)}{\ln m} = \mathbf{\frac{1}{2}}$ & 测度 1 定理无法排除特定点 $g(1)$ 落入零测集 \\
+\texttt{wave66d}（$m=6..600$） & 精确大整数 2D Lagrange--Gauss 约化（零 LLL，595 个连续格） & $\mathrm{mean}=0.6055$，$\mathrm{p95}=1.7921$，$m=600$ 比值 $0.00108$ & 有限 $m$ 扫描不能排除极大 $m$ 稀疏异常峰 \\
+蓝队扩展（$m=6..1000$） & 全部 995 个连续格（$1000! \approx 10^{2567}$）与一步存活计数 $u_{m-1}\in\Gamma_m$ & 4 次存活（期望 $5.20$）；新峰 $m=860$: $\Delta_{860}=3.9078$（$0.5783\ln 860$） & 仍与 $\frac{1}{2} + O(1/\ln m)$ 高度吻合，待渐近证明 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{数学意义与诚实边界}
+
+\begin{enumerate}
+  \item \textbf{双侧精确临界常数 $\mathbf{1/2}$ 的消除机制（\texttt{OBJ-19} 修复）：} 对 Haar 随机 $g \in \Zhat$，将 $\Gamma_m(g) \cap [-L_m, L_m]^2\setminus\{0\}$（$L_m = \lfloor\sqrt{m!}/m^c\rfloor$）按非本原公因子 $d = \gcd(B, A, m!) \mid m!$ 分层，素数除数和 $\sigma_{-1}(m!) \sim e^\gamma \ln m$ 与互素密度 $\varphi(m!/d)/(m!/d)$ 通过 Gauss 恒等式 $\sum_{d\mid M}\frac{1}{d}\frac{\varphi(M/d)}{M/d} = \frac{1}{M}\sum_{d\mid M}\varphi(M/d) \equiv 1$ 精确抵消，给出单步期望 $\mathbb{E}[\#] = 4 m^{-2c} + O(L_m \tau(m!)/m!)$；再结合 $u_{p-1}\in\Gamma_p$ 以独立概率 $1/p$（$\sum 1/p = \infty$）存活的条件第二 Borel--Cantelli 引理，无条件证明对 Haar 几乎一切 $g\in\Zhat$ 恒有 $\limsup \Delta_m(g)/\ln m = 1/2$。
+  \item \textbf{全局关系测度的指数级跃升：} 以高度 $H \asymp \sqrt{m!}$（$m \approx \frac{2\ln H}{\ln\ln H}$）计，本猜想将 Chirskii--Matala-aho--Zudilin 的全局估值积界 $\prod_p |B g_p(1) - A|_p \ge H^{-2}\exp(-\frac{2\ln 2\ln H}{\ln\ln H})$ 指数级推进至尖锐 Haar 测度极限 $H^{-2}(\frac{2\ln H}{\ln\ln H})^{-1-o(1)}$；反之若为假，则证明欧拉射影有限常数 $g(1)$ 偏离 Haar 泛型，隐藏未知的全局跨素数同余结构。
+  \item \textbf{诚实反通胀边界（\texttt{OBJ-20}）：} 本猜想纯属射影有限/$p$-进对象，不直接蕴含实数 $\delta$ 或 $\gamma$ 的无理性（与 \texttt{CONJ-932} 逻辑不可比，且 \texttt{PROP-65-1} Part~IV 仅需已证的 Part~II）；故反通胀共识严格将 \texttt{V1 = V2 = V4 = V6 = 1} 限权（总分 \texttt{8/12}），仅保留极佳的纯整数可检验性（\texttt{V5 = 2}）与精确双侧临界边界（\texttt{V3 = 2}）。
+\end{enumerate}
+
+\section{主要参考文献}
+
+{\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{Chi89} V.~G.~Chirskii, \emph{On global relations}, Mat.\ Zametki \textbf{46} (1989) / Uspekhi Mat.\ Nauk \textbf{44} (1989).
+\bibitem{BCY04} D.~Bertrand, V.~G.~Chirskii, J.~Yebbou, \emph{Effective estimates for global relations on Euler-type series}, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{13} (2004), no.~2, 241--260.
+\bibitem{Lag13} J.~C.~Lagarias, \emph{Euler's constant: Euler's work and modern developments}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{50} (2013), 527--628 (\texttt{arXiv:1303.1856}).
+\bibitem{MZ18} T.~Matala-aho, W.~Zudilin, \emph{Euler's factorial series and global relations}, J.\ Number Theory \textbf{186} (2018), 202--210 (\texttt{arXiv:1703.02633}).
+\bibitem{BC22} J.-B.~Bost, F.~Charles, \emph{Quasi-projective and formal-analytic arithmetic surfaces}, Ann.\ of Math.\ Studies \textbf{224}, Princeton Univ.\ Press (\texttt{arXiv:2206.14242}).
+\end{thebibliography}
+}
+
+\end{document}

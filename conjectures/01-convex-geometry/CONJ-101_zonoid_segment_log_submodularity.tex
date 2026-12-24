@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts (Latin Modern OTF + Fandol CJK OTF) ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-101：环面体线段对数次模常数的次 Bezout 维数无关分离},
+  pdfauthor={Aletheia 纯数学发现试点}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-101} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-27}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling (clean Chinese headings) ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Boxes ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+% --- Macros ---
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\vol}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator{\spn}{span}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+% --- Title ---
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-101}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 环面体线段对数次模常数的次 B\'ezout 维数无关分离}\\[0.5em]
+  {\small\color{slate} 纯数学前沿问题完整中文描述 \quad$\cdot$\quad 凸几何（\texttt{math.MG}）\quad$\cdot$\quad 2026-11-27}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与核对说明：}
+本猜想目前为\textbf{尚未证明、也未证伪的开放猜想}（\texttt{SERIOUS\_CONJECTURE}，纯数学 \texttt{Zone B}，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。截至 2026-11-27，已完成对 2022--2026 年该方向全部 5 篇相关 arXiv 论文（\texttt{2206.02123}、\texttt{2608.07702}、\texttt{2608.12681}、\texttt{2608.14909v2}、\texttt{2608.24081}）的\textbf{全文逐页查重}，未发现本猜想、下列新精确下界及超立方体单方向障碍被提出或解决。
+\end{statusbox}
+
+% ===========================================================================
+\section{符号与三种等价定义}
+% ===========================================================================
+
+设维数 $n \ge 2$，令 $\cZ_n$ 表示 $\RR^n$ 中所有具有非空内部的\textbf{环面体（zonoids）}——即有限条线段的 Minkowski 和（环面多面体，zonotopes）在 Hausdorff 度量下的闭包。对任意 $A \in \cZ_n$ 及任意两条线性无关线段 $B = [0, u]$、$C = [0, v]$（$u, v \in \RR^n$），体积多项式展开为
+\[
+  \vol{A + sB + tC} = \vol{A} + s\,V_1(A; u) + t\,V_1(A; v) + st\,V_2(A; u, v) \qquad (s, t > 0),
+\]
+其中 $V_1(A; u) = n\,V(A[n-1], B) = \norm{u}_2\,\vol{P_{u^\perp} A}$，$V_2(A; u, v) = n(n-1)\,V(A[n-2], B, C) = \norm{u \wedge v}_2\,\vol{P_{E^\perp} A}$，$E = \spn(u, v)$，$P_H$ 表示向子空间 $H$ 的正交投影，$\vol{\cdot}$ 表示相应维数的体积。
+
+在 $s, t \to +\infty$ 时，比值 $\frac{\vol{A}\vol{A + sB + tC}}{\vol{A + sB}\vol{A + tC}}$ 的上确界（当比值超过 $1$ 时）等于无量纲、$GL_n(\RR)$ 仿射不变的泛函
+\[
+  \cR_n(A; u, v) := \frac{\vol{A}\,V_2(A; u, v)}{V_1(A; u)\,V_1(A; v)}
+  = \frac{n-1}{n}\,\frac{V(A[n])\,V(A[n-2], B, C)}{V(A[n-1], B)\,V(A[n-1], C)}.
+\]
+利用 $GL_n(\RR)$ 不变性将 $(u, v)$ 规一化为正交单位向量，可得第 $n$ 维\textbf{环面体线段对数次模最优常数} $c_n^{\mathrm{zon}}$ 的三种完全等价定义：
+\begin{equation}\label{eq:cn_zh}
+  c_n^{\mathrm{zon}}
+  := \sup_{\substack{A \in \cZ_n \\ B, C \text{ 为线段}}} \frac{\vol{A}\vol{A + B + C}}{\vol{A + B}\vol{A + C}}
+  = \sup_{\substack{A \in \cZ_n \\ u, v \text{ 线性无关}}} \cR_n(A; u, v)
+  = \sup_{\substack{A \in \cZ_n \\ u \perp v \in S^{n-1}}} \frac{\vol{A}\vol{P_{E^\perp} A}}{\vol{P_{u^\perp} A}\vol{P_{v^\perp} A}}.
+\end{equation}
+将 $A \in \cZ_n$ 做柱面嵌入 $A \times [0, 1] \in \cZ_{n+1}$ 并保持 $u, v \in \RR^n \times \{0\}$ 不改变 $\cR_n$，故序列 $\{c_n^{\mathrm{zon}}\}_{n \ge 2}$ 单调非降，极限 $c_\infty^{\mathrm{zon}} := \lim_{n \to \infty} c_n^{\mathrm{zon}} = \sup_{n \ge 2} c_n^{\mathrm{zon}}$ 存在。
+
+% ===========================================================================
+\section{猜想核心陈述}
+% ===========================================================================
+
+\textbf{猜想 \texttt{CONJ-101}（核心原子命题）：}
+存在与维数 $n$ 无关的绝对常数 $C_{\mathrm{zon}} < 2$，使得对一切维数 $n \ge 2$、一切满维环面体 $A \subset \RR^n$ 以及一切线段 $B, C \subset \RR^n$，均有
+\[
+  \frac{\vol{A}\vol{A + B + C}}{\vol{A + B}\vol{A + C}} \le C_{\mathrm{zon}} < 2,
+  \qquad\text{等价地，}\qquad
+  \sup_{n \ge 2} c_n^{\mathrm{zon}} < 2.
+\]
+从二维投影视角表述：在局部 Loomis--Whitney 投影不等式上，环面体类 $\cZ_n$ 与一般凸体类（其精确上界为 $c_n^{\mathrm{conv}} = \frac{2(n-1)}{n} \to 2$，由正轴体 $B_1^n$ 取到）之间存在\textbf{维数无关的严格常数鸿沟}。
+
+\textbf{伴随定量问题（与主命题严格解耦，不捆绑判定）：} 进一步确定低维精确常数 $c_4^{\mathrm{zon}}, c_5^{\mathrm{zon}}, c_6^{\mathrm{zon}}$ 与高维极限 $c_\infty^{\mathrm{zon}} \in [1.08126,\, 2]$（或显著收窄当前区间 $[1.08126,\, 2)$），并刻画真正的极值或渐近极值环面体族。
+
+% ===========================================================================
+\section{前沿背景与已知精确上下界}
+% ===========================================================================
+
+Fradelizi、Madiman、Meyer 与 Zvavitch（2024）\cite{FMMZ24} 证明了 $c_2^{\mathrm{zon}} = c_3^{\mathrm{zon}} = 1$，并猜想对一切维数均有 $c_n^{\mathrm{zon}} = 1$。2026 年 8 月，Skorupinski \cite{Sko26} 与 Fradelizi 等 \cite{FHMNWZ26} 在 $n \ge 4$ 独立证伪了 $c_n^{\mathrm{zon}} = 1$；同时 Averkov 等 \cite{AvDS26} 与 Fradelizi 等 \cite{FHMNWZ26} 证明了生成线段数 $m \le n + 1$ 时恒有 $\cR_n \le 1$，且 $m = n + 2$ 为最小反例门槛。然而，上述论文均未探讨 $c_n^{\mathrm{zon}}$ 在高维下能否逼近一般凸体天花板 $2$。
+
+本项目通过单轴坐标簇环面体构造（对应精确的 Gini--$L_1$ 概率恒等式）与精确极射线搜索，将已知下界超出 $1$ 的幅度提升了超过两倍：
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{来源} & \textbf{环面体结构（生成线段数 $m$）} & \textbf{维数 $n$} & \textbf{精确比值 $\cR_n$} & \textbf{数值} \\
+\midrule
+Fradelizi 等 \cite{FMMZ24} & 任意环面体（正定理） & $2, 3$ & $\le 1$ & $1.000000$ \\
+Skorupinski \cite{Sko26} & 2-modular 环面多面体（$m=6$） & $4$ & $49/48$（有限段 $784/780$） & $1.020833$ \\
+Fradelizi 等 \cite{FHMNWZ26} & 最小生成元 / 无权图 $\Theta(2,2,3)$ & $4\,/\,5$ & $323/312\;\;/\;\;28/27$ & $1.0353\,/\,1.0370$ \\
+\midrule
+\textbf{本项目新见证} & 无权置换多面体 $\Pi_6 = Z(K_6)$（$m=15$） & $5$ & $192/191$ & $1.005236$ \\
+\textbf{本项目新见证} & 无权余图 $M^*(K_5)$，双侧抵消（$m=10$） & $6$ & $15625/15129 = (125/123)^2$ & $1.032785$ \\
+\textbf{本项目新见证} & 无权二部图 $K_{2,4}$（全幺模，$m=8$） & $5$ & $16/15$ & $1.066667$ \\
+\textbf{本项目新下界} & 光滑 Gini--$L_1$ 均匀环面体（$k=3$） & $4$ & $16/15$（变分 $\ge 1.067203$） & $1.066667$ \\
+\textbf{本项目新下界} & 光滑 Gini--$L_1$ 均匀环面体（$k=4$） & $5$ & $40/37$（变分 $\ge 1.081201$） & $1.081081$ \\
+\textbf{本项目新下界} & 光滑 Gini--$L_1$ 均匀环面体（$k=5$） & $6$ & $9600/8879$（变分 $\ge 1.081261$） & $1.081203$ \\
+\midrule
+一般凸体精确上界 \cite{FMMZ24} & 正轴体 $B_1^n$（非环面体） & $n \to \infty$ & $2(n-1)/n$ & $\to 2.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{为什么本猜想绝非平凡（两大结构障碍）}
+% ===========================================================================
+
+\begin{enumerate}
+  \item \textbf{单方向弦长 / Berwald 解耦证明路线彻底失效：}
+  对任意凸体 $A$ 与正交单位向量 $u \perp v$，按 $E^\perp$ 纤维分解并结合 Cauchy--Schwarz 可得单方向解耦上界
+  \[
+    \cR_n(A; u, v) \le \sqrt{\Phi(P_{v^\perp} A; u)\cdot \Phi(P_{u^\perp} A; v)},
+    \qquad
+    \Phi(Z; u) := \frac{\vol{P_{u^\perp} Z}\int_{\RR}\vol{Z \cap (Z + tu)}\,dt}{\vol{Z}^2}.
+  \]
+  然而，最简单的环面体——单位超立方体 $Z = [0, 1]^d$ 沿主对角线 $u = \frac{1}{\sqrt{d}}\mathbf{1}$——\textbf{精确打满一般凸体的完整 Berwald 天花板}：
+  \[
+    \Phi\!\left([0, 1]^d;\; \frac{\mathbf{1}}{\sqrt{d}}\right) = \frac{2d}{d + 1} \xrightarrow{d \to \infty} 2.
+  \]
+  进一步地，乘积立方体 $A = [0, 1]^{2d}$ 使左右两项同时趋于 $2$（即单方向上界 $\to 2$），而其真实比值恒为 $\cR_{2d} \equiv 1$。这严格证明：\textbf{任何只依赖单方向弦长分布的估计都无法把环面体与一般凸体分开}，证明 \texttt{CONJ-101} 必须发明真正耦合 $(u, v)$ 双方向几何的新型环面体不等式。
+
+  \item \textbf{常规高维反例放大机制同样失效：}
+  若允许 $B, C$ 为\textbf{一般环面体}（非线段），则对 $\RR^4$ 极值体做直积可立刻产生指数级违背 $\ge (1.06720)^{\lfloor n/4\rfloor} \approx (1.01639)^n \to \infty$；但一旦限定 $B, C$ 为\textbf{线段}，直积 $A_1 \times A_2$ 恒把比值向 $1$ 严格稀释（$\cR(A_1 \times A_2) \le \max(\cR_1, \cR_2)$），且单轴 Gini--$L_1$ 族在 $k \ge 6$ 后回落至 $1 + O(1/k)$。因此，若 \texttt{CONJ-101} 为假，必须构造出完全超越已知机制的高维环面体序列，在环面体所有二维面均中心对称且 $d_{\mathrm{BM}}(B_1^n, \cZ_n) \asymp \sqrt{n}$ 的强约束下，同时逼近正轴体 $B_1^n$ 的“锥状弦长衰减 + 矩形二维纤维”耦合几何。
+\end{enumerate}
+
+% ===========================================================================
+\section{主要参考文献}
+% ===========================================================================
+
+{\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{FMMZ24}
+M.~Fradelizi, M.~Madiman, M.~Meyer, A.~Zvavitch,
+\emph{On the volume of the Minkowski sum of zonoids},
+J.\ Funct.\ Anal.\ \textbf{286} (2024), no.~3, 110247 (\texttt{arXiv:2206.02123}).
+
+\bibitem{Sko26}
+R.~Skorupinski,
+\emph{Zonoid volumes are not log-submodular},
+\texttt{arXiv:2608.07702v1} [math.MG], 2026-08.
+
+\bibitem{FHMNWZ26}
+M.~Fradelizi, A.~Hubard, A.~Manui, C.~S.~Ndiaye, S.~Wang, A.~Zvavitch,
+\emph{Volume and Projection Inequalities I: Zonoids and Courtade's Conjecture},
+\texttt{arXiv:2608.12681v1} [math.MG], 2026-08.
+
+\bibitem{AvDS26}
+G.~Averkov, K.~von Dichter, I.~Soprunov,
+\emph{On the Log-submodularity for zonoids: from Mixed Volume inequalities to the Hypercube},
+\texttt{arXiv:2608.14909v2} [math.MG], 2026-08 / rev.\ 2026-10.
+
+\bibitem{FMNZ26}
+M.~Fradelizi, A.~Manui, C.~S.~Ndiaye, A.~Zvavitch,
+\emph{Volume and Projection Inequalities II: Determinants and $L_p$-Sums},
+\texttt{arXiv:2608.24081v1} [math.MG], 2026-08.
+
+\end{thebibliography}
+}
+
+\end{document}

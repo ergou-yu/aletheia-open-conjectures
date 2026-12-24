@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Aletheia Open Conjectures & Core Lean 4 Formalizations"
+message: "If you reference these open conjectures, structural theorems, or Lean 4 formalizations, please cite this repository."
+type: software
+authors:
+  - name: "Aletheia Research Contributors"
+version: "0.1.0"
+date-released: "2026-12-24"
+license: "MIT"
+keywords:
+  - mathematics
+  - open-conjectures
+  - lean4
+  - formal-verification
+  - matroid-theory
+  - number-theory
+  - convex-geometry
+  - biophysics

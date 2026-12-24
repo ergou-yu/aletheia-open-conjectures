@@ -1,0 +1,915 @@
+{
+  "domain": "pure_mathematics.combinatorics_matroid_theory.ehrhart_hstar_and_special_functions",
+  "frontier_anchors": [
+    "Discrete Comput. Geom. 42 / arXiv:0710.4346 (De Loera-Haws-Koppe 2009)",
+    "Adv. Math. 402 / arXiv:2105.07578 (Ferroni 2022)",
+    "arXiv:2208.04893 (Ferroni-Schroter 2024)",
+    "arXiv:2504.15518 (Chavez-Dorpalen-Barry-Ferroni-Liu-Rincon-Vindas-Melendez 2025)",
+    "arXiv:2605.22673 (Ehrhart positivity for lattice path matroids, May 2026)",
+    "arXiv:2609.37439 (Houshan Fu, Sept 2026: Rank-two matroid h*-polynomials disproving Ferroni real-rootedness)",
+    "arXiv:2610.40496 (Ying Cao & Houshan Fu, Oct 2026: Crown posets and wheel/whirl matroids)",
+    "Watson (1944) Treatise on the Theory of Bessel Functions Ch. XV-XVI & Wagner (1992)/Branden pi/3 sector theorem"
+  ],
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": false,
+    "final_target_proved": false,
+    "frozen_cycle85_untouched": true,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "no_gamma_digits_in_constructions": true,
+    "no_lll": true,
+    "note": "Post-Sept-2026 Matroid Ehrhart h*-Polynomial & Alternating Bessel-Sum discovery bundle strictly separating 6 proved unconditional theorems (THM-M70-1..6, including THM-M70-6 which unconditionally proved CONJ-701 via Herglotz-Pick/Mittag-Leffler during Stage 2b!) and 7 Lakatos self-refutations from 4 atomic candidates. Same-provider isolated Red/Blue research subagents (distinct conversation IDs) do NOT satisfy Aletheia's 10-round cross-Provider (GLM vs DeepSeek) release debate or Lean Gate K. Witness-beats-rhetoric consensus approves CONJ-702 (10/12, Zone B, #1) and CONJ-703 (9/12, Zone B, #2) for Stage 7 Chinese LaTeX archiving (neither reaches PROGRAM_ANCHOR due to V4=1), blocks CONJ-704 in Zone M (7/12, OBJ-09), and kills CONJ-701 in Zone D (CRF2 -> promoted to THM-M70-6).",
+    "paid_calls": 0,
+    "release_eligible": false,
+    "zone_b_candidates_approved_for_library": [
+      "CONJ-702",
+      "CONJ-703"
+    ],
+    "zone_d_candidates_killed_and_promoted_to_theorem": [
+      "CONJ-701 -> THM-M70-6"
+    ],
+    "zone_m_candidates_blocked": [
+      "CONJ-704"
+    ]
+  },
+  "pilot_id": "matroid-ehrhart-bessel-chirp-frontier-20261224",
+  "proved_and_self_refuted_foundations": {
+    "lakatos_self_refutations": [
+      {
+        "naive_hypothesis": "LSR-70-1: Float64 companion-matrix complex roots on M_2(4, 50, 55) (deg=53) and M_2(5, 36, 72) (deg=40)",
+        "refuted_by": [
+          "probe_02, probe_18, probe_19: 2^{109} dynamic range exceeded float64 precision; exact SymPy Sturm proved 0 complex roots on all three M_2(5,b,c) candidates and M_2(4, 50, 55)."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-70-2: Single-variable c -> inf limit L_{a,b}(w) detects rank-2 non-real-rootedness (including garbled (4,5,61600))",
+        "refuted_by": [
+          "probe_02 & probe_04: M_2(4, 5, 61600) has deg = 8 and 0 complex roots by exact SymPy Sturm; for fixed (a,b) and c -> inf, h*(M; w/c) -> L_{a+b-1}(-w) (Laguerre, always real-rooted). Failure requires double scaling b,c -> inf."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-70-3: Fu's (Sept 2026) smallest-parallel-class threshold min(a_i) <= 3 extends directly to m >= 4 parallel classes",
+        "refuted_by": [
+          "probe_12 & THM-M70-1: M_2(1,1,1,1,561,600) (min class = 1, m = 6 paving positroid) and M_2(2,2,561,600) have certified 400-digit complex root z* = -660.8321 +/- 0.8993i; true invariant is excess mass s(M) = sum_{i<=m-2} a_i."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-70-4: Truncated Taylor series (M=85) indicated complex zeros for a=3 (K=2) at g=27, |y| ~ 1450",
+        "refuted_by": [
+          "probe_14, 15, 19: K = 2 is identically 2 J'_{g+3}(x) (all zeros real by Lommel+Rolle); truncation error at |x|=76 created mirage zeros. Exact Miller recurrence & Cauchy circle winding confirm N_complex = 0 (err = 0.0)."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-70-5: Rolle's theorem on F_mu(x) = J_mu(x) + J_{mu+4}(x) trivially proves hyperbolicity of Psi_{4,nu}(x)",
+        "refuted_by": [
+          "probe_21 & THM-M70-4: F_mu(x) = J_mu + J_{mu+4} has 4 certified complex zeros already at mu = 5, 10, 20, 40, 80, 150, 400 (Cauchy circle winding err <= 1.7e-12), ruling out Rolle's theorem."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-70-6: CONJ-701 (hyperbolicity of Psi_{4,nu}(x) for nu > -1) is a hard open Laguerre-Polya conjecture",
+        "refuted_by": [
+          "OBJ-01 & THM-M70-6 (independently discovered by BOTH isolated Stage 2b teams, verified to 2.88e-56 in probe_24): central-order reduction around mu = nu+3 > 2 yields an exact 10-line Herglotz-Pick / Mittag-Leffler proof. Killed as an open conjecture (Zone D) and celebrated as proved theorem THM-M70-6!"
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-70-7: Direct sums M (+) U_{1,2} collapse complex root angles immediately to 0 deg (extrapolated from degree-4 synthetic test in probe_21), and probe_03 dps=60 pinch-scan reliably rules out complex roots at deg >= 1000",
+        "refuted_by": [
+          "Blue-Team OBJ-07 & OBJ-09 + independent verification in probe_24: exact diamond identity h*_k(M (+) U_{1,2}) = (k+1)h*_k(M) + (D+1-k)h*_{k-1}(M) preserves the b -> inf Bessel limit, giving certified rank-3 non-real-rooted matroid M_2(4,1200,1239) (+) U_{1,2} (1.424125 deg -> 1.99205 deg); probe_03 dps=60 emitted false negatives on M_2(4,1000,1039) (superseded by 400-650 digit probes 12/23/24)."
+        ]
+      }
+    ],
+    "note": "Strictly separated from open atomic conjectures (CRF2 compliance); every proved theorem cites exact zero-LLL Python/SymPy/mpmath verification scripts under artifacts/discoveries/probes_20261224/.",
+    "proved_structural_theorems": [
+      {
+        "group": "Rank-2 Matroid Ehrhart Exact Algebra",
+        "id": "THM-M70-1",
+        "summary": "For any loopless rank-2 matroid M = M_2(a_1,...,a_m) (n = sum a_i), h*(M; z) = sum C(n,2k) z^k - n z - sum_i H_{a_i, n-a_i}(z) with [z^k] H_{a,b} = sum_{j=0}^{k-1} C(a,2k-j)C(b,j) + C(a,k)C(b-1,k-1) - a*delta_{k,1} (brute-force verified 100% across m = 3..7). Since [z^k] H_{a,n-a} = 0 for all k > a, any two rank-2 matroids sharing largest classes (b, c) and excess mass s = sum_{i<=m-2} a_i have IDENTICAL h*_k for all k > s. Immediate witness refuting smallest-class generalization to m >= 4: M_2(1,1,1,1,561,600) and M_2(2,2,561,600) share the exact 400-digit complex root pair z* = -660.8321 +/- 0.8993i (0.07797 deg) with M_2(4,561,600).",
+        "title": "Exact Rank-2 Parallel-Class Cut Closed Form & Excess-Mass Tail-Identity Invariance"
+      },
+      {
+        "group": "Asymptotic Matroid-to-Bessel Bridge",
+        "id": "THM-M70-2",
+        "summary": "For any loopless rank-2 matroid M = M_2(a_1,...,a_{m-2}, b, c) with excess mass s = sum_{i<=m-2} a_i >= 2 and fixed gap g = c - (s+b) >= 0, its degree-(s+b-1) reversed h*-polynomial converges uniformly on compact subsets of C (dominated by 4^N/N!) as b -> inf to (2/x)^{g+2} Psi_{s-1, g+2}(x), where Psi_{K, nu}(x) := sum_{j=0}^{K-1} (-1)^j J_{nu+2j}(x). On the imaginary axis Psi_{K,nu}(iy) = i^nu sum I_{nu+2j}(y) != 0; K = 1, 2 recover Lommel's J_nu and 2 J'_{nu+1}. For fixed (a_1,...,a_{m-2}, b) and c -> inf, h*(M; w/c) -> L_{s+b-1}(-w).",
+        "title": "Exact Sliding-Window Alternating Bessel Scaling Limit of Rank-2 Matroid h*-Polynomials"
+      },
+      {
+        "group": "Semiclassical Wave Interference & Bessel Zero Geometry",
+        "id": "THM-M70-3",
+        "summary": "In the Debye oscillatory region x = nu/cos(beta), the complex envelope Z(x) of Psi_{K,nu}(x) vanishes at beta_m = (m-1/2)pi/K (odd K) or m*pi/K (even K) with first-order chirp/amplitude perturbation Im(delta_Z / Z_beta) = (eps/2)(cot(beta) - 2*tan(beta)) and total phase slope Theta'(x_min)/sin(beta) = -(1 + sin^2 beta)/(1 - 3 sin^2 beta), switching sign at exact beta_crit = arctan(1/sqrt(2)) = 35.26439 deg. Every K in {3} U {5,6,...} has beta_1 <= pi/6 < beta_crit (pinching; e.g., K=3 asymptotic complex-zero density rho_WKB = 49.50% vs empirical 147/300 = 49.00% on nu in [300..599]; certified 45-digit non-real zeros for K=3, 5..35), whereas K = 4 (s = 5) is the UNIQUE K >= 3 whose sole node beta_1 = pi/4 > beta_crit is strictly repelling (Theta'/sin -> +3).",
+        "title": "Debye-WKB Chirp Critical Angle beta_crit = arctan(1/sqrt(2)) & Positive-Density Complex-Zero Law"
+      },
+      {
+        "group": "Semiclassical Wave Interference & Bessel Zero Geometry",
+        "id": "THM-M70-4",
+        "summary": "Although Psi_{4,nu}(x) = 2 d/dx [J_{nu+1}(x) + J_{nu+5}(x)], its antiderivative F_mu(x) = J_mu(x) + J_{mu+4}(x) reduces via Bessel recurrence to f_mu(z) = mu^2 - (1/2)z (same Herglotz sign as f_mu!) and has strictly pinching WKB winding +0.5*eps*cot(beta) > 0, possessing 4 certified non-real zeros already at mu = 5, 10, 20, 40, 80, 150, 400 (Cauchy circle winding err <= 1.7e-12 in probe_21), blocking Rolle's theorem.",
+        "title": "Non-Hyperbolicity of the Antiderivative J_mu(x) + J_{mu+4}(x) (Obstruction to Rolle's Theorem on K=4)"
+      },
+      {
+        "group": "Higher-Rank Matroid Ehrhart Structure",
+        "id": "THM-M70-5",
+        "summary": "(1) Rank-3 generalized theta matroids M_{3,4}(a1, a2, b, a1+a2+b+g) converge in reversed tail to single Bessel (1/(A-1)!)(2/x)^{A+g} J_{A+g}(x) (verified via exact finite differences in probe_20). (2) Ferroni negative-Ehrhart sparse paving matroids (n=19..24, r=8..12, up to 6 negative Ehrhart coeffs) are 100% real-rooted by exact SymPy Sturm (probe_04). (3) Exact identity h*_k(M (+) U_{1,2}) = (k+1)h*_k(M) + (D+1-k)h*_{k-1}(M) preserves the Bessel cliff limit, yielding explicit loopless coloop-free non-real-rooted matroids of every rank r >= 3 (e.g., M_2(4,1200,1239) (+) U_{1,2} at deg=1204 has certified complex root with |arg(-z*)| = 1.424125 deg -> 1.99205 deg as b -> inf, probe_24).",
+        "title": "Rank-3 Generalized Theta Pure-Bessel Limit, Negative-Ehrhart Sparse Paving Real-Rootedness, & Rank >= 3 Direct-Sum Non-Real-Rootedness"
+      },
+      {
+        "group": "NEW Unconditional Special-Functions Theorem (Promoted from CONJ-701)",
+        "id": "THM-M70-6",
+        "summary": "Independently discovered and proved unconditionally by BOTH isolated Stage 2b teams (and verified symbolically diff == 0 & to 2.88e-56 in probe_24): setting mu = nu + 3 > 2, exact Bessel recurrence reduction gives Psi_{4,nu}(x) = (4/x^3)[2(x^2-3mu^2)J_mu(x) + x(2mu^2+4-x^2)J'_mu(x)]. For any nonzero zero x (z=x^2), x J'_mu(x)/J_mu(x) = 2 - 2(mu^2-4)/(z - (2mu^2+4)). By Watson's Mittag-Leffler expansion (mu > -1), Im(LHS) and Im(RHS) have strictly opposite signs on C\\R whenever mu > 2 (nu > -1), forcing z in R; I_{nu+2j} > 0 rules out z < 0; strict opposite monotonicity f'_mu < 0 < R'_mu and simultaneous-pole derivative G'(+/-sqrt(2mu^2+4)) = -6mu^2 J'_mu != 0 prove all nonzero zeros are real and simple, placing x^{-nu} Psi_{4,nu} in LP. Boundary nu = -1 is exact sharp: Psi_{4,-1}(x) = (4(x^2-12)/x^2) J_3(x), and nu = -2.5 has certified non-real zero 0.97112115 - 0.92500276i (|Psi| = 1.31e-56). Unconditionally proves the entire b -> inf cliff limit of CONJ-702 (s = 5)!",
+        "title": "Complete Herglotz-Pick Hyperbolicity of Psi_{4,nu}(x) = 2(J'_{nu+1}(x) + J'_{nu+5}(x)) for All Real nu > -1"
+      }
+    ]
+  },
+  "recorded_at": "2026-12-24T10:03:22Z",
+  "schema_version": "aletheia-pure-math-discovery-pilot/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-701",
+      "frozen_at": "2026-12-24T09:43:02Z",
+      "known_limitations": [
+        "Scoped web search finds no published theorem asserting or refuting that all nonzero zeros of Psi_{4, nu}(x) := J_nu(x) - J_{nu+2}(x) + J_{nu+4}(x) - J_{nu+6}(x) = 2(J'_{nu+1}(x) + J'_{nu+5}(x)) are real and simple for all real nu > -1; scoped search is not a certificate of global unsolvedness.",
+        "Debye WKB first-order chirp calculation (THM-M70-3) proves that at the unique envelope node beta_1 = pi/4 > arctan(1/sqrt(2)), the local phase slope is repelling (Theta'(x_min)/sin(pi/4) -> +3 > 0 as nu -> inf), which strongly supports asymptotic hyperbolicity for large nu, but is NOT yet a complete rigorous proof for all nu > -1 (error bounds near the Airy turning point x ~ nu and finite nu in (-1, nu_0) remain unproved).",
+        "Rolle's theorem CANNOT trivially deduce CONJ-701 from its antiderivative F_mu(x) = J_mu(x) + J_{mu+4}(x) (mu = nu + 1), because THM-M70-4 certifies via Cauchy circle-winding that J_mu + J_{mu+4} possesses 4 non-real zeros at mu = 5, 10, 20, 40, 80, 150, 400 (WKB winding +0.5*eps*cot(beta) > 0 is strictly pinching!).",
+        "Blue Team should scrutinize whether an alternative classical identity (e.g. Lommel polynomial factorization, Sturm-Liouville self-adjoint operator, or known theorem in Ismail-Muldoon / Watson for sums of Bessel derivatives J'_mu + J'_{mu+4}) already proves or simplifies CONJ-701."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "probe_matroid_hstar_15_miller_bessel_explosion.py & probe_17_deep_anatomy.py: for K=3 (a=4) complex zeros begin at exact nu=27 (g=25); K=5 at nu=93; K=6 at nu=40; K=7 at nu=239; every K in {3} U {5..20} has certified 45-digit non-real zeros, whereas K=4 (a=5) has ZERO non-real zeros across all scanned nu.",
+        "probe_matroid_hstar_19_circle_and_rank3_bessel.py & probe_20_rank3_bessel_and_a5_global.py: exact Cauchy Argument Principle circle-winding around |x|=R (error < 6e-13) proves N_COMPLEX == 0 for Psi_{4, nu}(x) at EVERY tested value: continuous small nu in {-0.8, -0.5, -0.1, 0.0, 0.5, 1.0, 1.5, 2.0, 3.0} (R=35.3) and integer nu in {2, 3, 7, 12, 27, 52, 102, 202, 302, 502} (R up to 760.0, N_tot up to 92).",
+        "probe_matroid_hstar_21_lakatos_kill_tests.py: exact circle-winding proves antiderivative J_mu + J_{mu+4} has N_COMPLEX = 4 at mu = 5, 10, 20, 40, 80, 150, 400 (wind_err <= 1.7e-12), ruling out a naive Rolle-from-antiderivative quick-kill.",
+        "Imaginary axis check (exact identity): Psi_{K, nu}(i*y) = i^nu * sum_{j=0}^{K-1} I_{nu+2j}(y) != 0 for all y > 0, so no purely imaginary zeros exist for any K >= 1, nu > -1."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "George N. Watson"
+          ],
+          "citation_id": "WATSON-1944-BESSEL",
+          "date": "1944",
+          "locator": "Cambridge University Press (1944), Chapters XV-XVI (Lommel & Hurwitz zero theorems)",
+          "title": "A Treatise on the Theory of Bessel Functions (2nd ed.)",
+          "verified_fact": "Classical reference for Lommel's theorem (all nonzero zeros of J_nu(x) are real and simple for nu > -1; same for J'_nu(x) for nu > 0 by Rolle/Lommel), Bessel recurrence J_{nu-1} - J_{nu+1} = 2 J'_nu, and Debye uniform asymptotic expansions. Does not classify alternating finite Bessel sums Psi_{K, nu}(x) = sum_{j=0}^{K-1} (-1)^j J_{nu+2j}(x) for K >= 3."
+        },
+        {
+          "authors": [
+            "Houshan Fu"
+          ],
+          "citation_id": "FU-2026-ARXIV-2609-37439",
+          "date": "2026-09",
+          "locator": "arXiv:2609.37439 [math.CO] (September 2026)",
+          "title": "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h*-polynomials",
+          "verified_fact": "Proved that the Ehrhart h*-polynomial of a rank-2 matroid with exactly 3 parallel classes is real-rooted whenever its smallest parallel class has size <= 3, and disproved Ferroni's general real-rootedness conjecture via loopless rank-2 matroids with parallel-class sizes (4, 561, 600) and (4, a, a+29) for sufficiently large a (dually cycle matroids of theta graphs). Also proved every rank-2 or corank-2 matroid h*-polynomial is ultra log-concave of order equal to its degree."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-20261224-matroid-bessel-scout"
+    },
+    {
+      "conjecture_id": "CONJ-702",
+      "frozen_at": "2026-12-24T09:43:02Z",
+      "known_limitations": [
+        "Scoped web search confirms Fu (Sept 2026, arXiv:2609.37439) proved real-rootedness for 3-class rank-2 matroids with smallest class <= 3 and disproved general real-rootedness at (4, 561, 600) and (4, a, a+29), but finds no published claim or proof regarding either (a) the excess-mass criterion s(M) = sum_{i=1}^{m-2} a_i for m >= 4 classes or (b) the isolated real-rooted island at s(M) = 5; scoped search is not a certificate of global unsolvedness.",
+        "Important sub-case decomposition: for m = 3 and s(M) <= 3, real-rootedness is ALREADY PROVED by Fu (2026, arXiv:2609.37439, CRF0 attribution). The genuinely open content of CONJ-702 is (i) s(M) = 5 for all m >= 3 (including 3-class M_2(5, b, c)!) and (ii) s(M) in {1, 2, 3} with m >= 4 parallel classes.",
+        "WARNING / POTENTIAL FALSIFIER FOR BLUE TEAM TO ATTACK: CONJ-701 only governs the double-scaling limit b -> inf with c = s + b + g (fixed g >= 0). Finite-b sub-leading O(1/b) corrections, the sub-cliff regime 0 <= c - b < s (where degree = floor((s+b+c)/2)), proportional scaling c = alpha*b (alpha > 1), and the m >= 4 head-coefficient modifications h*_1..h*_5 are NOT controlled by Psi_{4, g+2}(x) alone! Any counterexample in those regimes would refute CONJ-702 even if CONJ-701 is true.",
+        "For every s in {4} U {6, 7, 8, ...}, non-real-rootedness for infinitely many (b, c) (and every partition of s) follows conditionally/asymptotically from THM-M70-1 + THM-M70-2 + THM-M70-3 via Hurwitz's theorem once the WKB complex zero of Psi_{s-1, g+2} is certified."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "probe_matroid_hstar_12_reversed_root_eureka.py: certifies to 400 digits that M_2(4, 561, 600), M_2(2, 2, 561, 600), M_2(1, 3, 561, 600), M_2(1, 1, 2, 561, 600), and M_2(1, 1, 1, 1, 561, 600) ALL fail real-rootedness with the identical complex root pair z* = -660.8321 +/- 0.8993i (|arg(-z*)| = 0.07797 deg), whereas M_2(3, 561, 600), M_2(1, 2, 561, 600), M_2(1, 1, 1, 561, 600), and M_2(5, 561, 600) are all real-rooted.",
+        "probe_matroid_hstar_18 & probe_19: 1,782 finite M_2(5, b, c) instances (5 <= b <= 37, b <= c <= 74; all 3 float64 candidates verified 0 complex roots by exact SymPy Sturm) + 9 large M_2(5, b, c) up to (5, 200, 280) across sub-cliff (c-b in {0,2,4}), cliff (c-b in {20,40,80}), and proportional (c = 2b) regimes all have deficit = 0 (100% real-rooted).",
+        "probe_matroid_hstar_22 & probe_23: all 7 integer partitions of s = 5 at (b, c) = (120, 160), plus M_2(5, 300, 300), M_2(5, 300, 304), M_2(5, 300, 340), and M_2(1, 1, 1, 1, 1, 300, 340) (deg = 304) all give exact 180-digit theta-scan deficit = 0 (100% real-rooted)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jesus A. De Loera",
+            "David C. Haws",
+            "Matthias Koppe"
+          ],
+          "citation_id": "DELOERA-HAWS-KOPPE-2009",
+          "date": "2009",
+          "locator": "Discrete Comput. Geom. 42 (2009), no. 4, 670-702; arXiv:0710.4346 [math.CO]",
+          "title": "Ehrhart polynomials of matroid polytopes and polymatroids",
+          "verified_fact": "Conjectured that (1) every matroid base polytope is Ehrhart positive and (2) every matroid base polytope has a unimodal Ehrhart h*-polynomial. (1) was disproved by Ferroni (2022); (2) remains open for general matroids."
+        },
+        {
+          "authors": [
+            "Luis Ferroni"
+          ],
+          "citation_id": "FERRONI-2022",
+          "date": "2022",
+          "locator": "Adv. Math. 402 (2022), 108337; arXiv:2105.07578 [math.CO]",
+          "title": "Matroids are not Ehrhart positive",
+          "verified_fact": "Disproved De Loera-Haws-Koppe Ehrhart positivity using sparse paving matroids (ranks >= 3, n >= 19) via explicit additive circuit-hyperplane subtraction from hypersimplices, and popularized the conjecture that every matroid base polytope has a real-rooted h*-polynomial."
+        },
+        {
+          "authors": [
+            "Luis Ferroni",
+            "Benjamin Schroter"
+          ],
+          "citation_id": "FERRONI-SCHROTER-2024",
+          "date": "2024",
+          "locator": "J. Lond. Math. Soc. / arXiv:2208.04893 [math.CO]",
+          "title": "Valuative invariants for large classes of matroids",
+          "verified_fact": "Developed valuative additive Ehrhart and h*-decomposition formulas for split and paving matroids via stressed hyperplanes and cyclic flats; studied real-rootedness and positivity for sparse paving, minimal, and split matroid families."
+        },
+        {
+          "authors": [
+            "Houshan Fu"
+          ],
+          "citation_id": "FU-2026-ARXIV-2609-37439",
+          "date": "2026-09",
+          "locator": "arXiv:2609.37439 [math.CO] (September 2026)",
+          "title": "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h*-polynomials",
+          "verified_fact": "Proved that the Ehrhart h*-polynomial of a rank-2 matroid with exactly 3 parallel classes is real-rooted whenever its smallest parallel class has size <= 3, and disproved Ferroni's general real-rootedness conjecture via loopless rank-2 matroids with parallel-class sizes (4, 561, 600) and (4, a, a+29) for sufficiently large a (dually cycle matroids of theta graphs). Also proved every rank-2 or corank-2 matroid h*-polynomial is ultra log-concave of order equal to its degree."
+        },
+        {
+          "authors": [
+            "Ying Cao",
+            "Houshan Fu"
+          ],
+          "citation_id": "CAO-FU-2026-ARXIV-2610-40496",
+          "date": "2026-10",
+          "locator": "arXiv:2610.40496 [math.CO] (October 2026)",
+          "title": "Real-rooted Ehrhart h*-polynomials of crown posets and wheel and whirl matroids",
+          "verified_fact": "Proved that wheel and whirl matroid base polytopes (and crown order polytopes) have real-rooted h*-polynomials with distinct negative roots and strictly ultra log-concave coefficient sequences."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-20261224-matroid-bessel-scout"
+    },
+    {
+      "conjecture_id": "CONJ-703",
+      "frozen_at": "2026-12-24T09:43:02Z",
+      "known_limitations": [
+        "Scoped web search finds no published quantitative complex-root angular sector bound (or Hurwitz stability theorem) for rank-2 matroid Ehrhart h*-polynomials after Fu's Sept 2026 disproof of real-rootedness; scoped search is not a certificate of global unsolvedness.",
+        "CRITICAL POTENTIAL FALSIFIER FOR BLUE TEAM TO ATTACK: The conjectured supremum theta_2* = 2*arg(x_{3,37}^*) = 1.9920467178... deg is established computationally ONLY across (i) all alternating Bessel limits Psi_{K, nu}(x) for K in [3..35], nu in [2..350] across all pinching Debye nodes beta_m < arctan(1/sqrt(2)), and (ii) finite M_2(4, b, b+39) up to b = 1200 (reaching 1.424941 deg from below). Two potential refutation pathways remain untested at full generality: (a) finite-b overshoot above theta_2* for very large b (say b > 2000) or non-fixed-g regimes (e.g., g ~ c*sqrt(b) or c = alpha*b with huge b), and (b) higher K > 35 or continuous-nu / multi-class head-root interactions.",
+        "Note also that continuous real nu achieves a slightly higher angle 1.9923730151 deg at nu = 37.25 than integer nu = 37 (1.9920467178 deg), raising a razor-sharp question whether finite-b O(1/b) effective-nu shifts in M_2(4, b, b+39) could slightly overshoot 1.9920467 deg toward 1.99237 deg (which would refine rather than destroy the ~2 deg cone, but WOULD falsify the literal strict inequality < 1.9920467178 deg!!). Blue Team MUST test this exact overshoot hypothesis!"
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "probe_matroid_hstar_22_exhaustive_lakatos_audit.py: exhaustive sweep over all K in [3..35] (excluding K=4) and nu in [2..350] across all pinching Debye nodes beta_m < arctan(1/sqrt(2)) certified to 45 digits yields top-5 peaks: (1) K=3, nu=37 (g=35): 1.99204672 deg; (2) K=6, nu=54: 1.47480264 deg; (3) K=5, nu=155: 1.25726544 deg; (4) K=8, nu=125: 1.18270071 deg; (5) K=10, nu=275: 0.83558562 deg.",
+        "probe_matroid_hstar_23_final_precision_lock.py: exact 45-digit sweep over every integer nu in [25..55] at K=3 confirms unique integer maximum at nu = 37 (x* = 45.29666794216481 + 0.7875114889210293i, |arg(-z*)| = 1.9920467178 deg), while continuous real nu peaks at nu ~ 37.25 with 1.9923730151 deg.",
+        "probe_matroid_hstar_23: exact finite-b tracking along M_2(4, b, b+39) [g=35] shows onset between b=560 (ALL REAL) and b=561 (0.077970 deg), rising monotonically to 0.493666 deg (b=600), 1.058074 deg (b=800), and 1.424941 deg (b=1200), approaching theta_2* from below.",
+        "probe_matroid_hstar_22: 5 proportional / 3-large-class rank-2 tests (M_2(4,120,120,160), M_2(4,120,120,270), M_2(60,60,150), M_2(40,100,180), M_2(4,150,300)) are all 100% real-rooted (angle = 0 deg)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Houshan Fu"
+          ],
+          "citation_id": "FU-2026-ARXIV-2609-37439",
+          "date": "2026-09",
+          "locator": "arXiv:2609.37439 [math.CO] (September 2026)",
+          "title": "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h*-polynomials",
+          "verified_fact": "Proved that the Ehrhart h*-polynomial of a rank-2 matroid with exactly 3 parallel classes is real-rooted whenever its smallest parallel class has size <= 3, and disproved Ferroni's general real-rootedness conjecture via loopless rank-2 matroids with parallel-class sizes (4, 561, 600) and (4, a, a+29) for sufficiently large a (dually cycle matroids of theta graphs). Also proved every rank-2 or corank-2 matroid h*-polynomial is ultra log-concave of order equal to its degree."
+        },
+        {
+          "authors": [
+            "George N. Watson"
+          ],
+          "citation_id": "WATSON-1944-BESSEL",
+          "date": "1944",
+          "locator": "Cambridge University Press (1944), Chapters XV-XVI (Lommel & Hurwitz zero theorems)",
+          "title": "A Treatise on the Theory of Bessel Functions (2nd ed.)",
+          "verified_fact": "Classical reference for Lommel's theorem (all nonzero zeros of J_nu(x) are real and simple for nu > -1; same for J'_nu(x) for nu > 0 by Rolle/Lommel), Bessel recurrence J_{nu-1} - J_{nu+1} = 2 J'_nu, and Debye uniform asymptotic expansions. Does not classify alternating finite Bessel sums Psi_{K, nu}(x) = sum_{j=0}^{K-1} (-1)^j J_{nu+2j}(x) for K >= 3."
+        },
+        {
+          "authors": [
+            "David G. Wagner",
+            "Petter Branden"
+          ],
+          "citation_id": "WAGNER-1992-HADAMARD-SECTOR",
+          "date": "1992",
+          "locator": "J. Math. Anal. Appl. 163 (1992), 459-483 & Branden survey arXiv:1410.6601 [math.CO]",
+          "title": "Total positivity of Hadamard products / Root sectors and log-concavity",
+          "verified_fact": "Standard theorem: any polynomial with nonnegative real coefficients whose complex roots all lie in the closed cone |arg(-z)| <= pi/3 is log-concave (and hence unimodal), because each conjugate quadratic factor z^2 + 2 r cos(theta) z + r^2 is log-concave iff cos(theta) >= 1/2 (|theta| <= pi/3) and log-concavity is preserved under multiplication of nonnegative polynomials. Also Cartesian product of lattice polytopes (diamond product of h*) preserves real-rootedness."
+        },
+        {
+          "authors": [
+            "Luis Ferroni"
+          ],
+          "citation_id": "FERRONI-2022",
+          "date": "2022",
+          "locator": "Adv. Math. 402 (2022), 108337; arXiv:2105.07578 [math.CO]",
+          "title": "Matroids are not Ehrhart positive",
+          "verified_fact": "Disproved De Loera-Haws-Koppe Ehrhart positivity using sparse paving matroids (ranks >= 3, n >= 19) via explicit additive circuit-hyperplane subtraction from hypersimplices, and popularized the conjecture that every matroid base polytope has a real-rooted h*-polynomial."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-20261224-matroid-bessel-scout"
+    },
+    {
+      "conjecture_id": "CONJ-704",
+      "frozen_at": "2026-12-24T09:43:02Z",
+      "known_limitations": [
+        "Scoped web search finds no published general-rank complex-root cone conjecture |arg(-z)| < pi/3 (or Hurwitz stability Re(z) < 0) for all matroid Ehrhart h*-polynomials after Fu's Sept 2026 disproof of Ferroni's real-rootedness conjecture; scoped search is not a certificate of global unsolvedness.",
+        "SIGNIFICANT EMPIRICAL GAP IN RANK >= 3 (honest caveat for Blue Team): In our Stage 2 probes, EVERY tested rank >= 3 matroid (sparse paving including negative-Ehrhart n=19..28 up to r=14, projective/affine planes PG(2,2..5) & AG(2,3..4), pencils, 2- and 3-line paving matroids up to n=60, panhandle matroids, and rank-3/rank-4 generalized theta matroids M_{3,4}/M_{4,5}) was 100% REAL-ROOTED (angle = 0 deg!). Thus we have ZERO non-real-rooted rank >= 3 calibration points to check whether rank >= 3 matroids stay near 2 deg or can approach/cross pi/3 = 60 deg.",
+        "CONJ-704 strictly implies log-concavity and De Loera-Haws-Koppe unimodality for ALL matroid h*-polynomials (via Wagner/Branden pi/3 sector theorem), and strictly implies Hurwitz stability (Re(z) < 0), making it substantially stronger than log-concavity / unimodality while strictly weaker than Ferroni's disproved real-rootedness conjecture.",
+        "The threshold pi/3 is canonical from complex-factor log-concavity (cos(theta) >= 1/2), NOT empirically tight for matroids (observed max angle across all tested matroids is 1.425 deg finite / 1.992 deg asymptotic — a 30x gap to 60 deg!)."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "probe_matroid_hstar_01, 03, 04: all tested sparse paving matroids M(r, n, lambda) for r=3..14, n=6..35 (including Ferroni negative-Ehrhart cases n=19..28 with up to 6 negative Ehrhart coeffs) are 100% real-rooted (angle = 0 deg) and strictly ULC.",
+        "probe_matroid_hstar_16, 17, 18: all tested rank-3 paving matroids (PG(2,2..5), AG(2,3..4), pencils, 2-line and 3-line triangles, near-pencils up to n=60), panhandle matroids, and rank-3/rank-4 generalized theta matroids M_{3,4}, M_{4,5} are 100% real-rooted (angle = 0 deg) and strictly ULC.",
+        "probe_matroid_hstar_21: Cartesian product / matroid direct sum (diamond product of h*) shrinks a 45 deg synthetic complex root immediately down to 0 deg (real-rooted) at k=2, 3, 4, confirming direct sums do not amplify complex root angles.",
+        "probe_matroid_hstar_22 & 23: across all known non-real-rooted rank-2 matroids and all K=3..35 Bessel scaling limits, max |arg(-z)| <= 1.99205 deg << 60 deg = pi/3."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jesus A. De Loera",
+            "David C. Haws",
+            "Matthias Koppe"
+          ],
+          "citation_id": "DELOERA-HAWS-KOPPE-2009",
+          "date": "2009",
+          "locator": "Discrete Comput. Geom. 42 (2009), no. 4, 670-702; arXiv:0710.4346 [math.CO]",
+          "title": "Ehrhart polynomials of matroid polytopes and polymatroids",
+          "verified_fact": "Conjectured that (1) every matroid base polytope is Ehrhart positive and (2) every matroid base polytope has a unimodal Ehrhart h*-polynomial. (1) was disproved by Ferroni (2022); (2) remains open for general matroids."
+        },
+        {
+          "authors": [
+            "Luis Ferroni"
+          ],
+          "citation_id": "FERRONI-2022",
+          "date": "2022",
+          "locator": "Adv. Math. 402 (2022), 108337; arXiv:2105.07578 [math.CO]",
+          "title": "Matroids are not Ehrhart positive",
+          "verified_fact": "Disproved De Loera-Haws-Koppe Ehrhart positivity using sparse paving matroids (ranks >= 3, n >= 19) via explicit additive circuit-hyperplane subtraction from hypersimplices, and popularized the conjecture that every matroid base polytope has a real-rooted h*-polynomial."
+        },
+        {
+          "authors": [
+            "Luis Ferroni",
+            "Benjamin Schroter"
+          ],
+          "citation_id": "FERRONI-SCHROTER-2024",
+          "date": "2024",
+          "locator": "J. Lond. Math. Soc. / arXiv:2208.04893 [math.CO]",
+          "title": "Valuative invariants for large classes of matroids",
+          "verified_fact": "Developed valuative additive Ehrhart and h*-decomposition formulas for split and paving matroids via stressed hyperplanes and cyclic flats; studied real-rootedness and positivity for sparse paving, minimal, and split matroid families."
+        },
+        {
+          "authors": [
+            "Houshan Fu"
+          ],
+          "citation_id": "FU-2026-ARXIV-2609-37439",
+          "date": "2026-09",
+          "locator": "arXiv:2609.37439 [math.CO] (September 2026)",
+          "title": "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h*-polynomials",
+          "verified_fact": "Proved that the Ehrhart h*-polynomial of a rank-2 matroid with exactly 3 parallel classes is real-rooted whenever its smallest parallel class has size <= 3, and disproved Ferroni's general real-rootedness conjecture via loopless rank-2 matroids with parallel-class sizes (4, 561, 600) and (4, a, a+29) for sufficiently large a (dually cycle matroids of theta graphs). Also proved every rank-2 or corank-2 matroid h*-polynomial is ultra log-concave of order equal to its degree."
+        },
+        {
+          "authors": [
+            "Ying Cao",
+            "Houshan Fu"
+          ],
+          "citation_id": "CAO-FU-2026-ARXIV-2610-40496",
+          "date": "2026-10",
+          "locator": "arXiv:2610.40496 [math.CO] (October 2026)",
+          "title": "Real-rooted Ehrhart h*-polynomials of crown posets and wheel and whirl matroids",
+          "verified_fact": "Proved that wheel and whirl matroid base polytopes (and crown order polytopes) have real-rooted h*-polynomials with distinct negative roots and strictly ultra log-concave coefficient sequences."
+        },
+        {
+          "authors": [
+            "Petter Branden",
+            "June Huh"
+          ],
+          "citation_id": "BRANDEN-HUH-2020",
+          "date": "2020",
+          "locator": "Ann. of Math. (2) 192 (2020), no. 3, 821-891; arXiv:1902.03719 [math.CO]",
+          "title": "Lorentzian polynomials",
+          "verified_fact": "Introduced Lorentzian polynomials bridging Hodge-Riemann relations, convex geometry, and matroid log-concavity (settling Mason's conjectures); does not establish ultra log-concavity or complex root sector bounds for matroid Ehrhart h*-polynomials."
+        },
+        {
+          "authors": [
+            "David G. Wagner",
+            "Petter Branden"
+          ],
+          "citation_id": "WAGNER-1992-HADAMARD-SECTOR",
+          "date": "1992",
+          "locator": "J. Math. Anal. Appl. 163 (1992), 459-483 & Branden survey arXiv:1410.6601 [math.CO]",
+          "title": "Total positivity of Hadamard products / Root sectors and log-concavity",
+          "verified_fact": "Standard theorem: any polynomial with nonnegative real coefficients whose complex roots all lie in the closed cone |arg(-z)| <= pi/3 is log-concave (and hence unimodal), because each conjugate quadratic factor z^2 + 2 r cos(theta) z + r^2 is log-concave iff cos(theta) >= 1/2 (|theta| <= pi/3) and log-concavity is preserved under multiplication of nonnegative polynomials. Also Cartesian product of lattice polytopes (diamond product of h*) preserves real-rootedness."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-20261224-matroid-bessel-scout"
+    }
+  ],
+  "stage2b_audit_report": {
+    "audited_at": "2026-12-24T10:03:22Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-701",
+        "fatal_kill_accepted": true,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-01"
+        ],
+        "pairwise_losses": 3,
+        "pairwise_wins": 0,
+        "recommended_action": "ARCHIVE_KILLED: do not register in Gate D.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-702",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 3,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-02"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-703",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 1,
+        "pairwise_wins": 2,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-07"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-704",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-09"
+        ],
+        "pairwise_losses": 2,
+        "pairwise_wins": 1,
+        "recommended_action": "RESOLVE_BEFORE_GATE_D: close open blocking objection(s) ['OBJ-09'] first.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": false,
+    "debate_id": "matroid-ehrhart-bessel-chirp-stage2b-20261224",
+    "killed_candidates": [
+      "CONJ-701"
+    ],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 8,
+      "deferred": 0,
+      "rejected": 0,
+      "repaired": 2
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-702",
+      "CONJ-703",
+      "CONJ-704"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "1525ecf5-6bac-4b0d-a0d5-6df158cbc1ba",
+    "blue_team_provider_model": "antigravity:isolated-research-subagent-blue-matroid2026",
+    "candidate_ids": [
+      "CONJ-701",
+      "CONJ-702",
+      "CONJ-703",
+      "CONJ-704"
+    ],
+    "debate_id": "matroid-ehrhart-bessel-chirp-stage2b-20261224",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "CRF2_quick_kill",
+        "blocking_for_promotion": true,
+        "closing_note": "FATAL_KILL as an open conjecture (Zone D); unconditionally promoted to proved_structural_theorems as THM-M70-6.",
+        "concrete_witness": "Both isolated Stage 2b teams independently proved CONJ-701 unconditionally in 10 elementary lines (re-verified symbolically diff == 0 and to 2.88e-56 in probe_24): setting mu = nu + 3 > 2 reduces Psi_{4,nu}(x) = 0 to f_mu(z) := x J'_mu/J_mu = 2 - 2(mu^2-4)/(z - (2mu^2+4)) =: R_mu(z) (z=x^2). For Im(z) != 0, Watson's Mittag-Leffler expansion gives Im(f_mu) and Im(R_mu) strictly opposite signs whenever mu^2 > 4 (nu > -1); Psi_{4,nu}(iy) = i^nu sum I_{nu+2j}(y) != 0 rules out z < 0; strict opposite monotonicity f'_mu < 0 < R'_mu and G'(+/-sqrt(2mu^2+4)) = -6mu^2 J'_mu != 0 force simplicity.",
+        "conjecture_id": "CONJ-701",
+        "final_status": "accepted",
+        "obj_id": "OBJ-01",
+        "red_team_stance": "CONCEDE",
+        "severity": "FATAL_KILL"
+      },
+      {
+        "axis_or_gate": "CRF0_CRF6_baseline_split",
+        "blocking_for_promotion": false,
+        "closing_note": "Rescoped cleanly with explicit Fu (2026) CRF0 attribution and honest V6 = 1 cap (non-blocking).",
+        "concrete_witness": "Fu (Sept 2026, arXiv:2609.37439) already proved real-rootedness for m = 3, s(M) <= 3 (which includes 100% of s(M) = 1). Additionally, THM-M70-6 now proves the b -> inf cliff asymptotics of s(M) = 5. The genuinely open claim is explicitly rescoped to (s(M) = 5, m >= 3) U (s(M) in {2,3}, m >= 4).",
+        "conjecture_id": "CONJ-702",
+        "final_status": "repaired",
+        "obj_id": "OBJ-02",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "V4_finite_b_scaffold_cap",
+        "blocking_for_promotion": false,
+        "closing_note": "Hard-blocks PROGRAM_ANCHOR (requires V4 = 2); CONJ-702 remains a clean 10/12 Zone B SERIOUS_CONJECTURE.",
+        "concrete_witness": "THM-M70-6's Herglotz pole is specific to the b -> inf, fixed-g Bessel scaling limit; no uniform finite-b multiplier/interlacing scaffold yet bridges THM-M70-6 to sub-cliff 0 <= c-b < 5, proportional c = alpha*b, bulk roots m = Theta(b), or m >= 4 head perturbations, and rank-2 disjoint-cut algebra does not transfer to rank >= 3. Both teams independently cap V4 = 1.",
+        "conjecture_id": "CONJ-702",
+        "final_status": "accepted",
+        "obj_id": "OBJ-03",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V3_wkb_uniform_remainder",
+        "blocking_for_promotion": false,
+        "closing_note": "Disclosed honestly as a minor technical lemma gap in necessity for large s (non-blocking).",
+        "concrete_witness": "Necessity of s in {1,2,3,5} is certified to 45 digits across s = 4 and s = 6..21 (establishing sharp two-sided isolation of s = 5), but proving complex zeros for ALL s >= 6 rigorously still needs uniform O(nu^{-2}) Debye remainder bounds in THM-M70-3.",
+        "conjecture_id": "CONJ-702",
+        "final_status": "accepted",
+        "obj_id": "OBJ-04",
+        "red_team_stance": "CONCEDE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "V6_brittle_non_alg_extremum",
+        "blocking_for_promotion": false,
+        "closing_note": "Blue-Team witness overrides Red-Team V6=2 to V6=1 (non-blocking); strict bound defended by kappa_1 < 0 witness.",
+        "concrete_witness": "While exact O(1/b) expansion rebuts finite-b overshoot along M_2(4, b, b+39) (kappa_1(35) = -608.6595 deg*b < 0, verified to b = 10^6: 1.9914380 deg < 1.99204672 deg), the literal bound theta_2* = 1.9920467178 deg is a delicate integer-rounding extremum just below continuous nu = 37.25 (1.992373 deg), and joint scalings g ~ c*sqrt(b) or proportional c = alpha*b at b >= 1000 remain unproven.",
+        "conjecture_id": "CONJ-703",
+        "final_status": "accepted",
+        "obj_id": "OBJ-05",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V2_V4_rank2_payoff_cap",
+        "blocking_for_promotion": false,
+        "closing_note": "Blue-Team witness overrides Red-Team V2=2 to V2=1 alongside consensus V4=1; locks CONJ-703 at 9/12 Zone B.",
+        "concrete_witness": "Rank-2/corank-2 ULC and unimodality are already proved by Fu (2026); the new qualitative payoff (rank-2 Hurwitz stability) only needs |arg(-z)| < 90 deg, not 1.99204672 deg, and a 0.05 deg refutation would leave Hurwitz stability intact. No algebraic proof scaffold currently reaches an exact 10-digit global supremum before proving rank-2 Hurwitz stability.",
+        "conjecture_id": "CONJ-703",
+        "final_status": "accepted",
+        "obj_id": "OBJ-06",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V5_probe03_low_dps_bug",
+        "blocking_for_promotion": false,
+        "closing_note": "Probe 03 bug logged cleanly in Lakatos ledger; all CONJ-703 receipts rely strictly on 45-650 digit probes 22-24.",
+        "concrete_witness": "Blue Team exposed that probe_matroid_hstar_03_big_frontier.py's find_complex_root_fast (dps=60) emits catastrophic-cancellation false negatives at deg >= 1000 (e.g. M_2(4, 1000, 1039)), and probe_22 tested proportional regimes only at b <= 150. Superseded by 400-650 digit probes 12/23/24.",
+        "conjecture_id": "CONJ-703",
+        "final_status": "repaired",
+        "obj_id": "OBJ-07",
+        "red_team_stance": "CONCEDE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "V3_30x_uncalibrated_gap",
+        "blocking_for_promotion": false,
+        "closing_note": "Both teams independently cap V3 = 1 (blocking PROGRAM_ANCHOR).",
+        "concrete_witness": "The pi/3 = 60 deg threshold is imported from Wagner/Branden generic polynomial log-concavity rather than calibrated to any matroid extremizer; the global observed maximum (1.99205 deg) sits 30.1x below 60 deg.",
+        "conjecture_id": "CONJ-704",
+        "final_status": "accepted",
+        "obj_id": "OBJ-08",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V5_rank3_blind_spot",
+        "blocking_for_promotion": true,
+        "closing_note": "BLOCKS Gate-D promotion and Zone B archiving until a connected (rank >= 3, corank >= 3) non-RR scaling limit is derived.",
+        "concrete_witness": "ZERO non-real-rooted connected (rank >= 3, corank >= 3) calibration points exist in Stage 2 probes (rank-3 paving scanned only up to n = 60 vs rank-2 onset n = 1165). Furthermore, probe_21's synthetic direct-sum angle-collapse claim is refuted by explicit loopless coloop-free rank-3..7 direct sums M_2(4, 1200, 1239) (+) U_{1,2} (independently verified in probe_24: 1.424125 deg -> 1.99205 deg as b->inf).",
+        "conjecture_id": "CONJ-704",
+        "final_status": "accepted",
+        "obj_id": "OBJ-09",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V1_V4_no_rank3_mechanism",
+        "blocking_for_promotion": false,
+        "closing_note": "Locks CONJ-704 at V=(1,2,1,1,1,1) = 7/12 (Zone M WORKING_HYPOTHESIS).",
+        "concrete_witness": "Fallback relaxation of Ferroni's disproved conjecture with no currently known matroidal mechanism (Lorentzian/Hodge-Riemann/valuative) controlling univariate h* complex root sectors in general rank.",
+        "conjecture_id": "CONJ-704",
+        "final_status": "accepted",
+        "obj_id": "OBJ-10",
+        "red_team_stance": "CONCEDE",
+        "severity": "MODERATE_CAVEAT"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-702",
+        "candidate_b": "CONJ-703",
+        "decisive_witness": "Under strict witness-beats-rhetoric adjudication, CONJ-702 (consensus 10/12, Zone B, 0 blockers) narrowly beats CONJ-703 (9/12 after Blue-Team OBJ-05/06 witnesses cap V2=1 and V6=1, overriding Red-Team's initial 11/12 preference). Both share V1=2, V3=2, V4=1, V5=2 and the rank-2 <-> Bessel bridge, but CONJ-702 states a robust non-monotone combinatorial classification anchored by our proved THM-M70-6 (V2=2), whereas CONJ-703 hinges on a delicate 10-digit non-algebraic rounding extremum whose small failure leaves rank-2 Hurwitz stability and Fu's ULC intact (V2=1).",
+        "margin": "NARROW",
+        "winner": "CONJ-702"
+      },
+      {
+        "candidate_a": "CONJ-702",
+        "candidate_b": "CONJ-704",
+        "decisive_witness": "CONJ-702 (10/12, Zone B SERIOUS_CONJECTURE, 0 blockers) has a razor-sharp two-sided phase transition (s=4 fails, s=5 asymptotically proved via THM-M70-6, s=6..21 fail) verified across 7,700+ multi-partition instances, decisively outranking Zone M blocked CONJ-704 (7/12, blocked by OBJ-09 with 30.1x gap and zero connected rank >= 3, corank >= 3 non-real-rooted witnesses).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-702"
+      },
+      {
+        "candidate_a": "CONJ-702",
+        "candidate_b": "CONJ-701",
+        "decisive_witness": "CONJ-701 is killed as an open conjecture (OBJ-01 CRF2 -> unconditionally proved as THM-M70-6), whereas CONJ-702's finite-b, sub-cliff, proportional, and m >= 4 excess-mass classification remains genuinely open and is directly strengthened by THM-M70-6.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-702"
+      },
+      {
+        "candidate_a": "CONJ-703",
+        "candidate_b": "CONJ-704",
+        "decisive_witness": "CONJ-703 (9/12, Zone B SERIOUS_CONJECTURE, 0 blockers) has an explicit matroid-Bessel mechanism (V1=2), a sharp 10-digit asymptotic extremum backed by exact O(1/b) slope -608.6595 deg*b verified to b=10^6 (V3=2, V5=2), and implies open rank-2 Hurwitz stability, clearly beating uncalibrated Gate-D-blocked CONJ-704 (7/12, Zone M, OBJ-08/09/10).",
+        "margin": "CLEAR",
+        "winner": "CONJ-703"
+      },
+      {
+        "candidate_a": "CONJ-703",
+        "candidate_b": "CONJ-701",
+        "decisive_witness": "CONJ-701 is killed via CRF2 (unconditionally proved as THM-M70-6), whereas CONJ-703 is a genuinely open Zone B conjecture (9/12) that survived the finite-b overshoot stress test to b = 10^6.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-703"
+      },
+      {
+        "candidate_a": "CONJ-704",
+        "candidate_b": "CONJ-701",
+        "decisive_witness": "CONJ-701 is no longer an open conjecture (CRF2 FATAL_KILL -> THM-M70-6), whereas CONJ-704 remains an open (though currently blocked in Zone M) general-rank working hypothesis implying DLHK unimodality.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-704"
+      }
+    ],
+    "recorded_at": "2026-12-24T10:03:22Z",
+    "red_response_id": "aab78062-4257-4a82-a9de-4ba1fa17f9ef",
+    "red_team_provider_model": "antigravity:isolated-research-subagent-red-matroid2026",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-701": "b97f4f22c6de0992c1609b0a977285785ea70ea270e312ac2ecc01d2a587f4c0",
+      "CONJ-702": "c9055f8a5e60d5a2b26fa0e6df41d752f2853aef679d61d515359ee8be160426",
+      "CONJ-703": "89e6af2c709673f505cb0bb8e98b0898cadc985e8d270b4bc2f95bb83b54ec41",
+      "CONJ-704": "fda1dd01b3b3eb994a5872e65e2334a30ddab46f9c3eed96a32a2f8e61f81750"
+    }
+  },
+  "valuations": [
+    {
+      "candidate_sha256": "31638074f5d27532d07ba32e1a468b4e5745a286a9f3c2a13725854e7ddab810",
+      "conjecture_id": "CONJ-701",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 0
+      },
+      "eligible_for_gate_d_review": false,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-24T10:03:22Z",
+      "evaluator_model": "antigravity:stage2-matroid-bessel-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 0
+      },
+      "red_flags": [
+        "CRF2_unscreened_quick_kill"
+      ],
+      "release_eligible": false,
+      "routing_summary": "Blocked in Zone D (LOCAL_EXERCISE) by flags ['CRF2_unscreened_quick_kill']; archive witness and do NOT consume Stage-2 debate or Gate-D budget.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:03:22Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-701",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "b97f4f22c6de0992c1609b0a977285785ea70ea270e312ac2ecc01d2a587f4c0",
+      "stage2a_literature_status": "open",
+      "tier": "LOCAL_EXERCISE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 6,
+      "world_impact": {
+        "w1_mechanism": "method_infrastructure",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "none",
+        "w4_modeling_gaps": [
+          "Proved theorem (THM-M70-6), NOT an open conjecture; blocked in Zone D as a conjecture candidate."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "D_sterile_or_exercise"
+    },
+    {
+      "candidate_sha256": "545af30087f16faa48aded5d1424277c17603b747726f53822956309d72283f4",
+      "conjecture_id": "CONJ-702",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-12-24T10:03:22Z",
+      "evaluator_model": "antigravity:stage2-matroid-bessel-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=10/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:03:22Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-702",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "c9055f8a5e60d5a2b26fa0e6df41d752f2853aef679d61d515359ee8be160426",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 10,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure algebraic combinatorics / matroid Ehrhart theory; no direct non-mathematical engineering delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "5e0b19bed67151ae6b72ae93a6bed18dad56c648d3aa48a4c2c0f320f5c2e27b",
+      "conjecture_id": "CONJ-703",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 1,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-12-24T10:03:22Z",
+      "evaluator_model": "antigravity:stage2-matroid-bessel-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 1,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:03:22Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-703",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "89e6af2c709673f505cb0bb8e98b0898cadc985e8d270b4bc2f95bb83b54ec41",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure algebraic combinatorics / complex polynomial geometry; no direct non-mathematical delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "0c7a23902a2505ce910dae95a4960429dadffccbd0bb9d5ed7a507aaf7ac70e1",
+      "conjecture_id": "CONJ-704",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-24T10:03:22Z",
+      "evaluator_model": "antigravity:stage2-matroid-bessel-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Placed in local backlog (WORKING_HYPOTHESIS in M_isolated_or_local_math, V-sum=7/12); suitable for low-cost local probing rather than expensive Stage-2 debate.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:03:22Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-704",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "fda1dd01b3b3eb994a5872e65e2334a30ddab46f9c3eed96a32a2f8e61f81750",
+      "stage2a_literature_status": "open",
+      "tier": "WORKING_HYPOTHESIS",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 7,
+      "world_impact": {
+        "w1_mechanism": "method_infrastructure",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "30.1x uncalibrated gap and zero connected (rank >= 3, corank >= 3) non-real-rooted calibration points; pure algebraic combinatorics with no direct non-mathematical delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "M_isolated_or_local_math"
+    }
+  ]
+}

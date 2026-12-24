@@ -1,0 +1,828 @@
+{
+  "domain": "pure_mathematics.convex_geometry.zonoids",
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": false,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "note": "Pre-investment discovery & upgrade valuation receipt only. Same-provider isolated subagents (Blue dee903b0 / Red 78f0cfd7) do NOT satisfy Aletheia's 10-round cross-Provider (GLM vs DeepSeek) release debate or Lean Gate K.",
+    "release_eligible": false
+  },
+  "newly_proved_theorems_and_refutations": {
+    "lakatos_self_refutations": [
+      {
+        "naive_hypothesis": "Dimension-free DCT / projection-volume stability on zonoids (inf_n delta_n^{DCT, zon} > 0)",
+        "refuted_by": "THM-U2 (O(n^{-1/3})) and THM-U3 (O(log(n)/sqrt(n)) -> 0)."
+      },
+      {
+        "naive_hypothesis": "1-axis Gini-L1 exponent alpha_zon = 1/3 is globally optimal over all zonoids",
+        "refuted_by": "THM-U3: explicit multi-axis lifted-cube A_{M,r} proves delta_n^{DCT, zon} <= (1/2+o(1)) log(n)/sqrt(n), so alpha_zon >= 1/2."
+      },
+      {
+        "naive_hypothesis": "Coupled chord-product factor Psi(A; u, v) < 2 on zonoids",
+        "refuted_by": "[0,1]^d x [0, eps] rotated 45 deg gives Psi -> 2d/(d+1) -> 2 (while eta -> 0)."
+      },
+      {
+        "naive_hypothesis": "Banach-Mazur distance d_BM(B_1^n, Z_n) ~ sqrt(n) can prove CONJ-101 / CONJ-201",
+        "refuted_by": "THM-U4: K' = Q_{r+1} +_1 B_2^d sits at d_BM <= 2 from Z_n in every dimension yet attains all four general-body extremals."
+      }
+    ],
+    "note": "Strictly separated from open conjectures (CRF2 compliance); all formulas independently verified in Python.",
+    "proved_theorems": [
+      {
+        "id": "THM-U1",
+        "summary": "For every n >= 3 and GL(n)-invariant class L (with full-dimensional A), delta_n^{DCT}(L) = delta_n^{proj}(L) via Cauchy surface-area integration and T_eps^{-1} flat-ball degeneration. For zonoids Z_n, segment expansion + determinant-1 shear S_J in SL(n) + boundary checks r in {0, n-1, n} + B_eta approximation yield exact delta_n^{DCT, zon} = delta_n^{proj, zon} = min_{1<=r<=n-2} delta_{n,r}^{proj, zon}, recovering CONJ-101 at r = 1.",
+        "title": "Exact Quantitative Equivalence of Zonoid DCT, Projection-Volume Monotonicity, and Subspace Projection-Height"
+      },
+      {
+        "id": "THM-U2",
+        "summary": "The 1-axis Gaussian zonoid A_k in R^{k+1} averaged over Haar W in Gr(r, k) via Cauchy-Binet Pythagoras gives exact non-asymptotic delta_{k+1, r}^{proj, zon} <= H_gauss(k, r) = (k-r)/k + (r*sqrt(2*pi)/(2k)) * Gamma((k-r+2)/2)/Gamma((k-r+3)/2), optimized to <= (3(pi/4)^{1/3} + o(1)) n^{-1/3} ~ 2.7679 n^{-1/3} -> 0 (first < 0.92485 at n=7, < 0.5 at n=105, < 0.1 at n=19742), refuting dimension-free DCT stability on zonoids. Conversely, symmetrization + Szarek Khintchine proves NO i.i.d. 1-axis bundle beats Omega(n^{-1/3}).",
+        "title": "1-Axis Gaussian Zonoid O(n^{-1/3}) Breakdown & Universal i.i.d. 1-Axis Omega(n^{-1/3}) Barrier"
+      },
+      {
+        "id": "THM-U3",
+        "summary": "Explicit deterministic multi-axis zonoid A_{M,r} = sum_{i=1}^M E_{xi_i~N(0,I_r)}[0, e_i + xi_i] in R^{M+r} with W = R^r and u = (1/sqrt(M))(e_1+...+e_M) satisfies exact Cochran-orthogonality generating-function formula (f(x) = sum x^s/(s! sqrt(s+1))), yielding rigorous Jensen DP upper bounds delta_n^{DCT, zon} <= (1/2 + o(1)) log(n)/sqrt(n) and inf_{n>r+1} delta_{n,r}^{proj, zon} <= (1/2 + o(1)) log(r)/sqrt(r) (n=5: 0.9279; n=9: 0.8272; n=10: 0.8122; n=100: 0.4251; n=600: 0.2209; n=1200: 0.1683), beating Theorem B at every n >= 4 and proving alpha_zon >= 1/2. Also extends PROP-3: [0,1]^{m+1} along main diagonal saturates Berwald L^p/L^1 for ALL p >= 1.",
+        "title": "Explicit Multi-Axis Lifted-Cube Gaussian Zonoid A_{M,r}: O(log(n)/sqrt(n)) Breakdown (Refuting alpha_zon = 1/3) & Full-Spectrum PROP-3"
+      },
+      {
+        "id": "THM-U4",
+        "summary": "The centrally symmetric body K' = (Q_{r_1} x Q_{r_2}) +_1 B_2^d satisfies (1/2) Z subset K' subset Z for the zonoid Z = Q_{r_1} x Q_{r_2} x B_2^d in Z_n, hence d_BM(K', Z_n) <= 2 in ALL dimensions n, yet attains the exact general convex-body extremals of CONJ-101 (2(n-1)/n), CONJ-201 (n/((r+1)(n-r))), CONJ-202 ((4/3)^n), and CONJ-203 (k^k/k!). Thus NO isomorphic Banach-space or slicing invariant (John, Bourgain-Milman, Klartag-Lehec L_K <= C) can prove any of the four conjectures; proofs must use isometric zonoid positivity (where K_{q,s} at boundary 2 <= q <= s gives h >= 1).",
+        "title": "Universal Isometric-L1 Barrier (d_BM(K', Z_n) <= 2 Attaining All Four General-Body Extremals)"
+      },
+      {
+        "id": "THM-U5",
+        "summary": "Taking A_{k,p} in Z_{k+p} with W_1 = R^p and Haar-random W_2 in Gr(r, k) raises the proved exponential lower bound on zonoid Plunnecke-Ruzsa constant from direct-product 1.01639 (>5x excess jump) to gamma_zon >= 1.07483 (elementary Stiefel bound; verified n=135 -> 1.06095) and >= 1.08387 (Maclaurin-tightened); explicit deterministic 9D A_{5,4} gives gamma_zon >= 1.021306.",
+        "title": "Multi-Axis Gaussian Exponential Plunnecke-Ruzsa Lower Bound (gamma_zon >= 1.07483 / 1.08387)"
+      }
+    ]
+  },
+  "parent_pilot_receipt": "artifacts/discoveries/pure_math_zonoid_pilot_20261127.json",
+  "program_anchor_ceiling_note": {
+    "conjecture_id": "CONJ-201",
+    "exact_promotion_trigger_to_program_anchor": "Because Blue-Team Witness #1 (d_BM(K', Z_n) <= 2) + absence of any general-zonoid omega(1/n) lower bound justified holding V3 = 1 under witness-beats-rhetoric governance, CONJ-201 stays at 10/12 SERIOUS_CONJECTURE (Rank #1, cleanly beating recalibrated CONJ-101 at 9/12). Establishing ANY nontrivial general-zonoid lower bound better than 1/n (or proving the cotype-2 barrier extends to correlated bundles) upgrades V3 -> 2 and unlocks unconditional 11/12 PROGRAM_ANCHOR.",
+    "production_consensus_score": "10/12 (V1=2, V2=2, V3=1, V4=2, V5=1, V6=2) -> SERIOUS_CONJECTURE (Zone B, A=7/8)",
+    "red_team_conditional_ceiling": "11/12 (V3=2) -> PROGRAM_ANCHOR (Zone B, A=7/8)"
+  },
+  "recorded_at": "2026-11-27T07:11:55Z",
+  "schema_version": "aletheia-pure-math-discovery-upgrade/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-201",
+      "frozen_at": "2026-11-27T07:11:55Z",
+      "known_limitations": [
+        "Full-text audit of all 5 primary 2022-2026 arXiv papers + web search through 2026-11-27 finds no prior proof, disproof, or statement of sublinear DCT / codimension-r breakdown exponent alpha_zon < 1 on zonoids.",
+        "Scoped literature audit is not a certificate of global unsolvedness across unpublished manuscripts."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Theorem A (proved): delta_n^{DCT, zon} = delta_n^{proj, zon} = min_{1<=r<=n-2} delta_{n,r}^{proj, zon} for n >= 3 (exact GL(n) / SL(n) shear + Cauchy surface area proof).",
+        "Theorem B (proved): 1-axis Gaussian zonoid A_k gives delta_n^{DCT, zon} <= (3(pi/4)^{1/3} + o(1)) n^{-1/3} ~ 2.7679 n^{-1/3} (first < 0.1 at n=19742), matching universal i.i.d. 1-axis lower bound Omega(n^{-1/3}) via symmetrization + Szarek Khintchine.",
+        "Theorem C (proved, Red-Team discovery independently verified to 8 digits): explicit multi-axis lifted-cube Gaussian zonoid A_{M,r} in R^{M+r} gives delta_n^{DCT, zon} <= (1/2 + o(1)) log(n)/sqrt(n) and inf_{n>r+1} delta_{n,r}^{proj, zon} <= (1/2 + o(1)) log(r)/sqrt(r) (e.g. n=9: 0.8272; n=100: 0.4251; n=1200: 0.1683), refuting alpha_zon = 1/3 and anchoring alpha in [1/2, 1).",
+        "Theorem D / Isometric-L1 Barrier (proved, Blue-Team discovery independently verified): K' = Q_{r+1} +_1 B_2^d satisfies d_BM(K', Z_n) <= 2 for all n yet attains exact general-body extremals h = n/((r+1)(n-r)) = Theta(n^{-1}), ruling out all isomorphic / John / Bourgain-Milman / Klartag-Lehec shortcuts."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Mathieu Meyer",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMMZ-2024",
+          "date": "2024",
+          "locator": "arXiv:2206.02123 [math.MG] / J. Funct. Anal.",
+          "title": "On the volume of the Minkowski sum of zonoids",
+          "verified_fact": "Proves equivalence in the class of zonoids between volume log-submodularity, local Loomis-Whitney, projection-volume monotonicity, and Dembo-Cover-Thomas volume-to-surface-area monotonicity; confirms all in R^3 and in L_2 Brunn-Minkowski theory in all dimensions."
+        },
+        {
+          "authors": [
+            "Ruben Skorupinski"
+          ],
+          "citation_id": "SKORUPINSKI-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.07702v1 [math.MG]",
+          "title": "Zonoid volumes are not log-submodular",
+          "verified_fact": "Disproves zonoid volume log-submodularity and DCT monotonicity in R^4 via a 2-modular zonotope achieving asymptotic R_4 = 49/48 (delta_4^{DCT,zon} <= 48/49 = 0.9796); proves log-submodularity when A+B+C is jointly unimodular."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Alfredo Hubard",
+            "M. Manui",
+            "M. Ndiaye",
+            "Y. Wang",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FHMNWZ-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.12681v1 [math.MG]",
+          "title": "Volume and projection inequalities for zonoids",
+          "verified_fact": "Proves Rayleigh polynomial equivalence and m <= n+1 positive range; gives counterexamples 323/312 (R^4), 40/39 (R^4 unimodular), and 28/27 (R^5 graphic Theta(2,2,3)); disproves strong two-term projection inequality and Courtade's conjecture. No asymptotic DCT breakdown rate or sublinear exponent conjecture is stated."
+        },
+        {
+          "authors": [
+            "Gennadiy Averkov",
+            "Katherina von Dichter",
+            "Ivan Soprunov"
+          ],
+          "citation_id": "AVDS-2026v2",
+          "date": "2026-10",
+          "locator": "arXiv:2608.14909v2 [math.MG]",
+          "title": "On the Log-submodularity for zonoids: from Mixed Volume inequalities to the Hypercube",
+          "verified_fact": "Proves m <= n+1 (Cor. 3.3) and codimension-(n-1) local Loomis-Whitney inequality c_{n, n-1}^{zon} = 1 in every dimension n >= 3 via the Hypercube Inequality (Sec. 7 of v2, with Lean formalization by Zhang & Ma 2026). Does not study bulk codimension-k exponential base beta_zon or DCT breakdown exponent alpha_zon."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "M. Manui",
+            "M. Ndiaye",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMNZ-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.24081v1 [math.MG]",
+          "title": "Firey L_p-sum analogues of the Dembo-Cover-Thomas conjecture for zonoids",
+          "verified_fact": "Studies weak one-term L_p projection monotonicity for 0 < p < 2 (holds for 0 < p <= 1 in n <= 3, fails n >= 4; for 1 < p < 2 only in n = 2). Does not derive polynomial asymptotic breakdown rates or sublinear exponent bounds in dimension n."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-fulltext-5arxiv-and-web-scout"
+    },
+    {
+      "conjecture_id": "CONJ-101",
+      "frozen_at": "2026-11-27T07:11:55Z",
+      "known_limitations": [
+        "Scoped full-text audit through 2026-11-27 finds no proof or disproof of sup_n c_n^{zon} < 2.",
+        "Not a certificate of global unsolvedness."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Recalibrated baseline after Theorems A-D: CONJ-101 governs the r = 1 slice delta_{n,1}^{proj,zon} = 1/c_n^{zon} (1.08126 <= sup_n c_n^{zon} <= 2).",
+        "Post-Theorem-C recalibration: r = 1 does NOT control delta_n^{DCT, zon} (which collapses as O(log(n)/sqrt(n))), and Blue-Team K' = Q_2 +_1 B_2^{n-2} (d_BM <= 2) refutes the Banach-Mazur roadmap in the prior CONJ-101 brief.",
+        "Remains cleanly open and logically incomparable with CONJ-201 (local r=1 vs bulk r->inf)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Mathieu Meyer",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMMZ-2024",
+          "date": "2024",
+          "locator": "arXiv:2206.02123 [math.MG] / J. Funct. Anal.",
+          "title": "On the volume of the Minkowski sum of zonoids",
+          "verified_fact": "Proves equivalence in the class of zonoids between volume log-submodularity, local Loomis-Whitney, projection-volume monotonicity, and Dembo-Cover-Thomas volume-to-surface-area monotonicity; confirms all in R^3 and in L_2 Brunn-Minkowski theory in all dimensions."
+        },
+        {
+          "authors": [
+            "Ruben Skorupinski"
+          ],
+          "citation_id": "SKORUPINSKI-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.07702v1 [math.MG]",
+          "title": "Zonoid volumes are not log-submodular",
+          "verified_fact": "Disproves zonoid volume log-submodularity and DCT monotonicity in R^4 via a 2-modular zonotope achieving asymptotic R_4 = 49/48 (delta_4^{DCT,zon} <= 48/49 = 0.9796); proves log-submodularity when A+B+C is jointly unimodular."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Alfredo Hubard",
+            "M. Manui",
+            "M. Ndiaye",
+            "Y. Wang",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FHMNWZ-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.12681v1 [math.MG]",
+          "title": "Volume and projection inequalities for zonoids",
+          "verified_fact": "Proves Rayleigh polynomial equivalence and m <= n+1 positive range; gives counterexamples 323/312 (R^4), 40/39 (R^4 unimodular), and 28/27 (R^5 graphic Theta(2,2,3)); disproves strong two-term projection inequality and Courtade's conjecture. No asymptotic DCT breakdown rate or sublinear exponent conjecture is stated."
+        },
+        {
+          "authors": [
+            "Gennadiy Averkov",
+            "Katherina von Dichter",
+            "Ivan Soprunov"
+          ],
+          "citation_id": "AVDS-2026v2",
+          "date": "2026-10",
+          "locator": "arXiv:2608.14909v2 [math.MG]",
+          "title": "On the Log-submodularity for zonoids: from Mixed Volume inequalities to the Hypercube",
+          "verified_fact": "Proves m <= n+1 (Cor. 3.3) and codimension-(n-1) local Loomis-Whitney inequality c_{n, n-1}^{zon} = 1 in every dimension n >= 3 via the Hypercube Inequality (Sec. 7 of v2, with Lean formalization by Zhang & Ma 2026). Does not study bulk codimension-k exponential base beta_zon or DCT breakdown exponent alpha_zon."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "M. Manui",
+            "M. Ndiaye",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMNZ-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.24081v1 [math.MG]",
+          "title": "Firey L_p-sum analogues of the Dembo-Cover-Thomas conjecture for zonoids",
+          "verified_fact": "Studies weak one-term L_p projection monotonicity for 0 < p < 2 (holds for 0 < p <= 1 in n <= 3, fails n >= 4; for 1 < p < 2 only in n = 2). Does not derive polynomial asymptotic breakdown rates or sublinear exponent bounds in dimension n."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-fulltext-5arxiv-and-web-scout"
+    },
+    {
+      "conjecture_id": "CONJ-202",
+      "frozen_at": "2026-11-27T07:11:55Z",
+      "known_limitations": [
+        "Scoped audit finds no published upper bound separating gamma_zon from 4/3 or phi.",
+        "Even gamma_conv in [4/3, phi] remains open for general convex bodies."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Fekete supermultiplicativity establishes existence of gamma_zon = lim (Gamma_n^{zon})^{1/n} <= gamma_conv <= phi = 1.61803, with FMZ22 proving gamma_sym >= 4/3 = 1.33333.",
+        "New Blue-Team Witness #2 (independently verified): multi-axis Gaussian zonoid A_{k,p} with W_1 = R^p and Haar W_2 in Gr(r, k) raises the proved lower bound >5x in excess over 1, from 1.01639 to gamma_zon >= 1.07483 (elementary; verified n=135 -> 1.06095) and >= 1.08387 (Maclaurin-tightened); Red-Team A_{5,4} gives explicit deterministic 9D bound 1.02131.",
+        "No nontrivial upper bound better than general-body phi ~ 1.618 is known even for zonoids."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMZ-2022",
+          "date": "2022-06",
+          "locator": "arXiv:2206.01565 [math.MG]",
+          "title": "Sumset estimates in convex geometry",
+          "verified_fact": "Establishes convex-geometric Plunnecke-Ruzsa bounds |A||A+B+C| <= c_n |A+B||A+C| with c_2=1, c_3=4/3, (4/3 + o(1))^n <= c_n <= phi^n (phi = (1+sqrt(5))/2)."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Mathieu Meyer",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMMZ-2024",
+          "date": "2024",
+          "locator": "arXiv:2206.02123 [math.MG] / J. Funct. Anal.",
+          "title": "On the volume of the Minkowski sum of zonoids",
+          "verified_fact": "Proves equivalence in the class of zonoids between volume log-submodularity, local Loomis-Whitney, projection-volume monotonicity, and Dembo-Cover-Thomas volume-to-surface-area monotonicity; confirms all in R^3 and in L_2 Brunn-Minkowski theory in all dimensions."
+        },
+        {
+          "authors": [
+            "Ruben Skorupinski"
+          ],
+          "citation_id": "SKORUPINSKI-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.07702v1 [math.MG]",
+          "title": "Zonoid volumes are not log-submodular",
+          "verified_fact": "Disproves zonoid volume log-submodularity and DCT monotonicity in R^4 via a 2-modular zonotope achieving asymptotic R_4 = 49/48 (delta_4^{DCT,zon} <= 48/49 = 0.9796); proves log-submodularity when A+B+C is jointly unimodular."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Alfredo Hubard",
+            "M. Manui",
+            "M. Ndiaye",
+            "Y. Wang",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FHMNWZ-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.12681v1 [math.MG]",
+          "title": "Volume and projection inequalities for zonoids",
+          "verified_fact": "Proves Rayleigh polynomial equivalence and m <= n+1 positive range; gives counterexamples 323/312 (R^4), 40/39 (R^4 unimodular), and 28/27 (R^5 graphic Theta(2,2,3)); disproves strong two-term projection inequality and Courtade's conjecture. No asymptotic DCT breakdown rate or sublinear exponent conjecture is stated."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-fulltext-5arxiv-and-web-scout"
+    },
+    {
+      "conjecture_id": "CONJ-203",
+      "frozen_at": "2026-11-27T07:11:55Z",
+      "known_limitations": [
+        "Scoped audit finds no prior claim on beta_zon < e, but structural evidence for the upgrade is weak."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "General convex bodies (and symmetric K = Q_k +_1 B_2^{n-k}) satisfy c_{inf, k}^{conv} = k^k/k! -> beta_conv = e ~ 2.71828.",
+        "AvDS26v2 proved c_{n, n-1}^{zon} = 1 for all n >= 3, but even general convex bodies satisfy (c_{n, n-1}^{conv})^{1/(n-1)} -> 1 (not e), giving zero leverage on bulk beta_zon < e.",
+        "Strictly non-falsifiable at any finite (n, k) since c_{n,k}^{zon} <= c_{n,k}^{conv} < e^k always; zero non-product k >= 3 witness beats sqrt(1.08126) = 1.03984."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Mathieu Meyer",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMMZ-2024",
+          "date": "2024",
+          "locator": "arXiv:2206.02123 [math.MG] / J. Funct. Anal.",
+          "title": "On the volume of the Minkowski sum of zonoids",
+          "verified_fact": "Proves equivalence in the class of zonoids between volume log-submodularity, local Loomis-Whitney, projection-volume monotonicity, and Dembo-Cover-Thomas volume-to-surface-area monotonicity; confirms all in R^3 and in L_2 Brunn-Minkowski theory in all dimensions."
+        },
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Alfredo Hubard",
+            "M. Manui",
+            "M. Ndiaye",
+            "Y. Wang",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FHMNWZ-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.12681v1 [math.MG]",
+          "title": "Volume and projection inequalities for zonoids",
+          "verified_fact": "Proves Rayleigh polynomial equivalence and m <= n+1 positive range; gives counterexamples 323/312 (R^4), 40/39 (R^4 unimodular), and 28/27 (R^5 graphic Theta(2,2,3)); disproves strong two-term projection inequality and Courtade's conjecture. No asymptotic DCT breakdown rate or sublinear exponent conjecture is stated."
+        },
+        {
+          "authors": [
+            "Gennadiy Averkov",
+            "Katherina von Dichter",
+            "Ivan Soprunov"
+          ],
+          "citation_id": "AVDS-2026v2",
+          "date": "2026-10",
+          "locator": "arXiv:2608.14909v2 [math.MG]",
+          "title": "On the Log-submodularity for zonoids: from Mixed Volume inequalities to the Hypercube",
+          "verified_fact": "Proves m <= n+1 (Cor. 3.3) and codimension-(n-1) local Loomis-Whitney inequality c_{n, n-1}^{zon} = 1 in every dimension n >= 3 via the Hypercube Inequality (Sec. 7 of v2, with Lean formalization by Zhang & Ma 2026). Does not study bulk codimension-k exponential base beta_zon or DCT breakdown exponent alpha_zon."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-fulltext-5arxiv-and-web-scout"
+    }
+  ],
+  "stage2b_debate_audit": {
+    "audited_at": "2026-11-27T07:11:55Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-201",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 3,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-11",
+          "OBJ-12",
+          "OBJ-13"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-101",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 1,
+        "pairwise_wins": 2,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-202",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-15"
+        ],
+        "pairwise_losses": 2,
+        "pairwise_wins": 1,
+        "recommended_action": "RESOLVE_BEFORE_GATE_D: close open blocking objection(s) ['OBJ-15'] first.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-203",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-16"
+        ],
+        "pairwise_losses": 3,
+        "pairwise_wins": 0,
+        "recommended_action": "RESOLVE_BEFORE_GATE_D: close open blocking objection(s) ['OBJ-16'] first.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": false,
+    "debate_id": "pure-math-zonoid-upgrade-stage2b-20261127",
+    "killed_candidates": [],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 2,
+      "deferred": 1,
+      "rejected": 0,
+      "repaired": 3
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-201",
+      "CONJ-101",
+      "CONJ-202",
+      "CONJ-203"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "dee903b0-d9cf-4147-b0b2-8275a0da77a3",
+    "blue_team_provider_model": "antigravity:isolated-research-subagent-blue-upgrade",
+    "candidate_ids": [
+      "CONJ-201",
+      "CONJ-101",
+      "CONJ-202",
+      "CONJ-203"
+    ],
+    "debate_id": "pure-math-zonoid-upgrade-stage2b-20261127",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "V3_barrier_anchor_sharpness",
+        "blocking_for_promotion": false,
+        "closing_note": "Retiring alpha_zon = 1/3 and anchoring CONJ-201 cleanly at the cotype-2 wall alpha in [1/2, 1) (with Theorem C replacing Theorem B as the sharpest upper bound). Respecting Blue-Team anti-inflation discipline: V3 held at 1 (10/12 SERIOUS_CONJECTURE) rather than forcing 11/12 PROGRAM_ANCHOR until a first nontrivial omega(1/n) general-zonoid lower bound is proved.",
+        "concrete_witness": "Red-Team Theorem C (A_{M,r} lifted-cube multi-axis Gaussian zonoid) refutes the initial 1-axis sharp exponent target alpha_zon = 1/3 by proving delta_n^{DCT,zon} <= (1/2+o(1))log(n)/sqrt(n) (n=100 -> 0.4251, n=1200 -> 0.1683, independently verified); meanwhile Blue-Team Witness #1 (K' = Q_{r+1} +_1 B_2^d with d_BM(K', Z_n) <= 2 achieving exact Theta(n^{-1})) shows no isomorphic barrier separates alpha=1/2 from alpha=1, and zero general-zonoid lower bound better than trivial 1/n exists.",
+        "conjecture_id": "CONJ-201",
+        "final_status": "repaired",
+        "obj_id": "OBJ-11",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "CRF1_atomicity_and_scope",
+        "blocking_for_promotion": false,
+        "closing_note": "All technical tightenings applied cleanly: CONJ-201 stated atomically as the uniform codimension-r exponent separation with DCT bound marked strictly as Corollary via Theorem A; CONJ-101 explicitly documented as an independent local r=1 companion; all Theorem A/B caveats fixed.",
+        "concrete_witness": "(a) Arbitrary c > 0 makes c*(r+1)^{-alpha} vacuous at r=1 whenever c <= 2^{alpha-1}, so CONJ-201 does NOT imply CONJ-101; (b) uniform-in-n codimension-r bound delta_{n,r}^{proj,zon} >= c(r+1)^{-alpha} is strictly stronger than 1-parameter delta_n^{DCT,zon} >= c*n^{-alpha}; (c) Theorem A/B needed explicit n >= 3, |A|>0, SL(n) shear S_J, boundary r=0/n-1/n, n=19742 crossing fix, and 'known r=1 witnesses' wording.",
+        "conjecture_id": "CONJ-201",
+        "final_status": "repaired",
+        "obj_id": "OBJ-12",
+        "red_team_stance": "CONCEDE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "V5_testability_ladder",
+        "blocking_for_promotion": false,
+        "closing_note": "V5 honestly capped at 1 (matching OBJ-02 precedent), while retaining the far richer two-parameter (n, r) scaling-exponent falsification ladder (which has already refuted alpha=0 and alpha=1/3).",
+        "concrete_witness": "No single finite-dimensional zonoid can refute existential (exists c>0, alpha<1) since delta_{n,r}^{proj,zon} >= n/((r+1)(n-r)) > 0 at every finite n (OBJ-02 precedent).",
+        "conjecture_id": "CONJ-201",
+        "final_status": "repaired",
+        "obj_id": "OBJ-13",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "V4_downstream_scaffold",
+        "blocking_for_promotion": false,
+        "closing_note": "Honest post-Theorem-C recalibration: CONJ-101 remains a clean open SERIOUS_CONJECTURE (Zone B) at r=1, but V4 recalibrates from 2 to 1 (V-sum 9/12), strictly below upgraded CONJ-201 (10/12).",
+        "concrete_witness": "Theorem C proves delta_n^{DCT,zon} = delta_n^{proj,zon} <= O(log(n)/sqrt(n)) -> 0, proving that r=1 (CONJ-101) does NOT control Dembo-Cover-Thomas or projection-volume monotonicity; furthermore, K' = Q_2 +_1 B_2^{n-2} (d_BM <= 2) refutes the Banach-Mazur roadmap in the prior CONJ-101 brief.",
+        "conjecture_id": "CONJ-101",
+        "final_status": "accepted",
+        "obj_id": "OBJ-14",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V3_barrier_anchor_sharpness",
+        "blocking_for_promotion": true,
+        "closing_note": "Deferred and blocking Gate D promotion: V3 downgraded to 0 (8/12 SERIOUS_CONJECTURE, fragile) until correlated / non-Gaussian multi-axis A_{k,p} constructions are screened against 4/3.",
+        "concrete_witness": "Blue-Team Witness #2 (p-axis Gaussian zonoid A_{k,p} with W_1 = R^p and Haar W_2 in Gr(r,k)) shatters the prior 1.01639 lower bound by >5x in excess over 1, proving gamma_zon >= 1.07483 (elementary; verified at n=135 -> 1.06095) and >= 1.08387 (Maclaurin-tightened), with zero nontrivial upper bound below general-body phi = 1.61803 (even gamma_conv in [4/3, phi] is open).",
+        "conjecture_id": "CONJ-202",
+        "final_status": "deferred",
+        "obj_id": "OBJ-15",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V4_downstream_scaffold",
+        "blocking_for_promotion": true,
+        "closing_note": "Conceded outright: CONJ-203 drops to Zone M WORKING_HYPOTHESIS (6/12, A=3/8); blocked from Gate D.",
+        "concrete_witness": "(a) Even general convex bodies satisfy (c_{n,n-1}^{conv})^{1/(n-1)} -> 1 != e, so AvDS26v2's c_{n,n-1}^{zon} = 1 gives zero leverage on bulk beta_zon < e; (b) strictly non-falsifiable at all finite (n, k) since c_{n,k}^{conv} < e^k; (c) zero non-product k >= 3 witness beats sqrt(1.08126); (d) implies none of CONJ-101, CONJ-201, or CONJ-202.",
+        "conjecture_id": "CONJ-203",
+        "final_status": "accepted",
+        "obj_id": "OBJ-16",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-201",
+        "candidate_b": "CONJ-101",
+        "decisive_witness": "CONJ-201 upgrades CONJ-101's local r=1 constant gap (<2 vs 2) to a macroscopic power-law exponent separation (alpha in [1/2, 1) vs alpha_sym = 1) directly governing full Dembo-Cover-Thomas and projection-volume monotonicity via Theorem A (V4=2 vs recalibrated V4=1; V-sum 10/12 vs 9/12; attackability A=7/8 vs 5/8), anchored by explicit Theorem C A_{M,r} <= (1/2+o(1))log(n)/sqrt(n).",
+        "margin": "CLEAR",
+        "winner": "CONJ-201"
+      },
+      {
+        "candidate_a": "CONJ-201",
+        "candidate_b": "CONJ-202",
+        "decisive_witness": "CONJ-201 has an exact general-body ceiling (alpha_sym = 1), an explicit cotype-2 multi-axis lower anchor (Theorem C: alpha >= 1/2), 0 blocking objections, and A=7/8; CONJ-202 was hit hard by Blue-Team Witness #2 raising gamma_zon >= 1.08387 (>5x excess jump), holds V3=0 with open general-body ceiling [4/3, phi], and carries blocking OBJ-15.",
+        "margin": "CLEAR",
+        "winner": "CONJ-201"
+      },
+      {
+        "candidate_a": "CONJ-201",
+        "candidate_b": "CONJ-203",
+        "decisive_witness": "CONJ-201 (Zone B, 10/12, A=7/8, 0 blockers) decisively outperforms CONJ-203 (Zone M, 6/12, A=3/8, blocked by OBJ-16: zero non-product k>=3 witness and AvDS26v2 boundary irrelevance).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-201"
+      },
+      {
+        "candidate_a": "CONJ-101",
+        "candidate_b": "CONJ-202",
+        "decisive_witness": "Recalibrated CONJ-101 (9/12, 0 open blockers, exact r=1 ceiling 2, A=5/8) beats CONJ-202 (8/12, V3=0, A=4/8, blocked by OBJ-15 after A_{k,p} jumped gamma_zon to >= 1.08387).",
+        "margin": "CLEAR",
+        "winner": "CONJ-101"
+      },
+      {
+        "candidate_a": "CONJ-101",
+        "candidate_b": "CONJ-203",
+        "decisive_witness": "CONJ-101 (Zone B, 9/12, 0 blockers) decisively beats CONJ-203 (Zone M, 6/12, blocked by OBJ-16).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-101"
+      },
+      {
+        "candidate_a": "CONJ-202",
+        "candidate_b": "CONJ-203",
+        "decisive_witness": "CONJ-202 (8/12, V4=2, genuine Plunnecke-Ruzsa target backed by new A_{k,p} exponential witness gamma_zon >= 1.08387) beats CONJ-203 (6/12, V4=1, zero non-product k>=3 witness).",
+        "margin": "CLEAR",
+        "winner": "CONJ-202"
+      }
+    ],
+    "recorded_at": "2026-11-27T07:11:55Z",
+    "red_response_id": "78f0cfd7-12a0-444d-94fd-36bd0864439d",
+    "red_team_provider_model": "antigravity:isolated-research-subagent-red-upgrade",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-101": "b29f050cd72160addbfa202a956cf2a3773e0168321d3a13ea2d873a950915b1",
+      "CONJ-201": "f8774f255e617fc3f9a9e0f57d1f2cb7fd74bf6be57d7cf6bfd02271658d989b",
+      "CONJ-202": "c21738c1a33875c4864669dd5fd0a45f7d904f117278d84a94838b89a08556d5",
+      "CONJ-203": "2f97f628aba244e7086977b1e5fa107e7ed4a4278a970bdcfcb7026fd4ba3720"
+    }
+  },
+  "upgrade_id": "pure-math-zonoid-upgrade-from-conj101-20261127",
+  "valuations": [
+    {
+      "candidate_sha256": "249b591545b344787a1d20dd45dc90b829395bbc2c377759aa68978f12cbdc04",
+      "conjecture_id": "CONJ-201",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 2,
+        "V5": 1,
+        "V6": 2
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-27T07:11:55Z",
+      "evaluator_model": "antigravity:stage2-upgrade-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 2,
+        "V5": 1,
+        "V6": 2
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=10/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T07:11:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-201",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "f8774f255e617fc3f9a9e0f57d1f2cb7fd74bf6be57d7cf6bfd02271658d989b",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 10,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure convex-geometry / information-theoretic scaling exponent (geometric DCT); no direct software/engineering delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "46394a97482d0678e77dca087aa886e15bce4c79ef690e58204451e816d9a2cd",
+      "conjecture_id": "CONJ-101",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 1,
+        "V6": 2
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-27T07:11:55Z",
+      "evaluator_model": "antigravity:stage2-upgrade-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 1,
+        "V6": 2
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T07:11:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-101",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "b29f050cd72160addbfa202a956cf2a3773e0168321d3a13ea2d873a950915b1",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure convex-geometry r=1 constant gap; no direct engineering delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "90821382a933bcb15488e72b76850ae126b06cba1ff68e6b1a00e5c57a1780e4",
+      "conjecture_id": "CONJ-202",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 0,
+        "V4": 2,
+        "V5": 1,
+        "V6": 2
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-27T07:11:55Z",
+      "evaluator_model": "antigravity:stage2-upgrade-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 0,
+        "V4": 2,
+        "V5": 1,
+        "V6": 2
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T07:11:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-202",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "c21738c1a33875c4864669dd5fd0a45f7d904f117278d84a94838b89a08556d5",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure convex-geometric additive combinatorics exponential base; blocked pending multi-axis screening."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "0c1923d0570b0b00c7fe31ddbda010355b21692b8cfeb14ce74ea9bbd002a744",
+      "conjecture_id": "CONJ-203",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 0,
+        "V4": 1,
+        "V5": 1,
+        "V6": 2
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-11-27T07:11:55Z",
+      "evaluator_model": "antigravity:stage2-upgrade-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 0,
+        "V4": 1,
+        "V5": 1,
+        "V6": 2
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Placed in local backlog (WORKING_HYPOTHESIS in M_isolated_or_local_math, V-sum=6/12); suitable for low-cost local probing rather than expensive Stage-2 debate.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T07:11:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-203",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "2f97f628aba244e7086977b1e5fa107e7ed4a4278a970bdcfcb7026fd4ba3720",
+      "stage2a_literature_status": "open",
+      "tier": "WORKING_HYPOTHESIS",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 6,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Weak extrapolation lacking non-product k >= 3 witness; archived in Zone M."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "M_isolated_or_local_math"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+name = "aletheia_conjectures"
+version = "0.1.0"
+defaultTargets = ["AletheiaConjectures"]
+
+[[lean_lib]]
+name = "AletheiaConjectures"

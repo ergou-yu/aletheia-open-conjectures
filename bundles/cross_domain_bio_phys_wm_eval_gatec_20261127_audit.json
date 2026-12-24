@@ -1,0 +1,26 @@
+{
+  "audited_at": "2026-11-27T12:42:10Z",
+  "blocked_candidates": [
+    "CONJ-301-r1"
+  ],
+  "bundle_id": "cross-domain-bio-phys-labyrintha-bcc-gatec-20261127",
+  "condorcet_consistent": true,
+  "cross_provider_verified": false,
+  "domain": "cross_disciplinary.biophysics_molbio_worldmodel",
+  "evaluated_conjecture_count": 4,
+  "integrity_errors": [],
+  "killed_candidates": [
+    "CONJ-301",
+    "CONJ-303"
+  ],
+  "lakatos_self_refutation_count": 5,
+  "machine_verified": false,
+  "passed": true,
+  "proved_foundation_count": 4,
+  "release_eligible": false,
+  "schema_version": "conjecture-discovery-bundle-audit/v1",
+  "sidecar_sha256_verified": true,
+  "unblocked_ranked_candidates": [
+    "CONJ-302-r1"
+  ]
+}

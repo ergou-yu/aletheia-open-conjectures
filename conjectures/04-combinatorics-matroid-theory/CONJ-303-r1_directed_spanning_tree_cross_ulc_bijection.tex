@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=19mm,right=19mm,top=17mm,bottom=17mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts (Latin Modern OTF + Fandol CJK OTF) ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-303-r1：有向生成树多项式的非平衡交叉超对数凹性与单圈纤维双射},
+  pdfauthor={Aletheia 纯数学发现试点}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-303-r1}（含纤维核心 \texttt{CONJ-303}） \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（已完局部查重）\ \textbullet\ \texttt{machine\_verified=False}\ \textbullet\ \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling (clean Chinese headings, NO blue box) ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.55em}{}
+\titlespacing*{\section}{0pt}{0.72em}{0.26em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box (amber only, matching CONJ-101/201/302-r1) ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.2mm,right=3.2mm,top=1.8mm,bottom=1.8mm,
+  fontupper=\footnotesize
+}
+
+% --- Macros ---
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\RR}{\mathbb{R}}
+
+\setlength{\parskip}{0.26em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.5pt plus 1.5pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4.5pt plus 1.5pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{3pt}%
+  \setlength{\belowdisplayshortskip}{3pt}%
+}
+\setlist[itemize]{nosep,leftmargin=1.5em,topsep=1pt}
+\setlist[enumerate]{nosep,leftmargin=1.65em,topsep=1pt,itemsep=1.5pt}
+
+\begin{document}
+
+% --- Title ---
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-303-r1}（升级自 \texttt{CONJ-303}）}\\[0.2em]
+  {\LARGE\sffamily\bfseries\color{navy} 有向生成树多项式的非平衡交叉超对数凹性与单圈纤维双射}\\[0.45em]
+  {\small\color{slate} 纯数学前沿问题完整中文描述 \quad$\cdot$\quad 组合数学 / 拟阵理论 / 随机热力学（\texttt{math.CO} / \texttt{math-ph}）\quad$\cdot$\quad 2026-11-28}
+\end{center}
+
+\vspace{0.1em}
+\begin{statusbox}
+\textbf{状态与 Gate C 查重说明：}
+本猜想为\textbf{尚未证明、也未证伪的开放猜想}（\texttt{SERIOUS\_CONJECTURE}，纯数学 \texttt{Zone B}，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。已完成非平衡响应（Owen--Gingrich--Horowitz 2020、Fernandes Martins--Horowitz 2023、Aslyamov--Esposito 2024）与拟阵/Lorentzian 多项式（Brualdi 1969、Choe--Oxley--Sokal--Wagner 2004、Anari 等 2019、Backman--Baker--Yuen 2019、Br\"and\'en--Huh 2020）8 篇核心文献的定向查重，未见该非厄米 $e^{\Delta\mu}$-偏移交叉 $\mathrm{ULC}(S)$ 不等式或单圈纤维双射被提出（局部查重不构成全局未解性证明）。作为其直接后果的\textbf{归约桥梁定理（Theorem 13）}已独立通过 Lean 4.29.1 纯内核形式化验证（\texttt{CLM-006}, \texttt{k\_core}）。
+\end{statusbox}
+
+% ===========================================================================
+\section{记号与非平衡有向生成树多项式}
+% ===========================================================================
+
+设 $G = (V, E)$ 为有限连通无向图（可含重边），赋予每条边 $e = \{u, v\} \in E$ 实边势能 $B_e \in \RR$ 与有向驱动力 $F_{u\to v} = -F_{v\to u} \in \RR$。对每一条无自交简单圈 $C = (v_0 \to v_1 \to \dots \to v_L = v_0)$，记其环路亲和势为 $\mathcal{A}(C) := \sum_{t=0}^{L-1} F_{v_t \to v_{t+1}}$，并定义全局最大简单圈亲和势
+\[
+  \Delta\mu_{\mathrm{all\text{-}cyc}}(G) := \max_{C \text{ 为简单圈}} |\mathcal{A}(C)| \;\ge\; 0.
+\]
+对任意根顶点 $r \in V$ 与无向生成树 $T \in \cT(G)$，令 $T^{(r)}$ 表示将 $T$ 的全部边定向指向根 $r$ 得到的唯一内向有向生成树（in-arborescence），其有向生成树权重为
+\[
+  W_r(T) := \exp\!\left(-\sum_{e \in T} B_e + \sum_{(u\to v)\in T^{(r)}} F_{u\to v}\right) \;>\; 0.
+\]
+固定任意二值边标记子集 $A \subseteq E$（$w = \mathbf{1}_A \in \{0, 1\}^E$），令 $c(T) := |T \cap A|$，$c_{\min} := \min_{T\in\cT(G)} c(T)$，$c_{\max} := \max_{T\in\cT(G)} c(T)$，跨度 $S := c_{\max} - c_{\min} \ge 1$。对任意一对顶点 $j, i \in V$（\textbf{允许 $i = j$}），定义按 $A$-边数分层的非平衡有向矩阵树系数
+\[
+  a_k := \sum_{\substack{T \in \cT(G) \\ c(T) = c_{\min} + k}} W_j(T),
+  \qquad
+  b_k := \sum_{\substack{S \in \cT(G) \\ c(S) = c_{\min} + k}} W_i(S)
+  \qquad (k = 0, 1, \dots, S).
+\]
+在热力学平衡态（$F \equiv 0 \iff \Delta\mu_{\mathrm{all\text{-}cyc}} = 0$），$a_k \equiv b_k$ 退化为无向图拟阵基生成多项式系数，由强 Rayleigh 性与 Lorentzian 多项式理论 \cite{COSW04,ALGV19,BH20} 满足 Mason 强超对数凹性 $\mathrm{ULC}(S)$：$\frac{a_r}{\binom{S}{r}}\frac{a_l}{\binom{S}{l}} \le \frac{a_{r-1}}{\binom{S}{r-1}}\frac{a_{l+1}}{\binom{S}{l+1}}$（$0 \le l < r \le S$）。然而一旦偏离平衡态（$\Delta\mu > 0$），有向拉普拉斯矩阵失去厄米性，$a_k$ 与几何平均 $\sqrt{a_k b_k}$ 均强烈破坏对数凹性（\texttt{CRF2-X8/X9}）。
+
+% ===========================================================================
+\section{核心猜想陈述（全局超对数凹母猜想与单圈纤维核心）}
+% ===========================================================================
+
+\textbf{主猜想 \texttt{CONJ-303-r1}（非平衡有向生成树多项式的 $e^{\Delta\mu}$-偏移交叉超对数凹性）：}
+对任意有限连通图 $G = (V, E)$、任意边子集 $A \subseteq E$（跨度 $S = c_{\max} - c_{\min} \ge 1$）、任意边权 $(B, F) \in \RR^E \times \RR^E$ 以及任意顶点对 $i, j \in V$（含 $i = j$），对一切满足 $0 \le l < r \le S$ 的整数对 $(l, r)$，均有无自由参数的精确交叉超对数凹界：
+\begin{equation}\label{eq:conj303r1}
+  \frac{a_r}{\binom{S}{r}} \cdot \frac{b_l}{\binom{S}{l}}
+  \;\le\;
+  e^{\Delta\mu_{\mathrm{all\text{-}cyc}}(G)}
+  \cdot
+  \frac{a_{r-1}}{\binom{S}{r-1}} \cdot \frac{b_{l+1}}{\binom{S}{l+1}}.
+\end{equation}
+
+\textbf{组合纤维核心 \texttt{CONJ-303}（Nash--Williams $(2,2)$-紧多重图的相邻层单圈纤维双射）：}
+设 $H = T_0 \sqcup S_0$ 为任意 $n$ 顶点、$2(n-1)$ 边的 $(2,2)$-紧多重图（即两棵生成树的无交并），$A \subseteq E(H)$ 为奇数基数边子集 $|A| = 2k - 1$，记纤维 $\cF_H^{(k, k-1)} := \{(T, S) : T, S \in \cT(H),\; T \sqcup S = E(H),\; |T \cap A| = k\}$。则对任意 $i, j \in V(H)$，存在单圈双射 $\Phi : \cF_H^{(k, k-1)} \xrightarrow{\sim} \cF_H^{(k, k-1)}$，使得对每一对 $(T, S)$ 与 $(X, Y) := \Phi(T, S)$，其有向环流差
+\[
+  \bigl(\chi(T^{(j)}) + \chi(S^{(i)})\bigr) - \bigl(\chi(X^{(i)}) + \chi(Y^{(j)})\bigr) \;\in\; \{-1, 0, +1\}^{E(H)}
+\]
+恒为零或\textbf{至多一条无自交单简单有向圈}（含重边 2-圈）。进一步强化版 \texttt{CONJ-303-STRONG} 将双射推广为对一切 $2r > |A|$（无论 $|A|$ 奇偶、且含 $i=j$）的单圈单射 $\cF_H^{(r, |A|-r)} \hookrightarrow \cF_H^{(r-1, |A|-r+1)}$。
+
+% ===========================================================================
+\section{为何本猜想成为统一核心（已证归约与精确证据）}
+% ===========================================================================
+
+\textbf{核心结构定理（Theorem 13，已获 Lean 4.29.1 \texttt{k\_core} 机器验证 \texttt{CLM-006}）：}
+\textbf{\texttt{CONJ-303-r1} 严格蕴涵一般图上的完整有限 $\Delta\mu$ 基因调控势垒猜想 \texttt{CONJ-302-r1}（\texttt{CLM-001}）！}
+证明仅需 15 行且完全绕过 $a_k$ 与 $\sqrt{a_k b_k}$ 非对数凹的障碍：记归一化步进增量 $\delta_r := \ln\frac{a_r/\binom{S}{r}}{a_{r-1}/\binom{S}{r-1}}$、$\eta_m := \ln\frac{b_m/\binom{S}{m}}{b_{m-1}/\binom{S}{m-1}}$。式 \eqref{eq:conj303r1} 等价于 $\max_{r \ge k} \delta_r \le \min_{m \le k} \eta_m + \Delta\mu$；令单调包络 $c_k := \max_{r\ge k}\delta_r$、$d_k := \min_{m\le k}\eta_m$，则 $D_k := \binom{S}{k}\exp(\sum_{t=1}^k d_t)$ 为精确 $\mathrm{ULC}(S)$ 序列，单调似然比（MLR）优势给出 $\mathbb{E}_a[k] - \mathbb{E}_b[k] \le \mathbb{E}_{D e^{k\Delta\mu}}[k] - \mathbb{E}_D[k]$；再由二项卷积保对数凹性得 $\mathrm{Var}_\theta(k) \le g(\theta)(1 - g(\theta)/S)$，积分即得 $\mathbb{E}_a[k] - \mathbb{E}_b[k] \le S\tanh(\Delta\mu/4)$，再经 Edmonds 拟阵多面体极点定理（Theorem 4）推广至任意实边权 $w \in \RR^E$。
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{5.9cm} c@{}}
+\toprule
+\textbf{检验对象 / 已证边界} & \textbf{图类与实验范围（\texttt{cycle-003/004} 精确审计）} & \textbf{关键指标 / 精确极值} & \textbf{违例数} \\
+\midrule
+\textbf{已证边界：Theorem 14} & 任意跨度 $S$ 仙人掌割点乘积图 $B_1 \vee \dots \vee B_S$（每块跨度 $1$）及任意根比值落于 $[e^{-\Delta\mu}, e^{\Delta\mu}]$ 的实根多项式对 & \texttt{CONJ-303-r1} 精确解析成立（Newton 不等式 + $e_r/e_{r-1}$ 单调性） & \textbf{已证明} \\
+\textbf{已证边界：Theorem 11} & 全体跨度 1 图与任意图上的所有单对孤立纤维 $|\cF_M^{(k,k-1)}|=1$ & Brualdi 对称基交换 + 鸽巢原理证明 $\Gamma \le 1$ & \textbf{已证明} \\
+\texttt{CONJ-303} 全图普查 & $K_5, K_6, K_{3,3}$, 八面体, $W_5, Q_3, M_8$, Petersen, SPQR + 206 个 $(2,2)$-紧多重图（含重边） & 累计 $>165{,}000$ 组完备纤维实例（含 12,345 组 $(2,2)$-紧图） & \textbf{0} \\
+\texttt{CONJ-303-STRONG} & 120 个随机 $(2,2)$-紧多重图，全覆盖 $2r > |A|$（奇偶 $|A|$）及同根 $i=j$ & 6,422 组非对称层级实例 + 全部同根实例 & \textbf{0} \\
+\texttt{CONJ-303-r1} 对抗 Powell & 19 类图（含 $K_5, K_{3,3}, Q_3, M_8, W_5$, 八面体, SPQR, $K_4 \vee K_4$），固定大 $\Delta\mu \in \{4, 12\}$ & \textbf{八面体（4-连通）于 $\Delta\mu=12$ 精确饱和} $\frac{a_2 a_0}{a_1^2} = \frac{1}{3}e^{12}$（余量 $-0.00000$） & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{三大结构障碍：为何无法退化为已知技术}
+% ===========================================================================
+
+\begin{enumerate}
+  \item \textbf{平衡态 Lorentzian / 强 Rayleigh 机制彻底失效（\texttt{CRF2-X8} 与 \texttt{CRF2-X9}）：}
+  在非平衡态 $\Delta\mu > 0$ 下，不仅单根系数 $a_k$ 强烈违反 LC/ULC($S$)，连对称几何平均 $m_k = \sqrt{a_k b_k}$ 与对数线性插值 $q_k(\lambda) \propto b_k^{1-\lambda}a_k^\lambda$ 亦在 $K_5$、八面体、$W_5$ 与 SPQR 图上全面破坏对数凹性与方差上界（$\min \mathrm{LC}(m) = 0.00000$，$\max \mathrm{Var}(q_\lambda)/(S/4) = 1.6543 > 1$）。同时，八面体在 $i = j$ 且 $\Delta\mu = 12$ 处将式 \eqref{eq:conj303r1} 精确打满至 $0.00000$（$\frac{a_2 a_0}{a_1^2} = \frac{1}{3}e^{12} \approx 54{,}251$），证明 $e^{\Delta\mu}$ 偏移因子与二项式系数 $\binom{S}{r}\binom{S}{l}/[\binom{S}{r-1}\binom{S}{l+1}]$ 均已达绝对精确极限，不可再收紧。
+  \item \textbf{累积割比值与单步基交换均不足以闭合（\texttt{CRF2-X7} 与罕见 $d(T,X)=2$ 纤维）：}
+  OGH Lemma 3 累积割比在 SPQR 与高阶星图上可突破 $2\Delta\mu$；而在纤维层面，仅依赖零环流、直接互换与单步对称交换 $\{d(T, X)=1\}$ 在 $Q_3$、Petersen 与 7 顶 $(2,2)$-紧图的约 $1/3000$ 罕见纤维上会破坏 Hall 匹配条件，必须引入两步置换但仍构成单简单有向圈的 $d(T, X)=2$ 耦合边。
+  \item \textbf{度 2 归纳的权值失配障碍：}
+  对 $(2,2)$-紧多重图做 Henneberg 度 2 顶点约化时，两邻边同权（$w(e_1)=w(e_2)$）可直接归纳闭合 \texttt{CONJ-303}；但异权情形（$w(e_1)=1, w(e_2)=0$）在仅使用 Mendelsohn--Dulmage 局部匹配时存在玩具反例，表明即使对 \texttt{CONJ-303} 的一般证明也必须发掘有向 2-树分解的全局同调或环路翻转不变量，而对 \texttt{CONJ-303-r1} 的一般证明则呼唤“非厄米 Lorentzian 多项式 / 扭曲 Hodge--Riemann 理论”的全新突破。
+\end{enumerate}
+
+% ===========================================================================
+\section{主要参考文献}
+% ===========================================================================
+
+{\footnotesize
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{8}
+\setlength{\itemsep}{0.8pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Bru69}
+R.~A.~Brualdi,
+\emph{Comments on bases in dependence structures},
+Bull.\ Austral.\ Math.\ Soc.\ \textbf{1} (1969), 161--167.
+
+\bibitem{COSW04}
+Y.-B.~Choe, J.~G.~Oxley, A.~D.~Sokal, D.~G.~Wagner,
+\emph{Homogeneous multivariate polynomials with the half-plane property},
+Adv.\ in Appl.\ Math.\ \textbf{32} (2004), 88--187.
+
+\bibitem{ALGV19}
+N.~Anari, K.~Liu, S.~Oveis Gharan, C.~Vinzant,
+\emph{Log-concave polynomials III: Mason's ultra-log-concavity conjecture for independent sets of matroids},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{149} (2021), 1379--1391 (\texttt{arXiv:1811.01600}).
+
+\bibitem{BBY19}
+S.~Backman, M.~Baker, C.~H.~Yuen,
+\emph{Geometric bijections for regular matroids, zonotopes, and Ehrhart theory},
+Forum Math.\ Sigma \textbf{7} (2019), e45 (\texttt{arXiv:1701.01051}).
+
+\bibitem{BH20}
+P.~Br\"and\'en, J.~Huh,
+\emph{Lorentzian polynomials},
+Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891 (\texttt{arXiv:1902.03719}).
+
+\bibitem{OGH20}
+J.~A.~Owen, T.~R.~Gingrich, J.~M.~Horowitz,
+\emph{Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications},
+Phys.\ Rev.\ X \textbf{10} (2020), 011066 (\texttt{arXiv:1905.07449}).
+
+\bibitem{FMH23}
+G.~Fernandes Martins, J.~M.~Horowitz,
+\emph{Topologically constrained fluctuations and thermodynamics regulate nonequilibrium response},
+Phys.\ Rev.\ E \textbf{108} (2023), 044113 (\texttt{arXiv:2305.19348}).
+
+\bibitem{AE24a}
+T.~Aslyamov, M.~Esposito,
+\emph{Nonequilibrium Response for Markov Jump Processes: Exact Results and Tight Bounds},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 037101 (\texttt{arXiv:2308.04260}).
+
+\end{thebibliography}
+}
+
+\end{document}

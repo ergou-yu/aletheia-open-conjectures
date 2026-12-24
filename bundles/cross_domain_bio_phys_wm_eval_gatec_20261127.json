@@ -1,0 +1,1075 @@
+{
+  "bundle_id": "cross-domain-bio-phys-labyrintha-bcc-gatec-20261127",
+  "domain": "cross_disciplinary.biophysics_molbio_worldmodel",
+  "gate_c_fulltext_audit_receipt": {
+    "objection_closed": "OBJ-24",
+    "path": "d:\\MathResearch\\artifacts\\discoveries\\conj302_gate_c_fulltext_audit_20261127.json",
+    "sha256": "249e0b60ce2efc2641b9ba84348b27b4cc74e043b21916e14d00723530f14ee5",
+    "verdict": "potentially_novel"
+  },
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": false,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "note": "Gate-C full-text primary-source audit completed for CONJ-302-r1 (OBJ-24 closed -> gate_d_ready=True). Same-provider isolated subagents do NOT satisfy Aletheia's 10-round cross-Provider release debate or Lean Gate K.",
+    "release_eligible": false
+  },
+  "labyrintha_bcc_biochem_benchmark": {
+    "full_v2_benchmark": {
+      "Regime_A_Clean_Abundant_Data": {
+        "cal": {
+          "logit_b0": 4.105390647020045,
+          "logit_b1": -1.37192806628827,
+          "n_retrorevision_pairs": 165,
+          "sigma0": 0.0031622776601683794,
+          "sigma_dt": 0.03745065941545046,
+          "tol_target": 0.085
+        },
+        "h4_closed_loop": {
+          "bcc_blind_periodic": {
+            "assays_used": 3.0,
+            "tracking_mse": 0.010448949076937174,
+            "true_viol": 0.0740061380543208
+          },
+          "bcc_flag_aware": {
+            "assays_used": 1.14,
+            "tracking_mse": 0.010393203262234932,
+            "true_viol": 0.08956683370421586
+          },
+          "hard_periodic": {
+            "assays_used": 3.0,
+            "tracking_mse": 0.010434837712644054,
+            "true_viol": 0.06636736879393164
+          }
+        },
+        "ood": {
+          "BCC_No_Retrorevision": {
+            "fresh_true_viol": 0.048524080372833366,
+            "high_stale_true_viol": 0.18509834788004279,
+            "mse": 0.001800884845772505,
+            "stale_viol": 0.012696139378445043,
+            "true_viol": 0.11064361923451128
+          },
+          "Fixed_Soft_Penalty": {
+            "fresh_true_viol": 0.05309733561624287,
+            "high_stale_true_viol": 0.18513356240192927,
+            "mse": 0.0017240293032431528,
+            "stale_viol": 0.021354162023929327,
+            "true_viol": 0.10741374448946536
+          },
+          "Full_BCC_BioChem": {
+            "fresh_true_viol": 0.04820041674278853,
+            "high_stale_true_viol": 0.16972838571705295,
+            "mse": 0.001588581073524361,
+            "stale_viol": 0.03585548917427432,
+            "true_viol": 0.10144193215399115
+          },
+          "Hard_Point_Projection": {
+            "fresh_true_viol": 0.04778239248544001,
+            "high_stale_true_viol": 0.20553815159070415,
+            "mse": 0.0019387011694246396,
+            "stale_viol": 9.359796888159306e-17,
+            "true_viol": 0.11563795438437038
+          },
+          "Unconstrained_Learned": {
+            "fresh_true_viol": 0.0637641628061009,
+            "high_stale_true_viol": 0.16968252601165076,
+            "mse": 0.0016056138943970272,
+            "stale_viol": 0.04270832404785864,
+            "true_viol": 0.10349463337157688
+          },
+          "diag": {
+            "brier": 0.2597048638062465,
+            "cal_int": -0.15600830363568302,
+            "cal_slope": 0.8738714240922504,
+            "enf_int": -0.10883104847718439,
+            "enf_slope": 1.256575999380508,
+            "regimes": {
+              "ABSTAIN": 48,
+              "DISCARD": 95,
+              "ENFORCE": 958,
+              "SOFTEN": 339
+            }
+          }
+        },
+        "regime": "Regime_A_Clean_Abundant_Data",
+        "test": {
+          "BCC_No_Retrorevision": {
+            "fresh_true_viol": 0.03423510263030436,
+            "high_stale_true_viol": 0.09713992119000368,
+            "mse": 0.0007817490273542551,
+            "stale_viol": 0.009624304267107597,
+            "true_viol": 0.0678728315852092
+          },
+          "Fixed_Soft_Penalty": {
+            "fresh_true_viol": 0.04038432184670359,
+            "high_stale_true_viol": 0.09749127045066017,
+            "mse": 0.0007675294092394344,
+            "stale_viol": 0.015806811702117347,
+            "true_viol": 0.06770070110630953
+          },
+          "Full_BCC_BioChem": {
+            "fresh_true_viol": 0.03399992730803084,
+            "high_stale_true_viol": 0.08955473680406649,
+            "mse": 0.0007374536936564023,
+            "stale_viol": 0.02596362475459596,
+            "true_viol": 0.06591086275679388
+          },
+          "Hard_Point_Projection": {
+            "fresh_true_viol": 0.03379203647111755,
+            "high_stale_true_viol": 0.10881868307051713,
+            "mse": 0.0008185620634533054,
+            "stale_viol": 9.799260168740097e-17,
+            "true_viol": 0.07016983767626242
+          },
+          "Unconstrained_Learned": {
+            "fresh_true_viol": 0.052580462198394365,
+            "high_stale_true_viol": 0.08955473680406649,
+            "mse": 0.0007645578360561858,
+            "stale_viol": 0.0316136234042347,
+            "true_viol": 0.06926968020063155
+          },
+          "diag": {
+            "brier": 0.1760619605767969,
+            "cal_int": 0.08040346515937784,
+            "cal_slope": 0.840335465410132,
+            "enf_int": -0.08635991386151422,
+            "enf_slope": 1.2285286332341123,
+            "regimes": {
+              "ABSTAIN": 18,
+              "DISCARD": 112,
+              "ENFORCE": 1513,
+              "SOFTEN": 517
+            }
+          }
+        }
+      },
+      "Regime_B_Scarce_Noisy_WetLab": {
+        "cal": {
+          "logit_b0": 4.105390647020045,
+          "logit_b1": -1.37192806628827,
+          "n_retrorevision_pairs": 165,
+          "sigma0": 0.0031622776601683794,
+          "sigma_dt": 0.03745065941545046,
+          "tol_target": 0.085
+        },
+        "h4_closed_loop": {
+          "bcc_blind_periodic": {
+            "assays_used": 3.0,
+            "tracking_mse": 0.01060627742520664,
+            "true_viol": 0.10851790172226022
+          },
+          "bcc_flag_aware": {
+            "assays_used": 1.08,
+            "tracking_mse": 0.010842974185785649,
+            "true_viol": 0.1986593702978724
+          },
+          "hard_periodic": {
+            "assays_used": 3.0,
+            "tracking_mse": 0.010567210534326531,
+            "true_viol": 0.06635348348204953
+          }
+        },
+        "ood": {
+          "BCC_No_Retrorevision": {
+            "fresh_true_viol": 0.048369411443491425,
+            "high_stale_true_viol": 0.19868980840965572,
+            "mse": 0.002237256264214396,
+            "stale_viol": 0.01853488053255828,
+            "true_viol": 0.11416757369549568
+          },
+          "Fixed_Soft_Penalty": {
+            "fresh_true_viol": 0.08397818612628363,
+            "high_stale_true_viol": 0.20001965818071435,
+            "mse": 0.0023973241215697405,
+            "stale_viol": 0.06313739250234024,
+            "true_viol": 0.1289016144830849
+          },
+          "Full_BCC_BioChem": {
+            "fresh_true_viol": 0.04812495212487996,
+            "high_stale_true_viol": 0.2133492516371126,
+            "mse": 0.0024611897024799196,
+            "stale_viol": 0.07546713122355488,
+            "true_viol": 0.12667132755800795
+          },
+          "Hard_Point_Projection": {
+            "fresh_true_viol": 0.04778239248543999,
+            "high_stale_true_viol": 0.20553815159070415,
+            "mse": 0.002266463233710603,
+            "stale_viol": 9.433040768256105e-17,
+            "true_viol": 0.11563795438437038
+          },
+          "Unconstrained_Learned": {
+            "fresh_true_viol": 0.14189713629425588,
+            "high_stale_true_viol": 0.21469558629370175,
+            "mse": 0.0030816493978047853,
+            "stale_viol": 0.12627478500468048,
+            "true_viol": 0.16473521907410596
+          },
+          "diag": {
+            "brier": 0.2597048638062465,
+            "cal_int": -0.15600830363568302,
+            "cal_slope": 0.8738714240922504,
+            "enf_int": -0.10883104847718439,
+            "enf_slope": 1.256575999380508,
+            "regimes": {
+              "ABSTAIN": 48,
+              "DISCARD": 95,
+              "ENFORCE": 958,
+              "SOFTEN": 339
+            }
+          }
+        },
+        "regime": "Regime_B_Scarce_Noisy_WetLab",
+        "test": {
+          "BCC_No_Retrorevision": {
+            "fresh_true_viol": 0.03414344474155932,
+            "high_stale_true_viol": 0.1122090948863024,
+            "mse": 0.0013257809986827072,
+            "stale_viol": 0.015239186812904738,
+            "true_viol": 0.0709121703019416
+          },
+          "Fixed_Soft_Penalty": {
+            "fresh_true_viol": 0.07778403406839637,
+            "high_stale_true_viol": 0.11493509966869343,
+            "mse": 0.0016092337287882802,
+            "stale_viol": 0.06576618697481998,
+            "true_viol": 0.09790434997245195
+          },
+          "Full_BCC_BioChem": {
+            "fresh_true_viol": 0.03393460864851113,
+            "high_stale_true_viol": 0.14394126789288994,
+            "mse": 0.0016303634112394862,
+            "stale_viol": 0.07032653756610925,
+            "true_viol": 0.09499558613234911
+          },
+          "Hard_Point_Projection": {
+            "fresh_true_viol": 0.03379203647111756,
+            "high_stale_true_viol": 0.10881868307051713,
+            "mse": 0.001321353874802942,
+            "stale_viol": 9.765850679573136e-17,
+            "true_viol": 0.07016983767626242
+          },
+          "Unconstrained_Learned": {
+            "fresh_true_viol": 0.14420858267555625,
+            "high_stale_true_viol": 0.14602175029797598,
+            "mse": 0.0025555997848412206,
+            "stale_viol": 0.13153237394963996,
+            "true_viol": 0.14914812582194398
+          },
+          "diag": {
+            "brier": 0.1760619605767969,
+            "cal_int": 0.08040346515937784,
+            "cal_slope": 0.840335465410132,
+            "enf_int": -0.08635991386151422,
+            "enf_slope": 1.2285286332341123,
+            "regimes": {
+              "ABSTAIN": 18,
+              "DISCARD": 112,
+              "ENFORCE": 1513,
+              "SOFTEN": 517
+            }
+          }
+        }
+      }
+    },
+    "independent_witness_verification": {
+      "conj302_m_glued_squares_max_abs_diff": 3.4726532760487316e-10,
+      "ep2_A1_raw": 32379.5498,
+      "ep2_L2pi_norm_ratio_survived": 1343.3939,
+      "ep2_N_rad": 0.207311,
+      "ep2_dS_osc": 30.627199,
+      "ep2_delta": 1e-05,
+      "ep2_norm_P1": 294435.0168,
+      "ep2_raw_ratio_killed": 0.004563
+    },
+    "precision_ratio_upgrade_summary": {
+      "Regime_A_Clean_OOD": {
+        "Hard": 0.11564,
+        "OrigBCC": 0.10144,
+        "PrecisionBCC": 0.10209,
+        "Uncon": 0.10349
+      },
+      "Regime_A_Clean_TEST": {
+        "Hard": 0.07017,
+        "OrigBCC": 0.06591,
+        "PrecisionBCC": 0.06513,
+        "Uncon": 0.06927
+      },
+      "Regime_A_H4_Assays_Used": {
+        "assay_savings_pct": 62.0,
+        "bcc_blind_periodic": 3.0,
+        "bcc_flag_aware": 1.14
+      },
+      "Regime_B_Scarce_Noisy_OOD": {
+        "Hard": 0.11564,
+        "OrigBCC": 0.12667,
+        "PrecisionBCC": 0.11504,
+        "Uncon": 0.16474
+      },
+      "Regime_B_Scarce_Noisy_TEST": {
+        "Hard": 0.07017,
+        "OrigBCC": 0.095,
+        "PrecisionBCC": 0.07422,
+        "Uncon": 0.14915
+      }
+    },
+    "system": "4-species nonlinear Goldbeter-Koshland enzymatic phosphorylation switch with hidden [E,C] and stale [E_tot, S_tot] assays"
+  },
+  "newly_proved_theorems_and_refutations": {
+    "CRF2-X5_OGH_Walk_Affinity_Bridge": {
+      "id": "CRF2-X5",
+      "status": "proved_analytic_bridge",
+      "summary": "d/d ln x = -sum n(v) d/dE_v - sum max(n(u),n(v)) d/dB_e with c_max - c_min = D_tree - N proves H_eff <= N + (D_tree - N)*tanh(max_j F_{a<->j}/4) as a 5-line consequence of OGH (2020) Thm 1 + Lemma 2 + Lemma 3.",
+      "title": "Ligand-conservation gauge reduction to OGH (2020) Theorem 3 walk-affinity bound"
+    },
+    "CRF2-X6_OGH_Lemma3_CutRatio_Obstruction": {
+      "id": "CRF2-X6",
+      "status": "verified_exact_mtt_obstruction",
+      "summary": "On 3-square ladder (+2,-2,+2) Case 1D (N=2, D_tree=4), OGH Lemma 3 cut-ratios hit 4.0 = 2*Delta_mu_all_cyc while CONJ-302-r1 saturates sharply at 2.924234 = 2 + 2*tanh(2/4), ruling out a direct Lemma-2-inside-Lemma-3 proof.",
+      "title": "OGH Lemma 3 cut-ratio obstruction on 2-connected 3-square ladder Case 1D"
+    },
+    "lakatos_self_refutations": [
+      {
+        "naive_hypothesis": "Variance-normalized weight w1_rel or PSD peak A_psd = 2*alpha*PSD(omega) repairs Shiraishi (2026)",
+        "refuted_by": "Shiraishi hidden-ring drives both ratios to 0 (N=6 A_psd ratio = 0.0005)."
+      },
+      {
+        "naive_hypothesis": "Raw biorthogonal readout amplitude A1*(W) or capped min(A1*, 1/4) bounds Delta S_osc / N_rad",
+        "refuted_by": "Exact N=6 EP2 (raw -> 0) and N=7/8 Shiraishi+EP2 (capped -> 0)."
+      },
+      {
+        "naive_hypothesis": "Local face affinity Delta_mu_face bounds multi-cycle gene-regulation sharpness by N+(D_tree-N)tanh(Delta_mu_face/4)",
+        "refuted_by": "Violated on K=3,4 ladders, 8-state proofreading cube (+0.548), and Q_3 (+0.285); must use all-simple-cycle affinity Delta_mu_all_cyc."
+      },
+      {
+        "naive_hypothesis": "Single-threshold Labyrintha OrigBCC dominates Hard Point Projection across all data regimes",
+        "refuted_by": "Regime B (scarce noisy wet-lab, sigma_model=0.152 > sigma_stale): OrigBCC backfires (0.0950 vs 0.0702 Hard); fixed by Precision-Ratio BCC (-22% TEST, #1 OOD 0.1150)."
+      },
+      {
+        "naive_hypothesis": "Precision-Ratio BCC alpha* = sigma_m^2/(sigma_m^2 + sigma_s^2) is an open pure-math conjecture",
+        "refuted_by": "3-line Gauss-Markov (1809) / Kalman gain (1960) identity; properly classified as H0 engineering upgrade for D:\\Labyrintha."
+      }
+    ],
+    "note": "Strictly separated from open conjectures (CRF2 compliance); key witnesses independently verified.",
+    "proved_theorems": [
+      {
+        "id": "XTHM-1",
+        "summary": "For the 4-state N=2 binding square (and m >= 1 squares glued in series: N=2m, D_tree=3m, Delta_mu_all_cyc = F), exact Matrix-Tree algebra gives H_max(G_m, F) = 2m + m*tanh(F/4) = N + (D_tree - N)*tanh(F/4) identically for all m >= 1, F >= 0 (independently verified to <1e-7).",
+        "title": "Exact 4-State Non-Equilibrium Gene Regulation Hopfield Formula & Infinite m-Glued-Squares Saturation"
+      },
+      {
+        "id": "XTHM-2",
+        "summary": "Writing df/d(ln x) = Cov_pi(f, m) + sum_e (c - m(e)) d_{B_e} f proves K-layer N=1 ladders from OGH (PRX 2020) in 3 lines while showing naive OGH triangle sums overshoot CONJ-302-r1 by up to 4x (and overshoot even D_tree(Q_3)=7 by giving 9 on the 3-cube).",
+        "title": "Exact Gauge Decomposition & Strict Separation from Naive OGH Single-Barrier Triangle Summation"
+      },
+      {
+        "id": "XTHM-3",
+        "summary": "Blue-Team proof via Schur-complement elimination of M parallel intermediates shows K_{2,M} has H_max(Delta_mu) = 2 + tanh(Delta_mu/4) <= 3 for all M, proving CONJ-302-r1 has unbounded slack on parallel pathways (anchoring V3=1).",
+        "title": "Schur-Complement Parallel-Pathway Ceiling on K_{2,M} (H_max <= 3 vs D_tree = M+1)"
+      },
+      {
+        "id": "XTHM-4",
+        "summary": "Independently verified N=6 microreversible EP2 (slowest_all=True) gives raw ratio=0.004563 -> 0 while L^2(pi)-normalized ratio stays 1343.3939 and Jie Gu (PRE 2026) eta ratio stays invariant.",
+        "title": "Exact N=6 EP2 & N=7/8 Shiraishi+EP2 Counterexamples to Uncapped & Capped Spectral Readout Visibility"
+      }
+    ]
+  },
+  "recorded_at": "2026-11-27T12:41:46Z",
+  "schema_version": "aletheia-cross-domain-discovery-eval/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-302-r1",
+      "frozen_at": "2026-11-27T12:41:46Z",
+      "known_limitations": [
+        "Scoped 7-paper full-text audit does not certify global unsolvedness.",
+        "Blue's non-blocking V3 looseness witnesses remain (unbounded slack on parallel K_{2,M}; ~2x linear-response slack on Q_3).",
+        "Same-provider subagent debate + local audit; requires cross-Provider (GLM vs DeepSeek) 10-round debate and Lean Gate K for any release."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Full-text Gate-C audit completed across all 7 primary sources (receipt conj302_gate_c_fulltext_audit_20261127.json).",
+        "Proved CRF2 bridge: gauge decomposition + OGH (2020) Thm 1 + Lemma 2 + Lemma 3 yields the weaker walk-affinity bound N + (D_tree-N)*tanh(max_j F_{a<->j}/4).",
+        "Exact log-space MTT stress-test: 0 violations across 108 strictly simple multi-cycle graphs with F_{a<->0} > Delta_mu_all_cyc (100 random 6-7 vertex graphs + 3-square ladder 1B/1C/1D/1E/1G + Prism P1/P2 + K_{3,3} + Q_3), with exact 6-digit saturation on 3-square ladder 1B/1C/1D and random trial 157.",
+        "Proved CRF2 proof obstruction: on 3-square ladder Case 1D (N=2, D_tree=4), OGH Lemma 3 cut-ratios hit 4.0 = 2*Delta_mu_all_cyc while CONJ-302-r1 holds sharply at 2.924234, showing OGH's Lemma 3 template cannot prove CONJ-302-r1."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jeremy A. Owen",
+            "Todd R. Gingrich",
+            "Jordan M. Horowitz"
+          ],
+          "citation_id": "OGH-2020",
+          "date": "2020",
+          "locator": "Phys. Rev. X 10, 011066 (2020) / arXiv:1905.07449 App. C Thm 3 & App. D",
+          "title": "Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications",
+          "verified_fact": "Proves multi-edge bound with multi-cycle walk affinity F_{i<->j} (Thm 3, Eq. C15) and naive |S|*tanh(F_max/4) (Eq. 19), NOT (D_tree - N)*tanh(Delta_mu_all_cyc/4)."
+        },
+        {
+          "authors": [
+            "Jeremy A. Owen",
+            "Jordan M. Horowitz"
+          ],
+          "citation_id": "OH-2023",
+          "date": "2023-03",
+          "locator": "Nature Communications 14, 1280 (2023) / arXiv:2112.07777 Eqs. (7),(10),(31)-(32)",
+          "title": "Size limits the sensitivity of kinetic schemes",
+          "verified_fact": "Proves structural infinite-dissipation support bound H_eff <= m (2^N-1 on Q_N) with no thermodynamic affinity dependence."
+        },
+        {
+          "authors": [
+            "Gabriela Fernandes Martins",
+            "Jordan M. Horowitz"
+          ],
+          "citation_id": "FMH-2023",
+          "date": "2023-10",
+          "locator": "Phys. Rev. E 108, 044113 (2023) / arXiv:2305.19348 Sec. VII Eqs. (31)-(32) & Sec. VIII p. 7",
+          "title": "Topologically constrained fluctuations and thermodynamics regulate nonequilibrium response",
+          "verified_fact": "Proves ONLY the N_B=2 case H <= 2 + tanh(Delta_mu/4kT) and explicitly names multi-edge correlated perturbations for N_B >= 3 binding sites as an open next step in Sec. VIII."
+        },
+        {
+          "authors": [
+            "Timur Aslyamov",
+            "Massimiliano Esposito"
+          ],
+          "citation_id": "AE-2024a",
+          "date": "2024-01",
+          "locator": "Phys. Rev. Lett. 132, 037101 (2024) / arXiv:2308.04260 Table I & Eqs. (11)-(19)",
+          "title": "Nonequilibrium Response for Markov Jump Processes: Exact Results and Tight Bounds",
+          "verified_fact": "Algebraic inverse-matrix bounds on edge current and traffic responses; cites OGH [17] for probability bounds without improving OGH Thm 3."
+        },
+        {
+          "authors": [
+            "Timur Aslyamov",
+            "Massimiliano Esposito"
+          ],
+          "citation_id": "AE-2024b",
+          "date": "2024-09",
+          "locator": "Phys. Rev. Lett. 133, 107103 (2024) / arXiv:2402.13990 Eqs. (11)-(19)",
+          "title": "General Theory of Static Response for Markov Jump Processes",
+          "verified_fact": "Oblique-projector current response relations (SRR/CRR); no spanning-tree Hill-steepness bound."
+        },
+        {
+          "authors": [
+            "Timur Aslyamov",
+            "Krzysztof Ptaszynski",
+            "Massimiliano Esposito"
+          ],
+          "citation_id": "APE-2025",
+          "date": "2025-04",
+          "locator": "Phys. Rev. Lett. 134, 157101 (2025) / arXiv:2410.17140 Eqs. (5)-(28)",
+          "title": "Nonequilibrium Fluctuation-Response Relations: From Identities to Bounds",
+          "verified_fact": "Current-covariance FRRs and R-TUR/R-KUR hierarchies; no spanning-tree Hill-steepness bound."
+        },
+        {
+          "authors": [
+            "Marc Stephan"
+          ],
+          "citation_id": "STEPHAN-2026",
+          "date": "2026-06",
+          "locator": "arXiv:2606.11426v1 Cor. 3.3 & Ex. 4.1",
+          "title": "Sharpness characterizes Hill functions",
+          "verified_fact": "Proves equilibrium Hopfield barrier N/4 with uniqueness of Hill functions; leaves nonequilibrium affinity interpolation open."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-gate-c-7paper-fulltext-auditor"
+    },
+    {
+      "conjecture_id": "CONJ-301-r1",
+      "frozen_at": "2026-11-27T11:24:18Z",
+      "known_limitations": [
+        "Full-text comparison with Jie Gu (arXiv:2606.05498) not yet frozen; high risk of partial overlap with eta.",
+        "Exact sharp constant C_vis <= 23.24 < pi^3 unknown and no positive analytic lower bound proved yet."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Rescoped L^2(pi)-normalized readout visibility A1_tilde*(W) = A1*(W) / ||P_1||_{L^2(pi)} <= 1/2 on strict 2nd-largest oscillatory eigenvalue (paired with basis-free V_asym companion).",
+        "Independently verified to survive Shiraishi hidden-ring (invariant 53.049 / 83.21), Blue-Team N=6 EP2 (norm ratio = 365.9 vs raw 0.00456), and N=8 Shiraishi+EP2 hybrid (278.9 -> 345.6).",
+        "Blocked before Gate D by OBJ-22: mandatory full-text comparison against Jie Gu (PRE 2026 / arXiv:2606.05498) mode-uniformity factor eta, which also survives both Shiraishi and EP2."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Lukas Oberreiter",
+            "Udo Seifert",
+            "Andre C. Barato"
+          ],
+          "citation_id": "OBS-2022",
+          "date": "2022",
+          "locator": "Phys. Rev. E 106, 014106 (2022)",
+          "title": "Universal minimal cost of coherent biochemical oscillations",
+          "verified_fact": "Conjectured universal bound Delta S_osc >= 4*pi^2 * N_cyc based purely on the second-largest eigenvalue of the Markov generator."
+        },
+        {
+          "authors": [
+            "Naoto Shiraishi"
+          ],
+          "citation_id": "SHIRAISHI-2026",
+          "date": "2026-09",
+          "locator": "arXiv:2609.34352 [cond-mat.stat-mech]",
+          "title": "Second largest eigenvalue does not bound stationary entropy production",
+          "verified_fact": "Disproved the pure-eigenvalue OBS conjecture via weakly coupled multi-layer networks achieving finite N_coh with vanishing stationary entropy production."
+        },
+        {
+          "authors": [
+            "Jie Gu"
+          ],
+          "citation_id": "GU-2026",
+          "date": "2026",
+          "locator": "Phys. Rev. E (2026) / arXiv:2606.05498",
+          "title": "Dissipation-coherence tradeoff for stochastic oscillations",
+          "verified_fact": "Derived rigorous lower bound sigma >= eta * lambda_I^2 / |lambda_R| using a scale-invariant mode-uniformity/localization factor eta."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-cross-domain-web-and-python-scout"
+    },
+    {
+      "conjecture_id": "CONJ-301",
+      "frozen_at": "2026-11-27T11:24:18Z",
+      "known_limitations": [
+        "Permanently archived as H3 Lakatos self-refutation."
+      ],
+      "literature_status": "known_refuted",
+      "local_verification_notes": [
+        "REFUTED VERBATIM (H3): Exact N=6 uniform-pi microreversible EP2 counterexample (slowest_all=True) drives Delta S_osc / (A1* * N_rad) = 0.004563 -> 0 as delta -> 0.",
+        "Even capped min(A1*, 1/4) is refuted by Blue-Team N=7 Shiraishi+EP2 (ratio = 1.658e-2 -> 0) and Red-Team N=8 Shiraishi+EP2."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Lukas Oberreiter",
+            "Udo Seifert",
+            "Andre C. Barato"
+          ],
+          "citation_id": "OBS-2022",
+          "date": "2022",
+          "locator": "Phys. Rev. E 106, 014106 (2022)",
+          "title": "Universal minimal cost of coherent biochemical oscillations",
+          "verified_fact": "Conjectured universal bound Delta S_osc >= 4*pi^2 * N_cyc based purely on the second-largest eigenvalue of the Markov generator."
+        },
+        {
+          "authors": [
+            "Naoto Shiraishi"
+          ],
+          "citation_id": "SHIRAISHI-2026",
+          "date": "2026-09",
+          "locator": "arXiv:2609.34352 [cond-mat.stat-mech]",
+          "title": "Second largest eigenvalue does not bound stationary entropy production",
+          "verified_fact": "Disproved the pure-eigenvalue OBS conjecture via weakly coupled multi-layer networks achieving finite N_coh with vanishing stationary entropy production."
+        },
+        {
+          "authors": [
+            "Jie Gu"
+          ],
+          "citation_id": "GU-2026",
+          "date": "2026",
+          "locator": "Phys. Rev. E (2026) / arXiv:2606.05498",
+          "title": "Dissipation-coherence tradeoff for stochastic oscillations",
+          "verified_fact": "Derived rigorous lower bound sigma >= eta * lambda_I^2 / |lambda_R| using a scale-invariant mode-uniformity/localization factor eta."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-cross-domain-web-and-python-scout"
+    },
+    {
+      "conjecture_id": "CONJ-303",
+      "frozen_at": "2026-11-27T11:24:18Z",
+      "known_limitations": [
+        "Known proved in linear Gaussian math (Gate_C_known_proved); ship directly to D:\\Labyrintha engineering rather than Aletheia proof funnel."
+      ],
+      "literature_status": "known_proved",
+      "local_verification_notes": [
+        "As a mathematical conjecture on linear conservation manifolds Cx=b with uncorrelated errors, alpha* = sigma_m^2/(sigma_m^2 + sigma_s^2) is 3-line Gauss-Markov (1809) / Kalman (1960).",
+        "As an H0 world-model engineering finding for D:\\Labyrintha BCC: verified empirically on 4-species Goldbeter-Koshland phosphorylation ODE across Clean (Regime A) and Scarce Noisy Wet-Lab (Regime B), diagnosing OrigBCC Regime-B backfire (0.0950 vs 0.0702 Hard) and proving -22% error reduction (0.0742 TEST, #1 OOD 0.1150 across both regimes)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "R. E. Kalman"
+          ],
+          "citation_id": "KALMAN-1960",
+          "date": "1960",
+          "locator": "ASME J. Basic Eng. 82(1), 35-45 (1960)",
+          "title": "A New Approach to Linear Filtering and Prediction Problems",
+          "verified_fact": "Established optimal precision-ratio / inverse-variance gain K = P C^T (C P C^T + R)^{-1} for linear constraints with uncorrelated Gaussian noise (generalizing Gauss-Markov 1809)."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-cross-domain-web-and-python-scout"
+    }
+  ],
+  "stage2b_debate_audit": {
+    "audited_at": "2026-11-27T12:41:46Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-302-r1",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 3,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-23",
+          "OBJ-24"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-301-r1",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-22"
+        ],
+        "pairwise_losses": 1,
+        "pairwise_wins": 2,
+        "recommended_action": "RESOLVE_BEFORE_GATE_D: close open blocking objection(s) ['OBJ-22'] first.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-301",
+        "fatal_kill_accepted": true,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-21"
+        ],
+        "pairwise_losses": 2,
+        "pairwise_wins": 1,
+        "recommended_action": "ARCHIVE_KILLED: do not register in Gate D.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-303",
+        "fatal_kill_accepted": true,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-25"
+        ],
+        "pairwise_losses": 3,
+        "pairwise_wins": 0,
+        "recommended_action": "ARCHIVE_KILLED: do not register in Gate D.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": false,
+    "debate_id": "cross-domain-bio-phys-wm-stage2b-gatec-20261127",
+    "killed_candidates": [
+      "CONJ-301",
+      "CONJ-303"
+    ],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 2,
+      "deferred": 1,
+      "rejected": 0,
+      "repaired": 2
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-302-r1",
+      "CONJ-301-r1"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "90c59f85-983c-4a97-bee5-fa6136a63d81",
+    "blue_team_provider_model": "antigravity:isolated-research-subagent-blue-xdomain",
+    "candidate_ids": [
+      "CONJ-302-r1",
+      "CONJ-301-r1",
+      "CONJ-301",
+      "CONJ-303"
+    ],
+    "debate_id": "cross-domain-bio-phys-wm-stage2b-gatec-20261127",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "H3_falsified_counterexample",
+        "blocking_for_promotion": true,
+        "closing_note": "Irrefutable H3 kill conceded by both sides; raw CONJ-301 archived in Zone D.",
+        "concrete_witness": "Both Blue (N=6 triangular EP2, slowest_all=True, independently verified ratio=0.004563 -> 0 at delta=1e-5) and Red (N=6 coupled 3-ring EP, ratio=0.0666 -> 0) refuted raw CONJ-301 verbatim; Blue N=7 and Red N=8 Shiraishi+EP2 also refuted capped min(A1*, 1/4) -> 0.",
+        "conjecture_id": "CONJ-301",
+        "final_status": "accepted",
+        "obj_id": "OBJ-21",
+        "red_team_stance": "CONCEDE",
+        "severity": "FATAL_KILL"
+      },
+      {
+        "axis_or_gate": "Gate_C_novelty_vs_Gu2026",
+        "blocking_for_promotion": true,
+        "closing_note": "Deferred and blocking Gate D until full-text Gate-C separation from Jie Gu (PRE 2026) is proved.",
+        "concrete_witness": "Jie Gu (PRE 2026 / arXiv:2606.05498) already proved sigma >= eta * lambda_I^2/|lambda_R| with scale-invariant eigenvector localization eta, which stays invariant (215.56) on Blue's N=7 Shiraishi+EP2 witness. Line-by-line full-text comparison of A1_tilde* and V_asym against Gu's eta is uncompleted, and C_vis <= 23.24 < pi^3 lacks any positive lower bound.",
+        "conjecture_id": "CONJ-301-r1",
+        "final_status": "deferred",
+        "obj_id": "OBJ-22",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V3_barrier_anchor_sharpness",
+        "blocking_for_promotion": false,
+        "closing_note": "Scope-pinning cleanly repairs H3/CRF0; Blue's K_{2,M} & Q_3 looseness witnesses honestly hold V3=1 (SERIOUS_CONJECTURE, not PROGRAM_ANCHOR) despite exact saturation on infinite m-glued-squares family.",
+        "concrete_witness": "Face-affinity version killed on K=3,4 ladders, 8-state proofreading cube (+0.548), and Q_3 (+0.285) -> repaired by pinning Delta_mu_all_cyc (all simple cycles) & f=pi_{all-bound}. Remaining non-blocking V3 witness: unbounded slack on parallel-pathway K_{2,M} (D_tree=M+1 vs Schur cap H_max=3) and 2x linear-response slack on Q_3 and N=2,K=2 cube.",
+        "conjecture_id": "CONJ-302-r1",
+        "final_status": "repaired",
+        "obj_id": "OBJ-23",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "Gate_C_OGH2020_Appendices",
+        "blocking_for_promotion": true,
+        "closing_note": "Repaired and closed via 7-paper primary-source full-text Gate-C audit + 108-graph exact MTT separation (conj302_gate_c_fulltext_audit_20261127.json). CONJ-302-r1 is now unlocked for Gate D review.",
+        "concrete_witness": "Full-text 7-paper Gate-C audit (conj302_gate_c_fulltext_audit_20261127.json) verified: (1) OGH (PRX 2020) Thm 3 + gauge decomposition proves ONLY the weaker multi-cycle walk-affinity bound tanh(max_j F_{a<->j}/4) (e.g. 6.385 vs 4.848 on Q_3; 3.810 vs 2.924 on 3-square ladder 1D); (2) FMH (PRE 2023) proves ONLY N_B=2 (Eqs. 31-32) and explicitly names multi-edge N_B>=3 binding as open (Sec. VIII p. 7); (3) OH (2023), AE (PRL 132 & 133, 2024), APE (PRL 134, 2025), and Stephan (2026) do not prove it; (4) CONJ-302-r1 survived 108 strictly simple multi-cycle graphs with F_{a<->0} > Delta_mu_all_cyc (0 violations, exact saturation) while OGH Lemma 3 cut-ratios break (4.0 = 2*Delta_mu_all_cyc on 3-square ladder 1D).",
+        "conjecture_id": "CONJ-302-r1",
+        "final_status": "repaired",
+        "obj_id": "OBJ-24",
+        "red_team_stance": "REBUT_WITH_WITNESS",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "Gate_C_known_proved",
+        "blocking_for_promotion": true,
+        "closing_note": "Killed inside Aletheia pure-math conjecture funnel (Zone D); routed directly to D:\\Labyrintha as H0 engineering upgrade.",
+        "concrete_witness": "For linear stoichiometric conservation Cx=b with uncorrelated errors, alpha* = sigma_m^2/(sigma_m^2 + sigma_s^2) is a 3-line Gauss-Markov (1809) / Kalman gain (1960) / Bar-Shalom OOSM (2002) identity. Both sides agree it is NOT an open math conjecture, while retaining genuine H0 engineering value as a patch to D:\\Labyrintha BCC.",
+        "conjecture_id": "CONJ-303",
+        "final_status": "accepted",
+        "obj_id": "OBJ-25",
+        "red_team_stance": "CONCEDE",
+        "severity": "FATAL_KILL"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-302-r1",
+        "candidate_b": "CONJ-301-r1",
+        "decisive_witness": "CONJ-302-r1 has zero free constants, unifies PNAS 2024 / Stephan 2026 equilibrium N with Nat. Commun. 2023 D_tree, survives 46 adversarial multi-cycle graphs with 0 violations, and saturates exactly on infinite m-glued-squares; CONJ-301-r1 lacks an analytic positive lower bound, has unsharp C_vis <= 23.24, and faces direct overlap risk with Jie Gu (PRE 2026).",
+        "margin": "CLEAR",
+        "winner": "CONJ-302-r1"
+      },
+      {
+        "candidate_a": "CONJ-302-r1",
+        "candidate_b": "CONJ-301",
+        "decisive_witness": "Raw CONJ-301 is H3-killed by N=6 EP2 (ratio -> 0); CONJ-302-r1 survives 46 graphs cleanly.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-302-r1"
+      },
+      {
+        "candidate_a": "CONJ-302-r1",
+        "candidate_b": "CONJ-303",
+        "decisive_witness": "CONJ-303 is a known 3-line Kalman/Gauss-Markov identity in math (Zone D); CONJ-302-r1 is a genuine open matroidal-thermodynamic inequality.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-302-r1"
+      },
+      {
+        "candidate_a": "CONJ-301-r1",
+        "candidate_b": "CONJ-301",
+        "decisive_witness": "CONJ-301-r1 cures the N=6 EP2 and N=7/8 Shiraishi+EP2 kills that refute raw CONJ-301.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-301-r1"
+      },
+      {
+        "candidate_a": "CONJ-301-r1",
+        "candidate_b": "CONJ-303",
+        "decisive_witness": "CONJ-301-r1 addresses a genuine 2026 non-normal spectral-thermodynamics question; CONJ-303 is known Kalman fusion in math (though superior on H0 engineering utility).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-301-r1"
+      },
+      {
+        "candidate_a": "CONJ-301",
+        "candidate_b": "CONJ-303",
+        "decisive_witness": "Both are Zone D STERILE_DROP in math, but CONJ-301 exposed a nontrivial non-normal EP2 obstruction whereas CONJ-303 is textbook linear fusion.",
+        "margin": "NARROW",
+        "winner": "CONJ-301"
+      }
+    ],
+    "recorded_at": "2026-11-27T12:41:46Z",
+    "red_response_id": "5a848d9c-5fcf-4011-83d3-a2d4fe3e4f8c",
+    "red_team_provider_model": "antigravity:isolated-research-subagent-red-xdomain",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-301": "147e75d3ad6574db25add091d6a17c37cf41f021673d1980b0913c3089066ce9",
+      "CONJ-301-r1": "252e892a931c0b03718e2ea0ee88535a494dee17a38397d3a6d64208905863f9",
+      "CONJ-302-r1": "40f33996d663cf8ee9891b79e7a0e9e815b70dd9f1c77b6bb83423073f6687d0",
+      "CONJ-303": "b886fd9b141541b1efd739bcdbb0259aa253d69aa8c7ee92671c374cc65679d2"
+    }
+  },
+  "supersedes_bundle_id": "cross-domain-bio-phys-labyrintha-bcc-20261127",
+  "valuations": [
+    {
+      "candidate_sha256": "32e137db801bdd5fc0073fadcea22c415c3494e35ccdbab4bbe333e1cabcc50c",
+      "conjecture_id": "CONJ-302-r1",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 2
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-27T12:41:46Z",
+      "evaluator_model": "antigravity:stage2-gate-c-post-fulltext-audit",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 2
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=10/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T12:41:46Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-302-r1",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "40f33996d663cf8ee9891b79e7a0e9e815b70dd9f1c77b6bb83423073f6687d0",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 10,
+      "world_impact": {
+        "w1_mechanism": "physical_law_or_threshold",
+        "w2_concrete_delta_present": true,
+        "w2_concrete_delta_witness": "Inverts supramaximal Hill steepness H_obs > N into minimal cycle free-energy bound Delta_mu_all_cyc >= 4*arctanh((H_obs-N)/(D_tree-N)).",
+        "w3_horizon": "H1",
+        "w4_modeling_gaps": [
+          "Uses max simple-cycle affinity Delta_mu_all_cyc rather than local ATP face affinity Delta_mu_ATP.",
+          "Unboundedly loose on parallel pathways K_{2,M} and 2x loose at small Delta_mu on Q_3."
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "6ccb52a96f2c1580a0fae3ecf2003b5609b45b85e1c1e1edd9fbcf1498b1aacb",
+      "conjecture_id": "CONJ-301-r1",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 1,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-27T11:24:18Z",
+      "evaluator_model": "antigravity:stage2-xdomain-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 1,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=8/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T11:24:18Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-301-r1",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "252e892a931c0b03718e2ea0ee88535a494dee17a38397d3a6d64208905863f9",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 8,
+      "world_impact": {
+        "w1_mechanism": "physical_law_or_threshold",
+        "w2_concrete_delta_present": true,
+        "w2_concrete_delta_witness": "Constrains minimal free energy per cycle needed for observable readout oscillations in biochemical clocks after Shiraishi (2026).",
+        "w3_horizon": "H1",
+        "w4_modeling_gaps": [
+          "Direct overlap risk with Jie Gu (PRE 2026) eta bound",
+          "Strict 2nd-largest eigenvalue restriction"
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "82902198cde43dfbf63a060efd63af67427d67e09cdf840cd0c5fc755ebcebda",
+      "conjecture_id": "CONJ-301",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 0,
+        "V4": 0,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": false,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-11-27T11:24:18Z",
+      "evaluator_model": "antigravity:stage2-xdomain-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 0,
+        "V4": 0,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [
+        "H3_falsified_counterexample",
+        "Gate_C_known_refuted"
+      ],
+      "release_eligible": false,
+      "routing_summary": "Blocked in Zone D (STERILE_DROP) by flags ['H3_falsified_counterexample', 'Gate_C_known_refuted']; archive witness and do NOT consume Stage-2 debate or Gate-D budget.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T11:24:18Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-301",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "147e75d3ad6574db25add091d6a17c37cf41f021673d1980b0913c3089066ce9",
+      "stage2a_literature_status": "known_refuted",
+      "tier": "STERILE_DROP",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 5,
+      "world_impact": {
+        "w1_mechanism": "physical_law_or_threshold",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "none",
+        "w4_modeling_gaps": [
+          "Falsified verbatim by N=6 EP2 and under min(A1*,1/4) cap by N=7/8 Shiraishi+EP2."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "D_sterile_or_exercise"
+    },
+    {
+      "candidate_sha256": "a35e34f2bab08f79fca9a7514a7d2beecb6977ae124a8a044d8849b708b078a6",
+      "conjecture_id": "CONJ-303",
+      "effective_v_axes": {
+        "V1": 0,
+        "V2": 0,
+        "V3": 0,
+        "V4": 1,
+        "V5": 2,
+        "V6": 0
+      },
+      "eligible_for_gate_d_review": false,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-11-27T11:24:18Z",
+      "evaluator_model": "antigravity:stage2-xdomain-post-debate-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 0,
+        "V2": 0,
+        "V3": 0,
+        "V4": 1,
+        "V5": 2,
+        "V6": 0
+      },
+      "red_flags": [
+        "Gate_C_known_proved",
+        "CRF2_unscreened_quick_kill"
+      ],
+      "release_eligible": false,
+      "routing_summary": "Blocked in Zone D (STERILE_DROP) by flags ['Gate_C_known_proved', 'CRF2_unscreened_quick_kill']; archive witness and do NOT consume Stage-2 debate or Gate-D budget.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-27T11:24:18Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-303",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "b886fd9b141541b1efd739bcdbb0259aa253d69aa8c7ee92671c374cc65679d2",
+      "stage2a_literature_status": "known_proved",
+      "tier": "STERILE_DROP",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 3,
+      "world_impact": {
+        "w1_mechanism": "algorithmic_or_computational",
+        "w2_concrete_delta_present": true,
+        "w2_concrete_delta_witness": "Diagnoses OrigBCC Regime-B backfire on stale Goldbeter-Koshland biochemistry and cuts error by 22% (0.0742 vs 0.0950 TEST, #1 OOD 0.1150 across both regimes) while preserving 62% closed-loop assay reduction in Regime A.",
+        "w3_horizon": "H0",
+        "w4_modeling_gaps": [
+          "ID-calibrated sigma_model^2 underestimates OOD epistemic error.",
+          "Scalar uncorrelated alpha* degrades under positive rollout error correlation rho > sigma_stale/sigma_model."
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "D_sterile_or_exercise"
+    }
+  ]
+}

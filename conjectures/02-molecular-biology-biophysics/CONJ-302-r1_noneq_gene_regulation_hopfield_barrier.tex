@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-302-r1：非平衡基因调控的热力学-拓扑插值 Hopfield 势垒},
+  pdfauthor={Aletheia 跨学科理论发现}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-302-r1} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-27}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（Gate C 解锁）\ \textbullet\ \texttt{machine\_verified=False}\ \textbullet\ \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+% --- Title ---
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-302-r1}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 非平衡基因调控的热力学-拓扑插值 Hopfield 势垒}\\[0.5em]
+  {\small\color{slate} 跨学科理论前沿完整中文描述 \quad$\cdot$\quad 分子生物学 / 随机热力学（\texttt{q-bio.MN} / \texttt{cond-mat.stat-mech}）\quad$\cdot$\quad 2026-11-27}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与 Gate C 全文查重说明：}
+本猜想为\textbf{已完成 7 篇一手全文 Gate C 审计、阻断项 \texttt{OBJ-24} 已关闭的开放猜想}（\texttt{SERIOUS\_CONJECTURE}，评分 \texttt{10/12}，\texttt{Zone B}，已获 Gate D 准入资格，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。已完成 Owen--Gingrich--Horowitz（\emph{PRX} 2020）、Owen--Horowitz（\emph{Nat.\ Commun.} 2023）、Fernandes Martins--Horowitz（\emph{PRE} 2023）、Aslyamov--Esposito（\emph{PRL} 2024a/b、2025）及 Marc Stephan（2026-06）全部 7 篇一手全文逐行核查；其中 Fernandes Martins--Horowitz（2023）Sec.\ VIII 明确将多结合位点（$N_B \ge 3$）推广列为公开未解问题。局部查重不构成全局未解性证明。
+\end{statusbox}
+
+% ===========================================================================
+\section{模型设定与符号定义}
+% ===========================================================================
+
+考虑分子生物学中调控基因转录的有限、强连通、微观可逆线性框架马尔可夫网络 $G = (V, E)$：
+\begin{itemize}
+  \item \textbf{配体数守恒状态空间：} 每个微状态 $v \in V$ 对应一个明确的转录因子结合数 $n(v) \in \{0, 1, \dots, N\}$，其中 $N \ge 1$ 为结合位点总数，存在唯一全未结合态 $0$（$n(0)=0$）与激活/全结合输出态 $a$（$n(a)=N$）。每条允许跃迁满足单配体结合守恒 $|n(u) - n(v)| \le 1$。
+  \item \textbf{质量作用动力学：} 设输入转录因子浓度为 $x > 0$。对任意有向边 $u \to v$，若 $n(v) = n(u) + 1$（结合跃迁），其速率为 $W_{vu}(x) = x\,k_{vu}$；其余跃迁（解离或构象变化）速率与 $x$ 无关。记唯一非平衡稳态分布为 $\pi(x)$，全结合输出响应为 $f(x) := \pi_a(x)$。
+  \item \textbf{生成树结合度数跨度 $D_{\mathrm{tree}}(G)$：} 对 $G$ 的每棵以顶点 $r$ 为根的有向生成树 $T_r$（所有边指向根 $r$），定义其 $x$-次数 $\deg_x(T_r) := \sum_{(u\to v)\in T_r} \max(0,\, n(v) - n(u))$。由矩阵树定理（MTT），$\pi_r(x) \propto \sum_{T} w(T_r)\,x^{\deg_x(T_r)}$，定义无量纲拓扑跨度
+  \[
+    D_{\mathrm{tree}}(G) := \max_{T} \deg_x(T_a) - \min_{j \ne a,\, T} \deg_x(T_j).
+  \]
+  在配体数守恒网络中，同一无向树重定根恒满足 $\deg_x(T_a) - \deg_x(T_0) = N$，故 $D_{\mathrm{tree}}(G) - N = \max_T \deg_x(T_a) - \min_T \deg_x(T_a) \ge 0$。
+  \item \textbf{全局最大简单圈亲和势 $\Delta\mu_{\mathrm{all\text{-}cyc}}(G)$：} 对 $G$ 中每一条无自交简单圈 $C = (v_0 \to v_1 \to \dots \to v_L = v_0)$，定义其无量纲热力学亲和势（以 $k_B T$ 为单位，因配体守恒而与 $x$ 无关）
+  \[
+    \mathcal{A}(C) := \ln \prod_{k=0}^{L-1} \frac{W_{v_{k+1} v_k}}{W_{v_k v_{k+1}}},
+    \qquad
+    \Delta\mu_{\mathrm{all\text{-}cyc}}(G) := \max_{C \text{ 为简单圈}} |\mathcal{A}(C)| \;\ge\; 0.
+  \]
+  \item \textbf{有效 Hill 陡度（对数灵敏度）：} 定义标准响应陡度 $H_{\mathrm{eff}}(G) := 4\,\sup_{x > 0} x\,|f'(x)|$（以及更强的对数比值响应 $R_{a,0}(G) := \sup_{x>0}\left|\frac{\partial}{\partial \ln x}\ln\frac{\pi_a(x)}{\pi_0(x)}\right|$，恒满足 $H_{\mathrm{eff}} \le \max_{j\ne a} R_{a,j}$）。
+\end{itemize}
+
+% ===========================================================================
+\section{猜想核心陈述}
+% ===========================================================================
+
+\textbf{猜想 \texttt{CONJ-302-r1}（核心原子命题——单简单圈亲和势热力学-拓扑插值界）：}
+对任意有限、强连通、微观可逆且满足单配体守恒的基因调控马尔可夫网络 $G = (V, E)$，其全结合态响应的有效 Hill 陡度 $H_{\mathrm{eff}}(G)$（乃至全对数比值响应 $\sup_{x>0}\left|\frac{\partial}{\partial \ln x}\ln\frac{\pi_a(x)}{1-\pi_a(x)}\right|$）满足无自由参数的普适上界：
+\[
+  H_{\mathrm{eff}}(G) \;\le\; N \;+\; \big(D_{\mathrm{tree}}(G) - N\big)\,\tanh\!\left(\frac{\Delta\mu_{\mathrm{all\text{-}cyc}}(G)}{4}\right).
+\]
+\textbf{物理反演意义（实验可观测自由能下界）：}
+在热力学平衡态（$\Delta\mu_{\mathrm{all\text{-}cyc}} = 0$），本界精确退化为经典 Hopfield 平衡势垒 $H_{\mathrm{eff}} \le N$（Martinez-Corral 等 \cite{MCNDG24}、Stephan \cite{Ste26}）；在无穷耗散极限（$\Delta\mu_{\mathrm{all\text{-}cyc}} \to \infty$），本界精确收敛到拓扑生成树极限 $D_{\mathrm{tree}}(G)$（Owen--Horowitz \cite{OH23}）。当单分子或胚胎发育实验测得超平衡陡度 $H_{\mathrm{obs}} > N$ 时，该不等式可直接反演出细胞维持此响应所需的\textbf{最小单圈化学势驱动}：
+\[
+  \Delta\mu_{\mathrm{all\text{-}cyc}}(G) \;\ge\; 4\,\operatorname{arctanh}\!\left(\frac{H_{\mathrm{obs}} - N}{D_{\mathrm{tree}}(G) - N}\right).
+\]
+
+% ===========================================================================
+\section{与前沿文献的精确边界及已证桥梁/障碍}
+% ===========================================================================
+
+通过 7 篇一手全文核查，本猜想在现有文献中的精确缺口已被完全锚定：
+\begin{enumerate}
+  \item \textbf{与 Owen--Gingrich--Horowitz（\emph{PRX} 2020）\cite{OGH20} 的精确分离：}
+  本项目已证出配体守恒规范分解（\texttt{CRF2-X5}）：$\frac{\partial}{\partial \ln x} = -\sum_v n(v)\frac{\partial}{\partial E_v} - \sum_{e=(u,v)}\max(n(u),n(v))\frac{\partial}{\partial B_e}$。结合 OGH Theorem 1 + Lemma 2 + Lemma 3 可在 5 行内导出\textbf{严格更弱的多圈路径亲和势上界}：
+  \[
+    H_{\mathrm{eff}}(G) \;\le\; N + \big(D_{\mathrm{tree}}(G) - N\big)\,\tanh\!\left(\frac{\max_{j\ne a} F_{a\leftrightarrow j}}{4}\right),
+  \]
+  其中 $F_{a\leftrightarrow j}$（OGH Eq.\ C14/D5）遍历 $a$ 与 $j$ 间的\textbf{任意两条简单路径之并}（可串联 $m$ 个简单圈，达 $\Delta\mu_{\mathrm{all\text{-}cyc}}$ 的 $2\text{--}m$ 倍）；而 OGH Eq.\ (19) 虽使用简单圈亲和势，却必须付出边数因子 $|S|$。因此，\texttt{CONJ-302-r1} 的真正新颖核心在于\textbf{同时实现拓扑因子 $D_{\mathrm{tree}}-N$ 与单简单圈亲和势 $\Delta\mu_{\mathrm{all\text{-}cyc}}$}。
+  \item \textbf{Fernandes Martins--Horowitz（\emph{PRE} 2023）\cite{FMH23} 的公开问题定位：}
+  该文 Sec.\ VII（Eqs.\ 31--32）仅证明了 $N_B = 2$（4 态方环）特例 $H \le 2 + \tanh(\Delta\mu/4 k_B T)$，并在 Sec.\ VIII 第 7 页明确指出突破 $N_B \ge 3$ 的相关多边扰动为该研究纲领的下一个公开核心问题。
+  \item \textbf{精确矩阵树验证与 \texttt{CRF2-X6} 证明障碍定理：}
+  在 108 个刻意放大 $F_{a\leftrightarrow 0} / \Delta\mu_{\mathrm{all\text{-}cyc}}$（高达 $3\times$）的严格简单多圈图上，精确对数空间 MTT 优化实现 \textbf{0 例违背}，且在无穷 $m$-粘合方环族与 2-连通三方格梯子 \texttt{(+2,-2,+2)} 上达 6 位小数精确饱和：
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{分离验证拓扑（$\Delta\mu_{\mathrm{all\text{-}cyc}} = 2.0$）} & $F_{a\leftrightarrow 0}$ & OGH (19) & OGH Thm 3 & \textbf{\texttt{CONJ-302-r1}} & \textbf{精确 MTT 极大值} \\
+\midrule
+2-连通三方格梯子 Case 1C（$N=1, D_{\mathrm{tree}}=2$） & $6.00$ ($3\times$) & $3.7727$ & $1.9051$ & $\mathbf{1.462117}$ & $\mathbf{1.462117}$ \\
+2-连通三方格梯子 Case 1B（$N=2, D_{\mathrm{tree}}=3$） & $6.00$ ($3\times$) & — & $2.9051$ & $\mathbf{2.462117}$ & $\mathbf{2.462117}$ \\
+2-连通三方格梯子 Case 1D（$N=2, D_{\mathrm{tree}}=4$） & $6.00$ ($3\times$) & $7.5454$ & $3.8103$ & $\mathbf{2.924234}$ & $\mathbf{2.924234}$ \\
+3 位点无序结合超立方体 $Q_3$（$N=3, D_{\mathrm{tree}}=7$） & $4.97$ ($2.5\times$) & $8.5454$ & $6.3852$ & $\mathbf{4.848469}$ & $\mathbf{3.941854}$ \\
+100 个简单随机多圈图（$F_{a\leftrightarrow 0}>2.3$） & $2.3$--$3.9$ & — & 全松弛 & 0 例违背 & $2.462117$（Trial 157） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{为何无法用 OGH Lemma 3 直接证明（\texttt{CRF2-X6} 障碍）：}
+在三方格梯子 Case 1D（$D_{\mathrm{tree}} - N = 2$）上，OGH Lemma 3 展开中的单个割比值 $\left|\ln\frac{(a_3+a_4)b_2}{(b_3+b_4)a_2}\right|$ 与 $\left|\ln\frac{a_4(b_2+b_3)}{b_4(a_2+a_3)}\right|$ 均精确达到 $4.0000 = 2\Delta\mu_{\mathrm{all\text{-}cyc}}$，且有向生成树系数强烈违背对数凹性（$\frac{1}{2}(\ln a_2+\ln a_4)-\ln a_3 = +33.50 > 0$），但整体响应依然死守 $2.924234$。这意味着任何严格证明都必须超越逐项割比估计，建立全局拟阵--热力学耦合机制。
+
+% ===========================================================================
+\section{主要参考文献}
+% ===========================================================================
+
+{\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{7}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{OGH20}
+J.~A.~Owen, T.~R.~Gingrich, J.~M.~Horowitz,
+\emph{Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications},
+Phys.\ Rev.\ X \textbf{10} (2020), 011066 (\texttt{arXiv:1905.07449}).
+
+\bibitem{OH23}
+J.~A.~Owen, J.~M.~Horowitz,
+\emph{Size limits the sensitivity of kinetic schemes},
+Nature Communications \textbf{14} (2023), 1280 (\texttt{arXiv:2112.07777}).
+
+\bibitem{FMH23}
+G.~Fernandes Martins, J.~M.~Horowitz,
+\emph{Topologically constrained fluctuations and thermodynamics regulate nonequilibrium response},
+Phys.\ Rev.\ E \textbf{108} (2023), 044113 (\texttt{arXiv:2305.19348}).
+
+\bibitem{AE24a}
+T.~Aslyamov, M.~Esposito,
+\emph{Nonequilibrium Response for Markov Jump Processes: Exact Results and Tight Bounds},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 037101 (\texttt{arXiv:2308.04260}).
+
+\bibitem{AE24b}
+T.~Aslyamov, M.~Esposito,
+\emph{General Theory of Static Response for Markov Jump Processes},
+Phys.\ Rev.\ Lett.\ \textbf{133} (2024), 107103 (\texttt{arXiv:2402.13990}).
+
+\bibitem{MCNDG24}
+R.~Martinez-Corral, K.-M.~Nam, A.~H.~DePace, J.~Gunawardena,
+\emph{The Hill function is the universal Hopfield barrier for sharpness of input-output responses},
+PNAS \textbf{121} (2024), e2318329121.
+
+\bibitem{Ste26}
+M.~Stephan,
+\emph{Sharpness characterizes Hill functions},
+\texttt{arXiv:2606.11426v1} [math.OC], 2026-06.
+
+\end{thebibliography}
+}
+
+\end{document}

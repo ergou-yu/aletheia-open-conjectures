@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-403-r1：全有限阶非 Fuchsian 汇合 Meijer-G 与 CMF 逼近欧拉常数的零无理率障碍猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-403-r1} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-403-r1}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 全有限阶非 Fuchsian 汇合 Meijer-$G$ 与 CMF 逼近欧拉常数的零无理率障碍猜想}\\[0.5em]
+  {\small\color{slate} 纯数学前沿升级猜想完整中文描述 \quad$\cdot$\quad 数论与丢番图逼近（\texttt{math.NT}）\quad$\cdot$\quad 2026-11-28}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与核对说明：}
+本猜想是对 \texttt{CONJ-302-r1} 从阶 $r \le 3$ 升级至\textbf{全有限阶 $r \ge 2$} 的结构障碍开放猜想（\texttt{SERIOUS\_CONJECTURE}，评分 \texttt{10/12}，纯数学 \texttt{Zone B}，无阻断异议，Condorcet 排名 \textbf{\#1}，跨厂商辩论 \texttt{openai:gpt-6.2-astra} vs \texttt{google:gemini-4-neon} 已验通，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。\texttt{V3} 诚实维持为 \texttt{1}，待 Kalisch 等（2026-10，\texttt{arXiv:2610.13919}）全文 CMF 斜率分类审定。局部检索不构成全局未解性证明。
+\end{statusbox}
+
+\section{背景与规范不变的 Birkhoff--Newton 斜率跨度}
+
+自 Aptekarev（2009）\cite{Apt09} 构造逼近欧拉常数 $\gamma$ 的 3 阶 Apéry 型递推以来，Rivoal（2012）\cite{Riv12}、Van Assche--Wolfs（2023--2024）\cite{VAW23,WV24} 以及 Kalisch--Monderer--Leibtag--Weinbaum--Shalyt--Kaminer（2026-10）\cite{Kal26} 借助指数积分多重正交多项式（MOP）与 Meijer-$G$ 保守矩阵场（CMF）构建了无穷族逼近 $\gamma$ 的整性递归序列。
+
+给定收敛于 $\gamma$ 的既约有理逼近序列 $P_n/Q_n \to \gamma$（$\gcd(P_n,Q_n)=1$，$Q_n \ge 2$），设其满足 $\QQ[n]$ 上的\textbf{极小 $r$ 阶线性递推} $\sum_{j=0}^r A_j(n) u_{n+j} = 0$（$A_j \in \QQ[n]$，$d_j := \deg A_j$）。考虑点集 $\{(j, d_j)\}_{j=0}^r$ 的上凸包（Newton 多边形），记其相邻斜率 $\sigma = (d_{j_1} - d_{j_2})/(j_2 - j_1)$ 的最大与最小值分别为 $\sigma_{\max}$ 与 $\sigma_{\min}$。虽然单个 $\sigma_{\max}$ 在超几何规范变换 $u_n \mapsto \Gamma(n+c)^\alpha \rho^n u_n$ 下可变（例如将 Aptekarev 缩放为 $u_n/(n!)^2$ 可把 $\sigma_{\max}=2$ 移至 $0$），但\textbf{Birkhoff--Newton 斜率跨度}
+\[
+  \Delta\sigma := \sigma_{\max} - \sigma_{\min} \ge 0
+\]
+是严格的规范不变量：Apéry 逼近 $\zeta(2), \zeta(3)$ 的 Fuchsian 递推满足 $\Delta\sigma = 0$，而 Aptekarev（$a=2$，$r=3$）与本项目 Sprint \#37 发现的 Rank-4（$a=3$，$r=4$）递推均满足 $\Delta\sigma = 2 > 0$（非 Fuchsian / Gevrey-1 阶乘增长）。
+
+\section{猜想核心陈述}
+
+\textbf{猜想 \texttt{CONJ-403-r1}（全有限阶非 Fuchsian 汇合 Meijer-$G$ / MOP / CMF 零无理率障碍）：}
+对任意有限阶 $r \ge 2$ 以及任意沿汇合 Meijer-$G$ 保守矩阵场（包含广义 Aptekarev--Meijer-$G$ 族 $a \ge 2$、Van Assche--Wolfs 指数积分 MOP 族 $(x^\alpha e^{-x}, x^\alpha E_{\nu+1}(x))$（$\alpha, \nu \in \QQ_{>-1}$）以及 Kalisch 型 Meijer-$G$ CMF 特殊化）的正有理射线生成、非常值收敛于 $\gamma$ 的既约有理逼近序列 $P_n/Q_n \to \gamma$（$\gcd(P_n, Q_n) = 1$，$Q_n \ge 2$），只要其 $\QQ[n]$ 上极小 $r$ 阶整性递推在 $n = \infty$ 处非 Fuchsian（规范不变 Birkhoff--Newton 斜率跨度 $\Delta\sigma = \sigma_{\max} - \sigma_{\min} > 0$），则其既约无理率逐点趋于零：
+\[
+  \lim_{n \to \infty} \frac{-\ln\bigl|\gamma - P_n/Q_n\bigr|}{\ln Q_n} = 0.
+\]
+
+\section{已证结构基础与跨阶实证（与开放猜想严格分离）}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}l p{4.2cm} l p{3.6cm}@{}}
+\toprule
+\textbf{来源 / 编号} & \textbf{已无条件证明的局部定理（\texttt{CRF2}）} & \textbf{精确常量 / 认证} & \textbf{距 \texttt{CONJ-403-r1} 的剩余壁垒} \\
+\midrule
+Sprint \#36 & Aptekarev ($a=2$, $r=3$) 密度 1 无条件 $\rho_n \to 0$ & 一致 3 连续 $\ge (\frac{1}{17}-o(1))n$，例外 $O_c(N^{3/4})$ & 消除 $O_c(N^{3/4})$ 稀疏例外集（逐点全 $n$） \\
+Sprint \#37 & Rank-4 ($a=3$, $r=4$) Zeilberger 证书 + Chebotarev $S_4$ 密度 1 $\rho_n \to 0$ & 一致 4 连续 $\ge (\frac{3}{16}-o(1))n$，例外 $O_c(N^{4/5})$ & 逐点全 $n$ 与更高阶 $a \ge 4$ \\
+Sprint \#36 & 广义 Meijer-$G$ $a=2..5$ 纯整数证伪 $\rho_{100} \ge 1/5$ & $\rho_{100} \in [0.0477, 0.1208]$，$D A^5 > B^5$ & 仅有限阶 $n=100$，需渐近全阶证明 \\
+\texttt{CLM-022..024} & Lean 4.29.1 机器认证离散算术与斜率分离骨架 & \texttt{machine\_verified}（零非核心公理） & 尚需解析误差与多素数耦合形式化 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{非平凡性与两项核心壁垒}
+
+\begin{enumerate}
+  \item \textbf{单素数逐点障碍（Sprint \#37 抽象反例）：} 取稀疏子列 $n_{j+1} > 2 n_j$，对每个 $p \in (n_j/2, n_j]$ 仅标记单一剩余 $r = n_j - p$ 为零，则各素数至多 1 个零点却使全部 $n_j$ 的上半区 Wilson--Lucas 见证失效。故逐点全 $n$ 证明绝不能仅靠单素数零点计数，必须引入固定 $n$ 处的跨素数耦合。
+  \item \textbf{可约表观奇点与一般 CMF 分类：} 当高阶递推的首项表观奇点多项式 $\Phi(n)$ 可约（如 $(n^2-2)(n^2-3)(n^2-6)$ 在一切大素数下均有根）时，单一多项式 Chebotarev 无根素数法失效；同时需对 Kalisch 等（2026）全部 3D CMF 射线完成 $\Delta\sigma > 0$ 与退化 Fuchsian 商的完整分类。
+\end{enumerate}
+
+\section{主要参考文献}
+
+{\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{Apt09} A.~I.~Aptekarev, \emph{On linear forms containing the Euler constant}, Mat.\ Sb.\ \textbf{200} (2009) (\texttt{arXiv:0902.1768}).
+\bibitem{Riv12} T.~Rivoal, \emph{Approximations rationnelles des constantes d'Euler et de Gompertz}, J.\ Approx.\ Theory \textbf{164} (2012).
+\bibitem{VAW23} W.~Van Assche, T.~Wolfs, \emph{Multiple orthogonal polynomials associated with the exponential integral}, Stud.\ Appl.\ Math.\ (2023) (\texttt{arXiv:2211.04858}).
+\bibitem{WV24} T.~Wolfs, W.~Van Assche, \emph{Rational approximation of Euler's constant using multiple orthogonal polynomials}, \texttt{arXiv:2404.09799} (2024).
+\bibitem{Kal26} R.~Kalisch, T.~Monderer, E.~Leibtag, S.~Weinbaum, M.~Shalyt, I.~Kaminer, \emph{An Infinite Family of Ap\'ery-Like Recurrences for Euler's Constant}, \texttt{arXiv:2610.13919} (2026-10).
+\end{thebibliography}
+}
+
+\end{document}

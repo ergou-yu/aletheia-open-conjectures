@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-502-r3：双重平衡移位无对数 Markov-Lukacs 单穿越锥精确 L1 容量保持猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-502-r3} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+\newtcolorbox{statusbox}{
+  colback=warnbg, colframe=warnborder, boxrule=0.7pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{navy} 猜想 \texttt{CONJ-502-r3}（升级自 \texttt{CONJ-502-r2}）}\\[6pt]
+  {\Large\sffamily\bfseries\color{teal} 双重平衡移位无对数 Markov--Luk\'{a}cs 单穿越锥精确 $\eta_{\mathrm{SC}}(\theta)$ 容量保持猜想}\\[6pt]
+  {\small\color{slate} Aletheia 欧拉常数 $\gamma$ 无理性项目（Sprint \#41）\quad\textbar\quad 发现包：\texttt{euler\_gamma\_m3\_sprint41\_20261128.json}}
+\end{center}
+
+\begin{statusbox}
+\textbf{研究状态与诚实边界：}
+本猜想为 \texttt{CONJ-502-r2} 经 Sprint \#41 精确闭式移位势论上限 \texttt{THM-M41-6}（$\eta_{\mathrm{SC}}(\theta)$）、Nesterov--Nemirovskii 自协调 75--88 位 SDP 推进至 $M=40$ 的 \textbf{$2.145110$} 以及双重平衡 $M_2=0$ 零损耗实证后升级的 \textbf{Zone B \texttt{SERIOUS\_CONJECTURE}}（总分 \textbf{9/12}：$V_1=2, V_2=2, V_3=1, V_4=1, V_5=2, V_6=1$，0 项阻断异议，Sprint \#41 Condorcet 循环赛第 2 名）。
+\textbf{反膨胀诚信原则}：鉴于 $2.1451$ 仍低于 $L^2$ Robin 基准 $2.6339$、$M=44$（$\theta=0.15, y_0/M=2.05$）微降至 $2.0521$ 且实容量本身不跨越整数高墙，跨厂商红蓝双方一致诚实维持 $V_3=1, V_4=1$。
+\textbf{明确声明}：\texttt{machine\_verified = False}，\texttt{release\_eligible = False}，\texttt{final\_target\_proved = False}。
+\end{statusbox}
+
+\section{精确闭式移位势论天花板与 75--88 位 SDP 阶梯（\texttt{CRF2}）}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{\texttt{THM-M41-6}（精确闭式移位 MRS $L^1$ 单穿越容量）}：在移位极点支撑 $(\theta M, M]$ 上，无约束平衡与双重平衡（$R(t)=t\tilde{R}(t)$）单穿越锥具有完全相同的闭式软边端点与精确 $L^1$ 容量：
+  \[
+  B(\theta) = \frac{1-\theta^2}{2\sqrt{2(1+\theta^2)}},
+  \qquad
+  \eta_{\mathrm{SC}}(\theta) = 2\ln\!\left(\frac{\sqrt{2}+\sqrt{1+\theta^2}}{\sqrt{2}-\sqrt{1+\theta^2}}\right) - 2\theta\ln\!\left(\frac{\sqrt{1+\theta^2}+\theta\sqrt{2}}{\sqrt{1+\theta^2}-\theta\sqrt{2}}\right),
+  \]
+  在 $\theta=0, 0.10, 0.15, 0.20, 0.40$ 处分别取 $3.5255, 3.4972, 3.4617, 3.4120, 3.0662$，与 $M=70$ 65 位 Lanczos 实测按 $(1.75..2.14)\frac{\ln M}{M}$ 精确吻合。
+  \item \textbf{\texttt{THM-M41-5} 与 \texttt{THM-M41-3}（75--88 位自协调移位 SDP 与 $M_2=0$ 零损耗认证）}：引入 Nesterov--Nemirovskii 自协调阻尼步长后，无对数移位 SDP 取得严格 $\mathrm{primal}=\mathrm{dual}$ 认证序列：
+  \begin{center}
+  \small
+  \begin{tabular}{@{}cccccc@{}}
+  \toprule
+  $(M, \theta)$ & $y_0/M$ & 移位 SDP 原/对偶率 & $M_2=0$ 双重平衡 SDP 率 & 相对 $L_{M-1}^{-1}$ 实余量 & 锥盖最小坐标 $\min|c_m|$ \\
+  \midrule
+  $(24, 0.15)$ & $1.20$ & $1.599354$ & \textbf{$1.599354$}（零损耗） & $+0.1449\,M$ & $4.23\times 10^4$ \\
+  $(30, 0.10)$ & $1.75$ & $1.981082$ & $1.980243$（差 $0.0008$） & $+0.5034\,M$ & $9.97\times 10^4$ \\
+  $(30, 0.15)$ & $1.75$ & $1.949869$ & \textbf{$1.949869$}（零损耗） & $+0.4721\,M$ & $7.44\times 10^6$ \\
+  $(36, 0.10)$ & $1.90$ & $2.091997$ & 待 Sprint \#42 & $+0.6943\,M$ & $5.20\times 10^5$ \\
+  $(36, 0.15)$ & $1.90$ & $2.039254$ & 待 Sprint \#42 & $+0.6360\,M$ & $1.41\times 10^{10}$ \\
+  \textbf{$(40, 0.10)$} & \textbf{$2.05$} & \textbf{$2.145110$} & 待 Sprint \#42 & \textbf{$+0.7244\,M$} & $1.26\times 10^8$ \\
+  $(40, 0.15)$ & $2.05$ & $2.105790$ & 待 Sprint \#42 & $+0.6827\,M$ & $3.51\times 10^{11}$ \\
+  $(44, 0.15)$ & $2.05$ & $2.052124$ & 待 Sprint \#42 & $+0.5928\,M$ & $2.26\times 10^{10}$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+
+\section{精确数学陈述（原子开放猜想 \texttt{CONJ-502-r3}）}
+
+对任意固定移位参数 $\theta \in [0, 0.35]$，记双重平衡无对数 Markov--Luk\'{a}cs 单穿越锥（$R(t)=t\tilde{R}(t)\ge 0$）为 $\mathcal{C}_{M,\theta,\mathrm{SC}}^{\mathrm{AP},(1),(M_2=0)} \cap V_{M,\theta}^{\mathrm{bal},(M_2=0)}$（归一化 $\sum c_m=1$）。
+
+\medskip
+\noindent\textbf{猜想 \texttt{CONJ-502-r3}：}
+对一切固定 $\theta \in [0, 0.35]$，施加全部 $\pi(M)$ 条素数无对数约束与强制双重平衡条件 $M_1=M_2=0$ 不引起 $O(1)$ 渐近 $L^1$ 容量损失，精确饱和闭式移位 MRS 容量 $\eta_{\mathrm{SC}}(\theta)$：
+\[
+\lim_{M \to \infty}\;
+\sup_{c \in \mathcal{C}_{M,\theta,\mathrm{SC}}^{\mathrm{AP},(1),(M_2=0)} \cap V_{M,\theta}^{\mathrm{bal},(M_2=0)}}
+\left(-\frac{1}{M}\ln\bigl(-I(P_c)\bigr)\right)
+\;=\;
+\eta_{\mathrm{SC}}(\theta)
+\;>\;
+2\ln(2+\sqrt{3}) \approx 2.633916.
+\]
+
+\section{Sprint \#42 验证阶梯}
+
+将双重平衡 $M_2=0$ SDP 推至 $M=36..48$，通过细粒度 $y_0/M$ 走廊扫描与对偶 Farkas 不可行见证诊断 $M=44$ 回落机理，并同步追踪刀锋对偶 $y_i = 2 L_{M+1}|F_c(i)|$ 的渐近幂律。
+
+\end{document}

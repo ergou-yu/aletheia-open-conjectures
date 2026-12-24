@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-702：秩 2 拟阵 Ehrhart h*-多项式的余质量分类与 s(M)=5 孤立实根岛猜想},
+  pdfauthor={Aletheia 数学猜想发现项目}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-702} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-12-24}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-702}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 秩 $2$ 拟阵 Ehrhart $h^*$-多项式的余质量分类与 $s(M)=5$ 孤立实根岛猜想}\\[0.5em]
+  {\small\color{slate} 纯数学前沿开放猜想完整中文描述 \quad$\cdot$\quad 组合与拟阵理论（\texttt{math.CO}）\quad$\cdot$\quad 2026-12-24}
+\end{center}
+
+\begin{statusbox}
+  \textbf{治理与状态声明：}
+  本猜想为 Aletheia 2026-12-24 后 Ferroni 拟阵 Ehrhart $h^*$-多项式与交替 Bessel 和发现轮次中的 \textbf{Condorcet \#1} 候选，经同厂商双隔离红蓝对抗严审（\texttt{blue=1525ecf5}, \texttt{red=aab78062}, \texttt{cross\_provider\_verified=False}）与密码学审计（\texttt{bundle-audit passed=True}, \texttt{sidecar\_sha256\_verified=True}, \texttt{condorcet\_consistent=True}），反通胀综合评级为 \textbf{\texttt{SERIOUS\_CONJECTURE}（Zone B，10/12，0 阻断异议）}；受 \texttt{OBJ-03}（$V_4=1$）诚实封顶，未升格为 \texttt{PROGRAM\_ANCHOR}。本文件不构成形式化证明或发布认证（\texttt{machine\_verified=False}, \texttt{release\_eligible=False}, \texttt{gate\_d\_independent=True}, \texttt{paid\_calls=0}）。
+\end{statusbox}
+
+\section{研究背景与问题起源}
+
+设 $M$ 为有限基集 $[n]$ 上的拟阵，$P(M)\subset [0,1]^n$ 为其基多胞形（所有基的特征向量的凸包），其 Ehrhart 多项式 $E(M;t) = |t P(M)\cap\ZZ^n|$ 的生成函数写为
+\[
+  \sum_{t\ge 0} E(M;t)\,z^t \;=\; \frac{h^*(M;z)}{(1-z)^{\dim P(M)+1}},
+\]
+其中分子 $h^*(M;z)=\sum_{k\ge 0} h^*_k(M) z^k \in \ZZ_{\ge 0}[z]$ 称为 $M$ 的 Ehrhart $h^*$-多项式。
+De Loera--Haws--K\"oppe（2009）曾猜想所有拟阵基多胞形均满足 Ehrhart 正性与 $h^*$-单峰性；Ferroni（2022）用稀疏铺砌拟阵证伪了 Ehrhart 正性，并提出更强的 \textbf{Ferroni 实根性猜想}（一切拟阵的 $h^*$-多项式仅有实根）。
+
+2026 年 9 月，Houshan Fu（\texttt{arXiv:2609.37439}）彻底打破了这一格局：他证明恰有 $3$ 个平行类的秩 $2$ 拟阵 $M_2(a,b,c)$（$1\le a\le b\le c$）在最小平行类 $a\le 3$ 时恒为实根，并在 $(4,561,600)$ 与充分大 $a$ 的 $(4,a,a+29)$ 上构造出复根反例，连带推翻了广义 $\Theta$-图圈拟阵的实根性猜想（同时证明了一切秩 $2$/余秩 $2$ 拟阵的 $h^*$-系数皆为超对数凹 ULC）。
+
+本轮 Aletheia 探索利用秩 $2$ 切口闭式恒等式（\texttt{THM-M70-1}）与双标度 $b\to\infty$ 滑动窗口极限（\texttt{THM-M70-2}），发现了两项远超三类边界 $a\le 3$ 的新结构：
+\begin{enumerate}
+  \item \textbf{多平行类（$m\ge 4$）下决定实根性的不变量并非 $\min_i a_i$，而是余质量 $s(M)=\sum_{i=1}^{m-2} a_i$}：即使所有小平行类皆为单点（如 $M_2(1,1,1,1,561,600)$，亦为铺砌正拟阵）或尺寸 $2$（如简单 $4$-路 $\Theta$-图对偶 $M_2(2,2,561,600)$），其 $k\ge 5$ 阶 $h^*$-系数与 $M_2(4,561,600)$ 逐位完全相同，并共享 400 位认证复根 $z^*=-660.8321\pm 0.8993\,i$。
+  \item \textbf{$s(M)=5$ 在 $s=4$ 崩溃与 $s\ge 6$ 崩溃之间构成一座意想不到的孤立实根岛}：在 $b\to\infty$ 极限 $\Psi_{s-1,\,g+2}(x)=\sum_{j=0}^{s-2}(-1)^j J_{g+2+2j}(x)$ 中，Debye--WKB 啁啾角 $\beta_{\mathrm{crit}}=\arctan(1/\sqrt{2})\approx 35.2644^\circ$（\texttt{THM-M70-3}）迫使一切 $s\in\{4\}\cup\{6,7,\dots\}$ 在正密度 $g$ 上出现复零点；唯独 $s=5$（$K=4$）的唯一包络节点 $\beta_1=\pi/4=45^\circ>\beta_{\mathrm{crit}}$ 呈排斥态，且两个隔离 Stage 2b 团队在本轮独立给出了 $\Psi_{4,\nu}(x)$ 对全体实数 $\nu>-1$ 仅有简单实零点的 10 行无条件 Herglotz--Pick 证明（\texttt{THM-M70-6}）！
+\end{enumerate}
+
+\section{精确定义与猜想陈述}
+
+设 $M=M_2(a_1,\dots,a_m)$ 为任意无环秩 $2$ 拟阵，其平行类大小满足 $1\le a_1\le a_2\le\dots\le a_m$（$m\ge 3$，总基集大小 $n=\sum_{i=1}^m a_i$）。定义 $M$ 的\textbf{余质量（excess mass）}为
+\[
+  s(M) \;:=\; n - a_m - a_{m-1} \;=\; \sum_{i=1}^{m-2} a_i \;\ge\; 1.
+\]
+（注：按 \texttt{CRF0} 归属规范，Fu 2026 已证明 $m=3$ 且 $s(M)\in\{1,2,3\}$ 的全部情形，其中 $s(M)=1$ 必有 $m=3$；而 $s(M)\in\{4\}\cup\{6,7,\dots\}$ 对任意分拆均有无穷多非实根实例由 \texttt{THM-M70-1}--\texttt{3} 渐近确立，并在 $s=4$ 及 $s\in\{6,\dots,21\}$ 上经 45 位认证。）
+
+\medskip
+\noindent\textbf{\large\sffamily\color{navy} 猜想 \texttt{CONJ-702}（秩 $2$ 拟阵 $h^*$-多项式的余质量分类与 $s(M)=5$ 孤立实根岛）}
+
+对任意无环秩 $2$ 拟阵 $M=M_2(a_1,\dots,a_m)$（$m\ge 3$，$1\le a_1\le\dots\le a_m$；由拟阵对偶等价于任意无余环余秩 $2$ 拟阵），只要满足以下两类尚未被 Fu（2026）覆盖的余质量条件之一：
+\begin{enumerate}
+  \item $s(M)=5$ 且平行类数 $m\ge 3$ 任意（特别包含全部三类秩 $2$ 拟阵 $M_2(5,b,c)$ 及全部 $7$ 种分拆对应的广义 $\Theta$-图圈拟阵）；或
+  \item $s(M)\in\{2,3\}$ 且平行类数 $m\ge 4$（即 $(1,1,b,c)$、$(1,2,b,c)$ 与 $(1,1,1,b,c)$ 族），
+\end{enumerate}
+其 Ehrhart $h^*$-多项式 $h^*(M;z)$ 均\textbf{仅有实根}。由此与 Fu（2026）及 \texttt{THM-M70-1}--\texttt{3} 合璧，$s(M)\in\{1,2,3,5\}$ 构成秩 $2$ 拟阵恒保实根性的精确完整余质量集合。
+
+\section{核心已证支撑定理与数值核验摘要}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}p{2.5cm}p{4.3cm}p{8.4cm}@{}}
+\toprule
+\textbf{编号 / 证据} & \textbf{范围与精确方法} & \textbf{关键结论与数值见证} \\
+\midrule
+\texttt{THM-M70-1} & 精确整数切口闭式 + 暴力格点核验（$m=3..7$） & $k>s$ 时 $h^*_k$ 仅依赖 $(s,b,c)$ 与分拆无关；$M_2(1,1,1,1,561,600)$ 与 $M_2(2,2,561,600)$ 共享 400 位复根 $-660.8321\pm 0.8993\,i$。 \\
+\texttt{THM-M70-2/3} & 双标度 Bessel 极限 + Debye--WKB 啁啾展开 & $\beta_{\mathrm{crit}}=\arctan(1/\sqrt{2})\approx 35.2644^\circ$；$s=4$ 复零点密度理论 $49.50\%$ vs 实测 $147/300=49.00\%$；$s=6..21$ 均已 45 位认证复零点。 \\
+\texttt{THM-M70-6} & 中心阶 $\mu=\nu+3$ 化简 + Herglotz--Pick 无条件证明 & $\Psi_{4,\nu}(x)=0 \iff \frac{x J'_\mu}{J_\mu}=2-\frac{2(\mu^2-4)}{x^2-(2\mu^2+4)}$，对一切 $\nu>-1$ 仅有简单实零点（精确化简差 $0$，复数检验 $2.88\times 10^{-56}$），\textbf{无条件打通 $s=5$ 的全部 $b\to\infty$ 悬崖极限}！ \\
+大范围有限检验 & 精确 SymPy Sturm + 180 位 $\theta$-网格（$>7{,}700$ 例） & $s\in\{2,3,5\}$ 全部 10 种分拆共 7,700+ 例有限测试、次悬崖 $c-b\in\{0..4\}$（$b\le 300$）、比例区 $c=2b$、$s=5$ 全部 7 种分拆在 $(120,160)$ 及 $(1^5,300,340)$ 上均为 \textbf{0 复根}。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{开放障碍、反通胀评分与攻关路线}
+
+\begin{itemize}
+  \item \textbf{真正的开放障碍（为何 \texttt{THM-M70-6} 尚未终结 \texttt{CONJ-702}）}：\texttt{THM-M70-6} 结合 Hurwitz 定理仅无条件证明了固定 $g=c-(5+b)\ge 0$、$b\to\infty$ 时紧窗 $|z|\ge b^2/R$ 内的尾根实根性；而（i）有限 $b$ 的一致 $O(1/b)$ 误差、（ii）次悬崖区 $0\le c-b < 5$（此时 $\deg h^*=\lfloor(5+b+c)/2\rfloor$）、（iii）比例区 $c=\alpha b$（$\alpha>1$）、（iv）体根（$m=\Theta(b)$）以及（v）$m\ge 4$ 时低次正微扰 $\Delta(z)=\sum_{k=1}^s \delta_k z^k$ 对首部根的相互作用均尚未封闭。
+  \item \textbf{反通胀六维估值（红蓝完全一致）}：$(V_1,V_2,V_3,V_4,V_5,V_6)=(2,2,2,1,2,1)=\mathbf{10/12}$（Zone B \texttt{SERIOUS\_CONJECTURE}，Condorcet \#1，0 阻断）。其中 $V_4=1$（\texttt{OBJ-03}：秩 $2$ 互斥切口代数不自动推广至一般秩 $r\ge 3$，硬性阻断 \texttt{PROGRAM\_ANCHOR}），$V_6=1$（\texttt{OBJ-02}：已扣减 Fu 2026 的 $m=3, s\le 3$ 与 \texttt{THM-M70-6} 已证渐近部分）。
+  \item \textbf{模块化三步攻关脚手架}：(M1) 将 Fu（2026）的交错根/对称分解法推广至低次正微扰 $\Delta(z)$，先攻克 $s\in\{2,3\}, m\ge 4$；(M2) 为 \texttt{THM-M70-6} 补齐一致 Olver--Airy 与有限 $b$ 乘子界以封闭 $s=5$ 悬崖区；(M3) 对 $s=5$ 次悬崖与比例区建立 Hermite--Biehler 判定。
+\end{itemize}
+
+\section{主要参考文献与溯源指纹}
+
+\begin{enumerate}
+  \item J.~A.~De Loera, D.~C.~Haws, M.~K\"oppe, \textit{Ehrhart polynomials of matroid polytopes and polymatroids}, Discrete Comput.\ Geom.\ 42 (2009), 670--702 (\texttt{arXiv:0710.4346}).
+  \item L.~Ferroni, \textit{Matroids are not Ehrhart positive}, Adv.\ Math.\ 402 (2022), 108337 (\texttt{arXiv:2105.07578}); L.~Ferroni, B.~Schr\"oter, \textit{Valuative invariants for large classes of matroids}, \texttt{arXiv:2208.04893} (2024).
+  \item H.~Fu, \textit{Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials}, \texttt{arXiv:2609.37439} (Sept 2026); Y.~Cao, H.~Fu, \texttt{arXiv:2610.40496} (Oct 2026).
+  \item G.~N.~Watson, \textit{A Treatise on the Theory of Bessel Functions} (2nd ed.), Cambridge Univ.\ Press (1944), Ch.\ XV--XVI.
+\end{enumerate}
+
+\medskip
+\noindent\footnotesize\color{slate}\textbf{密码学溯源：}
+Stage 2a 冻结摘要 \texttt{c9055f8a5e60d5a2b26fa0e6df41d752f2853aef679d61d515359ee8be160426}；
+发现包 \texttt{artifacts/discoveries/matroid\_ehrhart\_bessel\_chirp\_frontier\_20261224.json}（SHA-256：\texttt{f02d1c38a5210e93...}）；
+审计回执 \texttt{matroid\_ehrhart\_bessel\_chirp\_frontier\_20261224.audit.json}（\texttt{passed=True}）。
+
+\end{document}

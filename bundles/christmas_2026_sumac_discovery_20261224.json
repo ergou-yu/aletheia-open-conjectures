@@ -1,0 +1,651 @@
+{
+  "bundle_id": "christmas-2026-sumac-open-problems-20261224",
+  "domain": "pure_mathematics.multi_domain.christmas_2026_open_problems",
+  "frontier_anchors": [
+    "Conway-Coxeter (1973) & Zabolotskii arXiv:2609.20967 (Sep 2026) — SL_2 frieze patterns & wild integer friezes",
+    "Gasull-Manosa-Xarles (DCDS 2012) & Baulin (1960) / Ljunggren (1942) — Lyness elliptic torsion & real-cyclotomic Thue equations",
+    "Lorenzini (1991), Corry-Perkinson (2018), Mednykh-Mednykh (2020) — Sandpile/critical groups of circulant graph families",
+    "Fradelizi-Madiman-Meyer-Zvavitch arXiv:2206.02123, Skorupinski arXiv:2608.07702 (Aug 2026), Berwald (1947), Stanley (1991) — Minkowski log-submodularity & lattice polytopes"
+  ],
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": false,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "note": "Pre-investment Aletheia conjecture discovery & Stage 2b witness-beats-rhetoric debate for 3 Christmas 2026 SUMaC-calibrated open-ended problems. Same-provider isolated subagents (blue=5b73f6de, red=94491796) do NOT substitute for Aletheia's 10-round cross-Provider (GLM vs DeepSeek) release debate or Lean Gate K.",
+    "release_eligible": false
+  },
+  "newly_proved_theorems_and_refutations": {
+    "lakatos_self_refutations": [
+      {
+        "id": "LSR-1",
+        "naive_hypothesis": "Positive integer k-friezes (k >= 2) retain Conway-Coxeter periodicity and Laurent integrality",
+        "refuted_by": "At w=2, k=2, rational orbit of (2,3) has quadratic bit-height growth [2,2,4,9,12,20,...]; 0 non-constant integer cycles for k <= 200, u_0,u_1 < 80."
+      },
+      {
+        "id": "LSR-2",
+        "naive_hypothesis": "Constant positive integer k-friezes exist for every width w (after w=1,2,3,4 all yield infinite families)",
+        "refuted_by": "Abruptly collapses to ZERO for all odd w >= 5, all composite odd w+1, and w=6 (Baulin 1960)."
+      },
+      {
+        "id": "LSR-3",
+        "naive_hypothesis": "For Skip-2 Star Garland G(n,2), odd n always has sandpile rank 2 and even n has rank 3 (holds for n=4..8)",
+        "refuted_by": "K(G(9,2)) = Z/3 + Z/153 + Z/918 has exact 3-rank = 3."
+      },
+      {
+        "id": "LSR-4",
+        "naive_hypothesis": "For odd n, rank(K(G(n,2))) = 3 iff 9 | n (holds for every odd n < 55!)",
+        "refuted_by": "At n = 55 = 5*11, exact 11-rank(K(G(55,2))) = 3 because ord_{11}(-2+sqrt(3)) = 5 (odd)."
+      },
+      {
+        "id": "LSR-5",
+        "naive_hypothesis": "Since continuous area is universally log-submodular in R^2, discrete lattice count E(P) is log-submodular in Z^2 (or at least for three 2D polygons/zonogons)",
+        "refuted_by": "Fails for [0,1]^2 + segments (-3,1),(1,3) (96 > 81, -> 4), for 3 lattice triangles (R_E = 10444/3249 = 3.2145), and for 3 lattice zonogons (R_E = 3617/1156 = 3.1289)."
+      },
+      {
+        "id": "LSR-6",
+        "naive_hypothesis": "Since [0,1]^2 gives sharp 2D constant 2^2 = 4, sharp 3D constant is 2^3 = 8 from [0,1]^3",
+        "refuted_by": "Shattered by Delta_3 (Phi_3 = 16) and unit square pyramid (Phi_3 = 20)."
+      },
+      {
+        "id": "LSR-7",
+        "naive_hypothesis": "CONJ-943: Discrete 3D lattice-point ratio R_E(A; B, C) is bounded by the continuous asymptotic ceiling sup Phi_3 = 20",
+        "refuted_by": "Blue Team exact counterexample on Delta_3 at m=72: B=[0,(72,72,1)], C=[0,(1,1,-144)] gives E=(4,79,79,31261), R_E = 125044/6241 = 20.03589 > 20, approaching 24 via discrete (h+1)/h = 3/2 slice multiplication."
+      }
+    ],
+    "note": "Strictly separated from open conjectures (CRF2 compliance); independently verified by exact Python/SymPy scripts.",
+    "proved_theorems": [
+      {
+        "domain": "k-frieze_garlands",
+        "id": "THM-X1",
+        "summary": "Every width-2 positive integer k-frieze maps via u_{2i}=a_i, u_{2i+1}=b_i to the Lyness recurrence u_{n+1}=(u_n+k)/u_{n-1} with exact invariant I_k(u,v)=(u+1)(v+1)(u+v+k)/(uv). Compactness of level ovals in R_{>0}^2 forces every positive integer width-2 k-frieze to be bounded and periodic; u_5=u_0, u_6=u_1 factors as (k-1)(v^2-v-k)=0, excluding all non-constant period-5 orbits for k >= 2.",
+        "title": "Width-2 k-Frieze Equivalence to Lyness Map, Compact Invariant & Period-5 Exclusion"
+      },
+      {
+        "domain": "k-frieze_garlands",
+        "id": "THM-X2",
+        "summary": "Constant positive integer k-friezes (1,u_1,...,u_w,1) biject with coprime (p,q) in 2*cos(pi/(w+1)) < p/q < 2 solving V_m(p,q) in {1,2} (odd w=2m-1, |Res|=2) or W_k(p,q)=1 (even w=2k, |Res|=1), yielding infinite linear families at w=1,2, sqrt(2)-Pell family at w=3 (k=28,1176,41328,...), and Golden-Ratio Fibonacci-Pell family at w=4 (k=27,1536,74088,...).",
+        "title": "Exact Chebyshev-Resultant Bijection & Infinite Constant Families for Widths w = 1, 2, 3, 4"
+      },
+      {
+        "domain": "k-frieze_garlands",
+        "id": "THM-X3",
+        "summary": "Joint Red/Blue theorem: for odd w=2m-1 >= 5, either m has an odd divisor b >= 3 (forcing V_d | V_m in {1,2} while V_d > 2*sqrt(3)) or m=2^t >= 4 (reducing V_{2^t} in {1,2} via V_{2r}=V_r^2-2q^{2r} to X^2-2Y^4=1 [Fermat descent] or Y^4+1=2Z^2 [Euler/Ljunggren 1942]); for composite odd w+1=cb, W_{(c-1)/2} | W_k = 1 contradicts W_{(c-1)/2} > sqrt(3). Together with Baulin (1960) for w=6, this eliminates 100% of odd widths and asymptotic density 1 of all w >= 5.",
+        "title": "Complete Non-Existence of Constant k-Friezes for ALL Odd w >= 5 and ALL Composite Odd w+1"
+      },
+      {
+        "domain": "k-frieze_garlands",
+        "id": "THM-X4",
+        "summary": "For every m >= 2 and every factorization a*b = C(m+1, 2), alternating (a, b) yields a valid width-3 positive integer k-frieze with k = C(m, 2).",
+        "title": "Width-3 Period-2 Triangular Family"
+      },
+      {
+        "domain": "star_garland_sandpile",
+        "id": "THM-X5",
+        "summary": "For g = gcd(n, s) and n > s >= 1, rank_2(K(G(n,s))) equals 2g-1 if 2|(n/g), g+1 if 2 nmid (n/g) and 2|g, and g if both are odd (10-line F_2-coset proof; 0/261 mismatches). Combined with the degree-(2s-1) reduced Schur-complement bound over F_p for odd p, max_{n>s} mu(K(G(n,s))) = 2s - 1 sharply for every s >= 2 (attained at p=2 for 2s|n, and at odd primes e.g. s=3, p=17, n=272 giving 17-rank = 5).",
+        "title": "Exact 2-Rank Theorem & Sharp Global Rank Ceiling 2s - 1 for Skip-s Star Garlands G(n, s)"
+      },
+      {
+        "domain": "star_garland_sandpile",
+        "id": "THM-X6",
+        "summary": "For all n >= 4, K(G(n,2)) is never cyclic (rank in {2,3}; for odd n, Prod Q_2(zeta_n^j) = A_n^2 with A_{2k+1}=4A_{2k-1}-A_{2k-3}), and rank(K(G(n,2))) = 3 iff 2|n, or 9|n, or (p*d_p)|n for an odd prime p >= 5 whose root order d_p = ord_{F_{p^2}^*}(-2+sqrt(3)) is odd (first sporadic odd witness: n = 55 = 5*11 with exact 11-rank = 3).",
+        "title": "Exact s = 2 Sandpile Rank Classification & Non-Cyclicity Theorem"
+      },
+      {
+        "domain": "star_garland_sandpile",
+        "id": "THM-X7",
+        "summary": "For all s >= 2, Q_s(T) = ((T^s-1)/(T-1))^2 + 2T^{s-1} satisfies Q_s(T) == ((T^s-1)/(T-1))^2 (mod 2) and Q_s(T) == ((T^{s-1}-1)/(T-1))*((T^{s+1}-1)/(T-1)) (mod 3). For every power of two s=2^k, Q_{2^k}(T+1) is 2-Eisenstein (constant term 4^k+2 == 2 mod 4), hence irreducible over Q.",
+        "title": "2-Eisenstein Irreducibility of Q_{2^k}(T) and Universal Mod-2 / Mod-3 Factorizations"
+      },
+      {
+        "domain": "discrete_lattice_logsub",
+        "id": "THM-X8",
+        "summary": "For every 2D lattice polygon A and lattice segments B=[0,u], C=[0,v], E(A+B)=E(A)+w_u(A)+g(u) and E(A+B+C)=E(A)+w_u+w_v+|det(u,v)|+g(u)+g(v). Combining Pick's Theorem (Area >= 1 => E/Area <= 4) with the triangle-in-parallelogram factor 1/2 for Delta_2 (E/Area=6 => E/Area(Par) <= 3) proves E(A)E(A+B+C) < 4 E(A+B)E(A+C) universally, sharp at A=[0,1]^2, B=[0,(-m,1)], C=[0,(1,m)].",
+        "title": "Exact Pick-Minkowski Decomposition & Sharp 2D Lattice-Point Ceiling C_2^{seg} = 4"
+      },
+      {
+        "domain": "discrete_lattice_logsub",
+        "id": "THM-X9",
+        "summary": "For every 2D lattice polygon A with E^circ(A) >= 1 and lattice segments B, C, E^circ(A)E^circ(A+B+C) < 2 E^circ(A+B)E^circ(A+C), with sharp supremum 2 approached by the lattice diamond conv{(+-1,0),(0,+-1)} and B=[0,k(1,1)], C=[0,k(-1,1)].",
+        "title": "Exact 2D Interior-Point Dual Sharp Ceiling C_2^circ = 2"
+      },
+      {
+        "domain": "discrete_lattice_logsub",
+        "id": "THM-X10",
+        "summary": "Joint Red/Blue 12-line theorem: Berwald (1947) concave-slice inequality gives Psi_3(A;u,v) <= 4/3, triangulation gives Vol_3(A) >= (E(A)-3)/6, yielding Phi_3 <= 8E/(E-3) <= 20 for all E >= 5 (equality at unit square pyramid conv{[0,1]^2x{0},(0,0,1)}), while E=4 (tetrahedron) gives Psi_3(Delta_3) <= 2/3 => Phi_3 <= 16.",
+        "title": "Exact 3D Continuous-Asymptotic Projection-Width Ceiling sup Phi_3(A; u, v) = 20"
+      },
+      {
+        "domain": "discrete_lattice_logsub",
+        "id": "THM-X11",
+        "summary": "Blue Team exact theorem: taking B_m=[0,(m,m,1)], C_m=[0,(1,1,-2m)] orthogonal to n_0=(1,-1,0) (lattice width h=2, three slices x-y in {-1,0,1}) yields exact counts E=(4, m+7, m+7, 6m^2+2m+13), so R_E(Delta_3; B_m, C_m) = 4(6m^2+2m+13)/(m+7)^2 -> 24 > 20, strictly exceeding the continuous asymptotic ceiling 20 starting at m=72 (R_E = 125044/6241 = 20.03589).",
+        "title": "Discrete 3D Slice-Multiplication Breakthrough: C_3^{seg} >= 24 on Standard 3-Simplex Delta_3"
+      }
+    ]
+  },
+  "recorded_at": "2026-12-24T10:17:55Z",
+  "schema_version": "aletheia-pure-math-discovery-pilot/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-941-r1",
+      "frozen_at": "2026-12-24T10:17:55Z",
+      "known_limitations": [
+        "Scoped search through Dec 2026 finds no uniform proof for all primes ell >= 11 that the real-cyclotomic norm-1 Thue form Psi_ell(p,-q)=1 has no coprime solution in 2*cos(pi/ell) < p/q < 2.",
+        "Individual small prime degrees may be attackable by Bilu-Hanrot/Thue solvers, but uniform non-existence across unbounded unit rank r=(ell-3)/2 remains open.",
+        "Scoped search is not a certificate of global unsolvedness."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Both isolated Red (red_verify.py) and Blue (blue_attack.py) teams independently proved 100% of odd w>=5 and 100% of composite odd w+1 have 0 constant k-friezes, leaving strictly odd primes ell = w+1 >= 11.",
+        "Blue Team exact O(1)-per-q sweep up to q <= 10,000 for ell in {7,11,13,17,19,23} found 0 hits (min W_k grows from 29 at ell=7 to 5.29e16 at ell=23).",
+        "Red Team 35-convergent continued fraction sweep (q > 10^20) across all 22 primes 7 <= ell <= 97 found 0 hits; verified zero local congruence obstruction via W_k(2,1)=1 and |W_k(1,1)|=1."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "John H. Conway",
+            "H. S. M. Coxeter"
+          ],
+          "citation_id": "Conway-Coxeter-1973",
+          "date": "1973",
+          "locator": "The Mathematical Gazette 57(400-401), pp. 87-94, 175-183",
+          "title": "Triangulated polygons and frieze patterns",
+          "verified_fact": "Bijects positive integer SL_2 frieze patterns (ad-bc=1, boundary 1) of width w with triangulations of convex (w+3)-gons; all classical friezes are periodic."
+        },
+        {
+          "authors": [
+            "V. I. Baulin"
+          ],
+          "citation_id": "Baulin-1960",
+          "date": "1960",
+          "locator": "Tul. Gos. Ped. Inst. Ucen. Zap. Fiz.-Mat. Nauk 7, pp. 138-170",
+          "title": "On an indeterminate equation of the third degree with least positive discriminant",
+          "verified_fact": "Proves x^3 - x^2 y - 2 x y^2 + y^3 = 1 has exactly 9 integer solutions; none lies in 2*cos(pi/7) < x/y < 2, settling width w=6 (prime ell=7)."
+        },
+        {
+          "authors": [
+            "Wilhelm Ljunggren"
+          ],
+          "citation_id": "Ljunggren-1942",
+          "date": "1942",
+          "locator": "Avh. Norske Vid. Akad. Oslo I (1942), No. 5, pp. 1-27",
+          "title": "Zur Theorie der Gleichung x^2 + 1 = D y^4",
+          "verified_fact": "Settles 2 Z^2 - Y^4 = 1 (only positive solutions (Y,Z)=(1,1),(13,239)), which together with Fermat descent on X^2 - 2 Y^4 = 1 eliminates all w = 2^a - 1 (a >= 3)."
+        },
+        {
+          "authors": [
+            "Armengol Gasull",
+            "Victor Manosa",
+            "Xavier Xarles"
+          ],
+          "citation_id": "Gasull-Manosa-Xarles-2012",
+          "date": "2012",
+          "locator": "Discrete and Continuous Dynamical Systems A 32(2), pp. 587-604 (arXiv:1004.5048)",
+          "title": "Rational periodic sequences for the Lyness recurrence",
+          "verified_fact": "Proves via Mazur's Torsion Theorem that positive rational periodic sequences of the Lyness recurrence x_{n+2}=(a+x_{n+1})/x_n (a>0) only have minimal period in {1,5,9}."
+        },
+        {
+          "authors": [
+            "Andrei Zabolotskii"
+          ],
+          "citation_id": "Zabolotskii-2026",
+          "date": "2026-09",
+          "locator": "arXiv:2609.20967 [math.CO]",
+          "title": "Wild frieze patterns over the integers",
+          "verified_fact": "Studies integer SL_2 frieze patterns beyond classical positive tame regimes, establishing active 2026 frontier interest in integer determinant-frieze rigidity."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:gemini-neon-stage2a-scout"
+    },
+    {
+      "conjecture_id": "CONJ-942-r1",
+      "frozen_at": "2026-12-24T10:17:55Z",
+      "known_limitations": [
+        "Scoped search through Dec 2026 finds no published irreducibility theorem for the skip-s star-garland Schur-complement family Q_s(T) = ((T^s-1)/(T-1))^2 + 2 T^{s-1} for non-power-of-two s >= 3.",
+        "Blue Team proved Q_s(T) is universally reducible mod 2 and mod 3 for s >= 3, decoupling Q-irreducibility from finite-field sandpile rank mechanics.",
+        "Scoped search is not a certificate of global unsolvedness across lacunary polynomial irreducibility literature."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Both Red and Blue Teams independently proved Q_{2^k}(T) is irreducible for all k >= 1 via 2-Eisenstein on Q_{2^k}(T+1) / R_{2^k}(X).",
+        "Blue Team certified R_s(y) and Q_s(T) irreducible over Q for all 2 <= s <= 97 (0 counterexamples), including exact factorization of Q_s(T) at Pell-square indices s in {5, 19, 71}.",
+        "Exact F_2 and F_p linear algebra verified the universal 2-rank theorem (0/261 mismatches), the double Lakatos trap on G(n,2) (n=9 mod 3, n=55 mod 11), and odd-prime rank ceiling 2s-1=5 at (s=3, p=17, n=272)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Dino J. Lorenzini"
+          ],
+          "citation_id": "Lorenzini-1991",
+          "date": "1991",
+          "locator": "Discrete Mathematics 91(3), pp. 277-282",
+          "title": "A finite group attached to the Laplacian of a graph",
+          "verified_fact": "Defines the sandpile/critical group K(G) via the Smith normal form of the graph Laplacian and connects its invariant factors to spanning tree complexity."
+        },
+        {
+          "authors": [
+            "Scott Corry",
+            "David Perkinson"
+          ],
+          "citation_id": "Corry-Perkinson-2018",
+          "date": "2018",
+          "locator": "American Mathematical Society, Providence, RI",
+          "title": "Divisors and Sandpiles: An Introduction to Chip-Firing",
+          "verified_fact": "Develops the algebraic theory of chip-firing, sandpile groups, and reduced Laplacian invariant factors."
+        },
+        {
+          "authors": [
+            "Alexander Mednykh",
+            "Ilya Mednykh"
+          ],
+          "citation_id": "Mednykh-Mednykh-2020",
+          "date": "2020",
+          "locator": "Discrete Mathematics 342(6), pp. 1772-1781",
+          "title": "The number of spanning trees in circulant graphs, its arithmetic properties and asymptotic",
+          "verified_fact": "Uses Chebyshev polynomials and circulant Fourier diagonalization to compute spanning trees and Jacobian/sandpile structures for circulant graph families."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:gemini-neon-stage2a-scout"
+    },
+    {
+      "conjecture_id": "CONJ-943",
+      "frozen_at": "2026-12-24T10:17:55Z",
+      "known_limitations": [
+        "Original CONJ-943 is DOUBLE-KILLED during Stage 2b: (1) H3 exact finite counterexample on Delta_3 with B=[(0,0,0),(72,72,1)], C=[(0,0,0),(1,1,-144)] gives E=(4,79,79,31261) and R_E = 125044/6241 = 20.03589 > 20 (limit 24 as m->infinity); (2) CRF2 12-line elementary proof of continuous-asymptotic Phi_3 <= 20 via Berwald (1947).",
+        "Successor open problem (CONJ-944, exact discrete 3D constant C_3^{seg} >= 24) is recorded separately as a fresh pre-Stage-2b candidate."
+      ],
+      "literature_status": "known_refuted",
+      "local_verification_notes": [
+        "Blue Team (blue_attack.py) proved exact closed form R_E(Delta_3; B_m, C_m) = 4(6m^2+2m+13)/(m+7)^2 -> 24, independently verified at m=10,20 (check_discrete_3d_sup.py) and m=71,72,75,100 (blue_attack.py).",
+        "Both Red Team (red_verify.py) and Blue Team (blue_attack.py) independently proved sup Phi_3(A;u,v) = 20 via Berwald (1947) + triangulation Vol_3 >= (E-3)/6 + simplex bound Phi_3(Delta_3) <= 16."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Mathieu Meyer",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMMZ-2022",
+          "date": "2022-06",
+          "locator": "arXiv:2206.02123 [math.MG]",
+          "title": "On the volume of the Minkowski sum of zonoids",
+          "verified_fact": "Proves continuous volume log-submodularity holds for zonoids in R^2 and R^3."
+        },
+        {
+          "authors": [
+            "Ruben Skorupinski"
+          ],
+          "citation_id": "Skorupinski-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.07702 [math.MG]",
+          "title": "Zonoid volumes are not log-submodular",
+          "verified_fact": "Disproves continuous volume log-submodularity for zonoids in R^4 via a 2-modular zonotope plus two segments."
+        },
+        {
+          "authors": [
+            "Ludwig Berwald"
+          ],
+          "citation_id": "Berwald-1947",
+          "date": "1947",
+          "locator": "Acta Mathematica 79, pp. 17-37",
+          "title": "Verallgemeinerung eines Mittelwertsatzes von J. Favard fur positive konkave Funktionen",
+          "verified_fact": "Proves sharp L^p-vs-L^q moment bounds for nonnegative concave functions on [0,1]; for p=2, q=1 gives ||f||_2^2 <= (4/3) ||f||_1^2, directly proving Psi_3(A;u,v) <= 4/3 and Phi_3(A;u,v) <= 20 in 12 elementary lines."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:gemini-neon-stage2b-witness-override"
+    }
+  ],
+  "stage2b_debate_audit": {
+    "audited_at": "2026-12-24T10:17:55Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-941-r1",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 2,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-02"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-942-r1",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 1,
+        "pairwise_wins": 1,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-03"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-943",
+        "fatal_kill_accepted": true,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-01"
+        ],
+        "pairwise_losses": 2,
+        "pairwise_wins": 0,
+        "recommended_action": "ARCHIVE_KILLED: do not register in Gate D.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": false,
+    "debate_id": "christmas-2026-sumac-stage2b-20261224",
+    "killed_candidates": [
+      "CONJ-943"
+    ],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 1,
+      "deferred": 0,
+      "rejected": 0,
+      "repaired": 2
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-941-r1",
+      "CONJ-942-r1"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "5b73f6de-8e8a-4b71-a86e-7dbf199233a3",
+    "blue_team_provider_model": "antigravity:gemini-neon-isolated-blue",
+    "candidate_ids": [
+      "CONJ-941-r1",
+      "CONJ-942-r1",
+      "CONJ-943"
+    ],
+    "debate_id": "christmas-2026-sumac-stage2b-20261224",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "H3_and_CRF2",
+        "blocking_for_promotion": true,
+        "closing_note": "Permanent H3+CRF2 kill of CONJ-943; Phi_3 <= 20 archived in proved_theorems and R_E -> 24 archived in lakatos_self_refutations; fresh discrete ceiling question C_3^{seg} >= 24 logged separately as successor CONJ-944.",
+        "concrete_witness": "Double kill in blue_attack.py: (1) H3 counterexample on Delta_3 with B=[(0,0,0),(72,72,1)], C=[(0,0,0),(1,1,-144)] gives exact E=(4,79,79,31261), R_E = 125044/6241 = 20.03589 > 20, and R_E(m) = 4(6m^2+2m+13)/(m+7)^2 -> 24 via discrete (h+1)/h = 3/2 slice boost; (2) CRF2 12-line proof of Phi_3 <= 20 via Berwald (1947) Psi_3 <= 4/3 + triangulation Vol_3 >= (E-3)/6 + simplex bound 16.",
+        "conjecture_id": "CONJ-943",
+        "final_status": "accepted",
+        "obj_id": "OBJ-01",
+        "red_team_stance": "CONCEDE",
+        "severity": "FATAL_KILL"
+      },
+      {
+        "axis_or_gate": "CRF1_and_CRF2",
+        "blocking_for_promotion": false,
+        "closing_note": "Repaired cleanly by stripping all odd w >= 5, composite w+1, and w=6 (Baulin 1960) into proved_theorems and rescoping CONJ-941-r1 strictly to odd primes ell >= 11 (Psi_ell(p,-q)=1 in (2*cos(pi/ell), 2)); V4=1, V6=1 cap holds honestly below PROGRAM_ANCHOR.",
+        "concrete_witness": "Original w >= 5 bundled proved cases with open cases: both Blue and Red proved 100% of odd w >= 5 (V_d | V_m + Fermat/Ljunggren on V_{2^t} in {1,2}) and 100% of composite odd w+1 (W_{(c-1)/2} | W_k = 1), leaving strictly odd primes ell = w+1 >= 11.",
+        "conjecture_id": "CONJ-941-r1",
+        "final_status": "repaired",
+        "obj_id": "OBJ-02",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "CRF2_and_V1",
+        "blocking_for_promotion": false,
+        "closing_note": "Repaired by moving s=2^k irreducibility to proved_theorems, rescoping CONJ-942-r1 to non-power-of-two s >= 3, and keeping honest conservative score 7/12 (Zone M).",
+        "concrete_witness": "Both Red and Blue proved Q_{2^k}(T) is 2-Eisenstein (via Q_{2^k}(T+1) / R_{2^k}(X)) for all k >= 1; Blue proved universal mod-2 and mod-3 reducibility decoupling Q-irreducibility from sandpile p-ranks, capping Axis I at 7/12 (WORKING_HYPOTHESIS).",
+        "conjecture_id": "CONJ-942-r1",
+        "final_status": "repaired",
+        "obj_id": "OBJ-03",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-941-r1",
+        "candidate_b": "CONJ-942-r1",
+        "decisive_witness": "CONJ-941-r1 (10/12, Zone B) connects constant k-friezes to uniform unbounded-rank real-cyclotomic norm-1 Thue equations with zero local congruence blockers (V1=2,V2=2,V3=2), whereas CONJ-942-r1 (7/12, Zone M) tests Q-irreducibility of a single lacunary family decoupled from mod-p sandpile ranks (V1=1,V2=1,V3=1).",
+        "margin": "CLEAR",
+        "winner": "CONJ-941-r1"
+      },
+      {
+        "candidate_a": "CONJ-941-r1",
+        "candidate_b": "CONJ-943",
+        "decisive_witness": "CONJ-943 is permanently killed by H3 counterexample R_E = 125044/6241 > 20 on Delta_3 and CRF2 12-line proof of Phi_3 <= 20.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-941-r1"
+      },
+      {
+        "candidate_a": "CONJ-942-r1",
+        "candidate_b": "CONJ-943",
+        "decisive_witness": "CONJ-943 is double-killed (H3 + CRF2), whereas CONJ-942-r1 survives exact irreducibility certification through s <= 97 including Pell-square cases s=5,19,71.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-942-r1"
+      }
+    ],
+    "recorded_at": "2026-12-24T10:17:55Z",
+    "red_response_id": "94491796-bab5-459c-ba9a-74864b9fb8fc",
+    "red_team_provider_model": "antigravity:gemini-neon-isolated-red",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-941-r1": "f3dd340f145ffe2c37781620465ef1a3984a472f9a39b09effe73840aa4cdcb6",
+      "CONJ-942-r1": "6864fbbf897fe643743f9bc23f7f57c7216a64b70d2ea9a8196e603575048294",
+      "CONJ-943": "651ad13cc82df4fbbcc9516eea57e54d19b5a793bd545734b30f0a6dcca0eea3"
+    }
+  },
+  "successor_candidates_awaiting_stage2b": [
+    {
+      "conjecture_id": "CONJ-944",
+      "parent_killed_id": "CONJ-943",
+      "statement_nl": "For every full-dimensional 3D lattice polytope A subset R^3 and every pair of lattice segments B, C subset R^3, E(A)*E(A+B+C) < 24 * E(A+B)*E(A+C), with sharp supremum 24 attained by the standard 3-simplex Delta_3 via the discrete (h+1)/h = 3/2 slice-boost family B_m=[0,(m,m,1)], C_m=[0,(1,1,-2m)].",
+      "status": "PROPOSED_POST_STAGE2B_SUCCESSOR_UNAUDITED",
+      "title": "Exact Sharp Discrete 3D Lattice-Point Log-Submodularity Constant C_3^{seg} = 24"
+    }
+  ],
+  "valuations": [
+    {
+      "candidate_sha256": "7707c0040461828466b8fbe3ddc7882c2344e22865d09cf7e668a8daea930e44",
+      "conjecture_id": "CONJ-941-r1",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-12-24T10:17:55Z",
+      "evaluator_model": "antigravity:gemini-neon-stage2b-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=10/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:17:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-941-r1",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "f3dd340f145ffe2c37781620465ef1a3984a472f9a39b09effe73840aa4cdcb6",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 10,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure Diophantine number theory and algebraic combinatorics."
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "e9b5c885f19f9d4c6d433bab0385bc2a577b4c3f4a399e54a970bd5355d99d9d",
+      "conjecture_id": "CONJ-942-r1",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-24T10:17:55Z",
+      "evaluator_model": "antigravity:gemini-neon-stage2b-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Placed in local backlog (WORKING_HYPOTHESIS in M_isolated_or_local_math, V-sum=7/12); suitable for low-cost local probing rather than expensive Stage-2 debate.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:17:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-942-r1",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "6864fbbf897fe643743f9bc23f7f57c7216a64b70d2ea9a8196e603575048294",
+      "stage2a_literature_status": "open",
+      "tier": "WORKING_HYPOTHESIS",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 7,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure algebraic graph theory and polynomial arithmetic."
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "M_isolated_or_local_math"
+    },
+    {
+      "candidate_sha256": "6c2150078e0f1af6c9f1df387b5a8a099ac9ca7eed86200400bc33b76b40f2ae",
+      "conjecture_id": "CONJ-943",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 0,
+        "V4": 0,
+        "V5": 2,
+        "V6": 0
+      },
+      "eligible_for_gate_d_review": false,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-24T10:17:55Z",
+      "evaluator_model": "antigravity:gemini-neon-stage2b-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 0,
+        "V4": 0,
+        "V5": 2,
+        "V6": 0
+      },
+      "red_flags": [
+        "H3_falsified_counterexample",
+        "CRF2_unscreened_quick_kill",
+        "CRF5_win_lose_sterile",
+        "Gate_C_known_refuted"
+      ],
+      "release_eligible": false,
+      "routing_summary": "Blocked in Zone D (STERILE_DROP) by flags ['H3_falsified_counterexample', 'CRF2_unscreened_quick_kill', 'CRF5_win_lose_sterile', 'Gate_C_known_refuted']; archive witness and do NOT consume Stage-2 debate or Gate-D budget.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T10:17:55Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-943",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "651ad13cc82df4fbbcc9516eea57e54d19b5a793bd545734b30f0a6dcca0eea3",
+      "stage2a_literature_status": "known_refuted",
+      "tier": "STERILE_DROP",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 3,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "none",
+        "w4_modeling_gaps": [],
+        "w5_blast_radius": "none"
+      },
+      "zone": "D_sterile_or_exercise"
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "domain": "pure_mathematics.number_theory.irregular_exponential_motives_and_diophantine_approximation",
+  "frontier_anchors": [
+    "Mat. Zametki 46 / Uspekhi Mat. Nauk 44 (Chirskii 1989)",
+    "Ann. Fac. Sci. Toulouse 13 (Bertrand-Chirskii-Yebbou 2004)",
+    "arXiv:0902.1768 (Aptekarev 2009)",
+    "Michigan Math. J. 61 (Rivoal 2012)",
+    "Bull. Amer. Math. Soc. 50 / arXiv:1303.1856 (Lagarias 2013)",
+    "J. Number Theory 186 / arXiv:1703.02633 (Matala-aho-Zudilin 2018)",
+    "Monograph preprint (Fresan-Jossen 2021)",
+    "Ann. of Math. Studies 224 / arXiv:2206.14242 (Bost-Charles 2022)",
+    "arXiv:2510.04156 / J. Amer. Math. Soc. 38 (Calegari-Dimitrov-Tang 2025)"
+  ],
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": false,
+    "final_target_proved": false,
+    "frozen_cycle85_untouched": true,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "no_gamma_digits_in_constructions": true,
+    "no_lll": true,
+    "note": "Complete 66-wave Euler-Mascheroni campaign self-evaluation bundle strictly separating 17 proved unconditional structural/barrier theorems (CRF2) and 7 Lakatos self-refutations from 3 fresh atomic open conjecture candidates (CONJ-930, CONJ-931, CONJ-932). Same-provider isolated Red/Blue research subagents (distinct conversation IDs) do NOT satisfy Aletheia's 10-round cross-Provider (GLM vs DeepSeek) release debate or Lean Gate K. Witness-beats-rhetoric consensus approves CONJ-932 (9/12, Zone B, #1) and CONJ-930 (8/12, Zone B, #2) for Stage 7 Chinese LaTeX archiving (neither reaches PROGRAM_ANCHOR), while ruthlessly blocking CONJ-931 in Zone D (2/12, 3 blocking objections).",
+    "paid_calls": 0,
+    "release_eligible": false,
+    "zone_b_candidates_approved_for_library": [
+      "CONJ-932",
+      "CONJ-930"
+    ],
+    "zone_d_candidates_blocked": [
+      "CONJ-931"
+    ]
+  },
+  "pilot_id": "euler-gamma-66wave-obstruction-and-frontier-20261222",
+  "proved_and_self_refuted_foundations": {
+    "lakatos_self_refutations": [
+      {
+        "naive_hypothesis": "LSR-61-1: Single/m-fold doubled-block local (T1) + CRT alignment eliminates Gap 1B globally on [A/4, A]",
+        "refuted_by": [
+          "PROP-61-1 (4/4 exact) & patched PROP-61-2 (4/4 exact A=400..1200 in wave61_global_tail_adversary.json): tail-prime spike at n_0 = 2 t_top satisfies exact trapezoidal h_n, 100% CRT, and local (T1) on S_{K'}^{dbl} for all p | Q_rem and p | M_real while breaking Gap 1B at distance 1/Q_rem."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-62-1: Coupled M_Ein (+) Kl_2 Hermite-Pade or binom(2n,n) H_n CDT lifts break Gevrey-1 / d_N barriers",
+        "refuted_by": [
+          "wave62a_stokes_couple.json (2.266s): coupled M_Ein (+) Kl_2 stalls at Gevrey-1 theta_eff = 0.555, and Kummer Zero-Carry Theorem proves lcm denom(binom(2n,n) H_n) == (1/2) d_N identically (CDT slope -1.000 < 0)."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-63-1: Engine 62-BP-COSET black-box lattice geometry / Banaszczyk dual classification proves gamma not in Q",
+        "refuted_by": [
+          "PROP-63-3 (Wall 4B): World-R codim-1 ker(L_Q) traps all black-box Minkowski/lambda_{K-1} arguments, and constant f = -2 Q d_N/p_0 is an exact short dual solution in World R (100% circularity)."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-65-1: Dwork overconvergent Frobenius Phi_p(z) = exp(z + z^p/p) fails because sum_p -log r_p(Phi_p) diverges",
+        "refuted_by": [
+          "wave65b_verify_prop65_1_and_eg_coupling.json (65B-4): exact radius r_p(Phi_p) = p^{-(2p-1)/(p^2(p-1))} yields CONVERGENT global sum sum_{p<=10^5} ((2p-1)/(p^2(p-1))) ln p = 1.248438 < inf; real obstruction is p-dependent pullback z -> -z^p/p and r_p < 1 at z=1."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-66-1: Two-point (0, oo) coupling on M_Ein or Sym^d / bivariate E (x) G surfaces beat Aptekarev's 4 sqrt(N) ceiling",
+        "refuted_by": [
+          "PROP-66-1A (1.28e-110 identity, 20/20 splits, monotonic (1+beta)^{-3/2} degradation), PROP-66-1B (4 d sqrt(N) vs Theta(d^2 N ln N)), and wave66a bivariate E (x) G Padé decay 0.506 -> 0.252."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-66-2: Unrestricted infinite-place adelic product |B*delta - A|_inf * prod_{all p} |B*g_p(1) - A|_p",
+        "refuted_by": [
+          "Caught prior to Stage 2a: random primes p >> H divide B*G_p - A with prob 1/p (sum 1/p = inf; e.g. 5 | G_5 = 20), collapsing the unrestricted infinite product to 0 for a.e. (B,A). Repaired cleanly to finite factorial modulus m! (Gamma_m) in CONJ-932."
+        ]
+      },
+      {
+        "naive_hypothesis": "LSR-66-3: CONJ-931 (> 1 Binet-Cauchy y-smooth dual norm) is a standalone Zone B conjecture closing PROP-63-1",
+        "refuted_by": [
+          "OBJ-21..23 (both isolated Stage 2b teams): omits rho_12, severed by Wall 4B PROP-63-3, subsumed/weakened vs archived CONJ-401-r1 / CONJ-501-r1 (G_tilde_BP <= 12 G^AP), and fails 0/6 literal y = floor(N/(ln N)^2) tests."
+        ]
+      }
+    ],
+    "note": "Strictly separated from open atomic conjectures (CRF2 compliance); every proved theorem cites exact zero-LLL Python/SymPy/mpmath verification artifacts and sealed blueprint SHA-256s.",
+    "proved_structural_theorems": [
+      {
+        "group": "Module 4 Conditional Reduction (0 Internal Auxiliary Seams)",
+        "id": "MOD4-STRONG-1A-v2",
+        "summary": "Seals all 10 hostile audit patches (Waves 56-58) including Stage 5 real-kernel fix and the 6-step non-circular Seam 2-A closure (2-step half-product annulus CT + theta_ij dichotomy + single-step d=p/q Liouville, independently verified to rel_err 5.32e-52 in probe_wave58). Blueprint v2.0 SHA-256: 05296B61... (conditional on formal Lean Gate K and remaining Gap 1B CORE-1B-III-local).",
+        "title": "Strong Gap 1A Master Blueprint v2.0 + 6-Step Non-Circular Seam 2-A Closure"
+      },
+      {
+        "group": "Module 4 Conditional Reduction (0 Internal Auxiliary Seams)",
+        "id": "L44-1-v1.2",
+        "summary": "Breaks the e^{H_0} barrier across Stages 1-5 without prior lambda elimination using rank-k Weyl triangular peeling, exact y=(q/p)u V(w)^2 Exit-B annihilator + Legendre L^2 bound, polynomial-division rank-k Stage 4 reduction (zero coefficient blow-up), and shifted W19/W23 bounds (v1.2 SHA-256: 03AE3267...).",
+        "title": "Super-e^{H_0} Multiplicative-Shift Elimination Theorem (|lambda| <= exp(H_0 N^{0.0049}))"
+      },
+      {
+        "group": "Module 4 Conditional Reduction (0 Internal Auxiliary Seams)",
+        "id": "PROP-47-1-AND-PROP-59-1-v1.3",
+        "summary": "Compresses Gap 1B from global [A/4,A] to O(A^{0.03}) local blocks of exact doubled period log P_j^{dbl} = (0.94+o(1)) A^{0.53} log A and unconditionally proves Audit Item 6 (local (T1) on doubled smooth blocks S_j^{dbl} = (I_j U 2 I_j) cap E_y + (2,3)-seam block via FG93/MR16 Cor 1 and zero-rank Z_(p)-Vandermonde lifting; v1.3 SHA-256: B1A14466...).",
+        "title": "Overlapping Doubled-Block Telescope & Unconditional Local (T1) Theorem (FG93/MR16)"
+      },
+      {
+        "group": "Module 4 Conditional Reduction (0 Internal Auxiliary Seams)",
+        "id": "PROP-61-3",
+        "summary": "Uses smooth consecutive pairs b(b+1) in E (max smooth gap <= 2 sqrt(A), verified 8-11 across A=400..1200 in wave61_global_tail_adversary.json) to unconditionally force P_E | lambda whenever lambda is within exp(c_0 H_0 N^{0.0049}) of an integer multiple of P_{[A/4, A/2]}, cutting Module 4's open domain in half.",
+        "title": "8-Line Unconditional Half-Interval [A/4, A/2] L44-1 Stripping Theorem"
+      },
+      {
+        "group": "Module 4 Gap 1B Structural Obstructions",
+        "id": "PROP-48-1",
+        "summary": "Proves every constructive real-analytic elimination on narrow blocks (Delta = A^{0.53}) requires moment-annihilation degree K >= 0.47 A^{0.53} whose integer height Omega(A^{0.53} log A) exceeds the permitted 0.10 H_0 = 0.10 alpha A^{0.50} log A by an irreducible A^{0.03} power.",
+        "title": "Dual Linear-Form A^{0.03} Exponential Wall on CORE-1B-III-local"
+      },
+      {
+        "group": "Module 4 Gap 1B Structural Obstructions",
+        "id": "PROP-49-1",
+        "summary": "Constructs centered short-interval Wave 8 integer ghosts + exact Binet-Stieltjes midpoint truncation (verified to 3.36e-57 in wave49_verify_centered_ghost_ceiling.json), proving max S(S; B) <= P_S exp(-1.967 H_0) at (0.01, 0.53, 0.10) and showing Super-H_0 L44-1 is strictly mandatory.",
+        "title": "Centered Short-Interval Wave 8 Ghost Ceiling Theorem (Falsifying Naive CONJ-924)"
+      },
+      {
+        "group": "Module 4 Gap 1B Structural Obstructions",
+        "id": "PROP-61-1-AND-PROP-61-2",
+        "summary": "PROP-61-1 proves single/m-fold doubled-block adversaries (4/4 verified); patched PROP-61-2 constructs a global all-E adversary with exact trapezoidal h_n = H_n - 1/(2n), spike at n_0 = 2 t_top in S_{K'}^{dbl}, and pigeonhole shift guaranteeing local (T1) on S_{K'}^{dbl} for ALL p | Q_rem and p | M_real while breaking Gap 1B at distance 1/Q_rem (4/4 exact passes A=400..1200 in wave61_global_tail_adversary.json).",
+        "title": "Doubled-Block 3-Way Trade-Off & Global Last-Half-Block Tail-Prime Gap 1B Adversary"
+      },
+      {
+        "group": "Combinatorial SNF & Kummer-Lucas Arithmetic",
+        "id": "PROP-51-1-v2-AND-PROP-54-1..4",
+        "summary": "Unconditionally proves I_sat(V_prime(D)) | floor(log_2(2D)), universal D-smoothness of M_bin^{(r)}(D), exact universal limit lim log I_sat(M_bin^{(r)}(D)) / (r pi(2D) D) = C_dead in [0.4061, 0.4072] (~0.407175, graduated CONJ-925, 33/33 exact in wave54d & 102/102 primes D=50..200), exact H^{(r)} integer factorization (9/9), and unique r=2 live-block determinant r(2-r) rank-halving (PROP-51-1 v2 bound 11/36).",
+        "title": "Universal Binomial-Factorial Saturation Limit C_bin^* = C_dead (~0.407175) & Unique r=2 Rank-Halving"
+      },
+      {
+        "group": "Combinatorial SNF & Kummer-Lucas Arithmetic",
+        "id": "THM-62A-KUMMER-ZERO-CARRY",
+        "summary": "3-line unconditional theorem proving lcm_{1<=n<=N} denom(binom(2n, n) H_n) == (1/2) d_N identically for every integer N >= 2 (verified exact ratio 0.500000 with zero missing primes across N=10..60 in wave62a_stokes_couple.json), sealing Wall 3 CDT slope at -1.000 < 0.",
+        "title": "Kummer Zero-Carry Exact Harmonic-Binomial Denominator Theorem"
+      },
+      {
+        "group": "Binet-Cauchy Potential Theory & Wall 4B",
+        "id": "THM-55-BP-CAUCHY-COVOL",
+        "summary": "Proves exact Loewner bound pi^2 int (y^2/(e^{2 pi y}-1)) R_tilde_c(y)^2 dy < c^T G_BP c and exact Saff-Totik covolume limit c_BP(a) peaking at c_BP(a^*) = 1.7975 (a^* ~ 0.225), unconditionally beating the 2 d_N denominator barrier on smooth log-kernels Lambda_{S_y}^{log}.",
+        "title": "Binet-Plana Pure-Cauchy Gram Loewner Dominance & Exact External-Field Covolume Limit"
+      },
+      {
+        "group": "Binet-Cauchy Potential Theory & Wall 4B",
+        "id": "PROP-63-1-AND-63-2",
+        "summary": "PROP-63-1 proves that under c_1 > 1.00 (tightened from 1.50 in Wave 63 review via t_1 = A_{p_1}/Q_N) and rho_12 < 1-eps (with exact ||I_tilde||_* = 1/sqrt(12) lower bound via e_{4t}-2e_{2t}+e_t), every irrational gamma (zero mu(gamma) assumption) exhausts the harmonic-dual coset; PROP-63-2 proves any 1-annihilating multiplicative difference Delta_{p,q} re-infects the dual with constant short solutions.",
+        "title": "Conditional Multi-Prime Bezout Harmonic-Dual Exhaustion (All Irrational gamma) & Delta_{p,q} Re-Infection No-Go"
+      },
+      {
+        "group": "Binet-Cauchy Potential Theory & Wall 4B",
+        "id": "PROP-63-3-WALL4B",
+        "summary": "Unconditionally proves black-box lattice geometry (Minkowski/det/lambda_{K-1}) and dual classification on Engine 62-BP-COSET are 100% circular with gamma not in Q (constant f = -2 Q d_N/p_0 is an exact short dual solution in World R), while explicit smooth-gap primal constructions incur prime-resonance tax ~ 2(1-a) N ln ln N (> 0.80 N surplus).",
+        "title": "Wall 4B: World-R Codimension-1 ker(L_Q) Trap, Dual Constant-f Circularity & Smooth-Gap Prime-Resonance Tax"
+      },
+      {
+        "group": "Binet-Cauchy Potential Theory & Wall 4B",
+        "id": "PROP-64-1",
+        "summary": "Proves balanced r = m + p integer-shift Mellin-Barnes contour integrals at z=1 have identically zero Euler-gamma coefficient (6/6 exact in wave64_mb_and_rivoal_frontier.json), while all 12 confluent m-r=1 Aptekarev-Rivoal-Pilehrood families remain capped at eff_exp <= 0.282 -> 0 even after exact gcd(P,Q).",
+        "title": "Balanced Integer-Shift Mellin-Barnes gamma-Annihilation Law"
+      },
+      {
+        "group": "Chasm II Irregular Exponential-Motive Obstructions",
+        "id": "PROP-65-1-PARTS-I-TO-IV",
+        "summary": "Covers all 1D, multipole, compactified [0,1], and symmetric 2D e^{-(s+t+st)} integrals B_N for delta = e E_1(1): (I) exact image lattice Gamma_{m,N} == Gamma_m (det == m!, 12/12 exact, Casoratian 1/(r+1) 16/16); (II) 5-line Chirskii re-proof lambda_1(Gamma_m) > k!/(2 L_k(-1)) = (m!)^{1/2} exp(-((0.5 ln 2)+o)m) (7/7); (III) exact Laguerre majorant >= (2 pi e + o) exp(-4 sqrt(N)) (16.01 -> 17.08); (IV) exact Schur-complement Harder-Narasimhan bound mu_min(Q_{m,N}) <= (1/2) ln d + log q - log(m!/D_0) (v1.0 SHA-256: A3A00D6A..., wave65b all_pass=True).",
+        "title": "Unconditional Laguerre-Bost-Charles Quotient Lattice Identity & 4 sqrt(N) Harder-Narasimhan Slope Barrier"
+      },
+      {
+        "group": "Chasm II Irregular Exponential-Motive Obstructions",
+        "id": "PROP-66-1A",
+        "summary": "Proves two-point (0, oo) Hermite-Pade on M_Ein (P_0 + P_1 e^{-z} + P_2 E_1(z), M_0 + M_oo = 2N, B = N - M_oo) is identically equal on C\\(-oo,0] to the confluent Mellin-Barnes integral F_{N,B}(z) (12/12 points max err 1.28e-110; 20/20 splits exact match in wave66b), with exact decay (4/sqrt(1+beta)) sqrt(N) vs height (1+beta) N ln N -> monotonic (1+beta)^{-3/2} degradation with Aptekarev M_oo = N uniquely optimal.",
+        "title": "Two-Point (0, oo) Coupled M_Ein All-Splits Mellin-Barnes Equivalence & (1+beta)^{3/2} Degradation Law"
+      },
+      {
+        "group": "Chasm II Irregular Exponential-Motive Obstructions",
+        "id": "PROP-66-1B",
+        "summary": "Proves by Cauchy-Schwarz on d-variate Laguerre basis that Sym^d(M_Ein^vee) majorant decay is capped by (2 pi e + o)^d exp(-4 d sqrt(N)) against Siegel height Theta((d^2/eps) N ln N), strictly worsening slope ratio as O(1/(d sqrt(N) ln N)) (verified all d=1..4 in wave66b; v1.1 SHA-256: 4B1716D5...).",
+        "title": "Symmetric Power Sym^d(M_Ein^vee) 4 d sqrt(N) vs Theta(d^2 N ln N) Obstruction"
+      },
+      {
+        "group": "Chasm II Irregular Exponential-Motive Obstructions",
+        "id": "THM-66B-METRIC-SHARPNESS",
+        "summary": "Independently proved by both isolated Stage 2b teams: (1) Gauss totient identity sum_{d|m!} (1/d) phi(m!/d)/(m!/d) == 1 + Levy/Chung-Erdos conditional Second Borel-Cantelli prove limsup Delta_m(g)/ln m == 1/2 exactly for Haar-a.e. g in Z_hat; (2) First Borel-Cantelli + PROP-65-1 Part II + Gauss-reduced basis count prove CONJ-932 holds for Lebesgue-a.e. delta in R for every eps > 0 while failing for all eps < 0.",
+        "title": "Exact Two-Sided Haar-a.e. Borel-Cantelli Flatness (c = 1/2) & Lebesgue-a.e. Adelic Decoupling (eps > 0)"
+      }
+    ]
+  },
+  "recorded_at": "2026-12-22T14:42:32Z",
+  "schema_version": "aletheia-pure-math-discovery-pilot/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-930",
+      "frozen_at": "2026-12-22T14:24:59Z",
+      "known_limitations": [
+        "Scoped search finds no published proof of sub-linear flatness Delta_m = 0.5*log(m!) - log(lambda_1^(inf)(Gamma_m)) = o(m) or sharp O(ln m) upper bound for Euler's p-adic congruence lattice Gamma_m = {(B,A) in Z^2 : A == G_m B (mod m!)}; scoped search is not a certificate of global unsolvedness.",
+        "Unconditional PROP-65-1 Part II (via Laguerre Pade Casoratian) proves Delta_m <= (0.5*ln 2 + o(1))*m (~0.3466*m), giving global irrationality exponent mu_glob = 2 up to e^{-cm}, but leaves an exponential gap between O(m) and the Haar-a.e. First Borel-Cantelli ceiling (1/2 + o(1))*ln m.",
+        "As a pure p-adic/profinite statement on Gamma_m, CONJ-930 alone does not imply irrationality of real delta = e E_1(1) or gamma (since PROP-65-1 Part IV already uses only mu_glob = 2 to prove the Bost-Charles slope barrier for B_N).",
+        "Empirical exact 2D Lagrange-Gauss verification covers m = 6..600 (m! up to ~10^{1408}); finite-m behavior up to m=600 cannot exclude rare sparse partial-quotient spikes at astronomical m."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "wave65b_verify_prop65_1_and_eg_coupling.json (1.252s zero LLL): verifies PROP-65-1 Part I exact set equality Gamma_{m,N} == Gamma_m (12/12 cases, det == m!) and Part II lower bound (7/7 cases m=6..40).",
+        "wave66d_extended_stress_test.json (9.807s zero LLL): exact big-integer 2D Lagrange-Gauss reduction across ALL 595 consecutive lattices m = 6..600 gives mean(Delta_m) = 0.6055, median = 0.4637, p95 = 1.7921, p99 = 2.4951, max(Delta_m) = 2.9762 (at m=229, Delta_229/ln(229) = 0.5477, the ONLY m >= 50 exceeding 0.50*ln m). At m=600: half_log_mfact = 1621.138, Delta_600 = 0.2656 (0.0415*ln 600) vs PROP-65-1 Part II proved gap ~246.52 (ratio 0.00108).",
+        "First Borel-Cantelli calculation (needs zero independence): for Haar-almost every g in Z_hat, sum_{m>=2} sigma_{-1}(m!) * m^{-2c} < inf iff c > 1/2 (since sigma_{-1}(m!) ~ e^gamma ln m), making 1/2 the exact metric critical constant."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Vladimir G. Chirskii"
+          ],
+          "citation_id": "CHIRSKII-1989",
+          "date": "1989",
+          "locator": "Mat. Zametki 46 (1989) / Uspekhi Mat. Nauk 44 (1989) & Moscow Univ. Math. Bull. 45 (1990)",
+          "title": "On global relations (and arithmetic properties of Euler-type factorial series)",
+          "verified_fact": "Establishes non-triviality of global linear/algebraic relations for Euler's factorial series sum_{k>=0} (-1)^k k! z^k across infinitely many p-adic completions Q_p, proving g(1) not in Q in the profinite ring Z_hat."
+        },
+        {
+          "authors": [
+            "Daniel Bertrand",
+            "Vladimir G. Chirskii",
+            "Johan Yebbou"
+          ],
+          "citation_id": "BERTRAND-CHIRSKII-YEBBOU-2004",
+          "date": "2004",
+          "locator": "Ann. Fac. Sci. Toulouse Math. (6) 13 (2004), no. 2, 241-260",
+          "title": "Effective estimates for global relations on Euler-type series",
+          "verified_fact": "Proves fully effective quantitative global-relation lower bounds for Euler-type irregular differential equations by making Shidlovsky's lemma constants effective via irregular exponents; leaves sub-exponential/logarithmic sharpness of Gamma_m first minima open."
+        },
+        {
+          "authors": [
+            "Tapani Matala-aho",
+            "Wadim Zudilin"
+          ],
+          "citation_id": "MATALA-AHO-ZUDILIN-2018",
+          "date": "2018-05",
+          "locator": "J. Number Theory 186 (2018), 202-210; arXiv:1703.02633 [math.NT]",
+          "title": "Euler's factorial series and global relations",
+          "verified_fact": "Constructs explicit Pade approximations to Euler's factorial series E(z) = sum k! (-z)^k and sharpens quantitative p-adic global relation bounds, connecting them structurally to the Archimedean Hardy/Euler-Gompertz integral delta = int_0^inf e^{-t}/(1+t) dt without proving irrationality of delta or uniform adelic decoupling across Gamma_m."
+        },
+        {
+          "authors": [
+            "Jean-Benoit Bost",
+            "Francois Charles"
+          ],
+          "citation_id": "BOST-CHARLES-2022",
+          "date": "2022-06",
+          "locator": "arXiv:2206.14242 [math.AG]; Annals of Mathematics Studies 224, Princeton Univ. Press",
+          "title": "Quasi-projective and formal-analytic arithmetic surfaces",
+          "verified_fact": "Establishes Arakelov intersection theory, capacity bounds, and Harder-Narasimhan slope criteria for formal-analytic arithmetic surfaces and algebraization of formal power series; does not resolve irregular Gevrey-1 exponential periods delta or gamma."
+        },
+        {
+          "authors": [
+            "Jeffrey C. Lagarias"
+          ],
+          "citation_id": "LAGARIAS-2013",
+          "date": "2013-03",
+          "locator": "Bull. Amer. Math. Soc. 50 (2013), 527-628; arXiv:1303.1856 [math.NT]",
+          "title": "Euler's constant: Euler's work and modern developments",
+          "verified_fact": "Comprehensive survey confirming irrationality of gamma and delta = e E_1(1) are both open and documenting classical Archimedean and p-adic approximation barriers."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-wave66-web-and-zero-lll-scout"
+    },
+    {
+      "conjecture_id": "CONJ-931",
+      "frozen_at": "2026-12-22T14:24:59Z",
+      "known_limitations": [
+        "Scoped search finds no published lower bound on liminf (1/N) log ||1||_{G_tilde_BP^{-1} mod V_y} > 1 for the Binet-Plana pure-Cauchy Gram matrix quotiented by the y-smooth prime-valuation space V_y; scoped search is not a certificate of global unsolvedness.",
+        "CRITICAL POTENTIAL CRF2 RISK: By duality ||1||_{G_tilde_BP^{-1} mod V_y} = sup_{c in ker_R(V_y)\\{0}} |sum c_r| / sqrt(c^T G_tilde_BP c) is a REAL (non-integer) linear-algebraic extremal problem with dim(row V_y) = pi(y) = O(N/(ln N)^3) = o(M); Blue Team must check whether a short elementary potential-theoretic / Chebyshev / Cauchy-Binet proof yields > 1 unconditionally.",
+        "SEVERED FROM GAMMA IRRATIONALITY (Wall 4B): PROP-63-3 unconditionally proves Engine 62-BP-COSET cannot prove gamma not in Q via black-box lattice geometry or dual-side classification (codim-1 ker(L_Q) trap in World R). Thus CONJ-931 only closes the remaining analytic hypothesis of PROP-63-1 (World-I multi-prime Bezout harmonic-dual exhaustion for already-irrational gamma).",
+        "FINITE-N CUTOFF SENSITIVITY: For asymptotic formula y = floor(N/(ln N)^2), finite N <= 75 gives y = 3 (almost empty S_y, c_Sy_mod_Vy = 0.585 < 1 in wave66c); the measured values 1.4846..1.6284 > 1 in wave63a and wave66d used proxy smooth cutoffs y ~ N/4 (y = 7,11,13,17,19) where smoothness density rho(u) stays O(1), matching the asymptotic regime u = ln N / ln y -> 1."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "wave63a_core62_anatomy.json (20.483s zero LLL): at a=0.22 with finite-N proxy y=7,11,13,19 for N=30,45,60,80, c_1 = (1/N) log ||1||_* = 1.4846, 1.5297, 1.5244, 1.6284 (> 1.0000 PROP-63-1 threshold); orthogonality log10(rho_12) = -16.18, -26.25, -35.75, -52.21.",
+        "wave66c_conjecture_stress_test.json (2.736s zero LLL): exposes finite-N y = floor(N/(ln N)^2) = 3 artifact at N <= 60 (c_Sy_mod_Vy = 0.585..0.789 because M_Sy = 7..8), while full integers [aN, N] without V_y give c_full_no_Vy = 2.60..2.68 and c_full_mod_ln = 2.45..2.51 at a in [0.10, 0.22].",
+        "wave66d_extended_stress_test.json (9.807s zero LLL): with O(1)-density proxy y = 7,11,13,17 (N=30,45,60,75, a=0.22), c_Sy_mod_Vy rises 1.4846 -> 1.5297 -> 1.5244 -> 1.6196 while the quotient drop (c_Sy_no_Vy - c_Sy_mod_Vy) narrows 0.5551 -> 0.4436 -> 0.4356 -> 0.3454."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Wojciech Banaszczyk"
+          ],
+          "citation_id": "BANASZCZYK-1993",
+          "date": "1993",
+          "locator": "Math. Ann. 296 (1993), 625-635",
+          "title": "New bounds in some transference theorems in the geometry of numbers",
+          "verified_fact": "Proves sharp primal-dual lattice transference bounds lambda_1(L) lambda_n(L^*) <= n and coset covering/distance transference used in Engine 62-BP-COSET and PROP-63-1."
+        },
+        {
+          "authors": [
+            "Edward B. Saff",
+            "Vilmos Totik"
+          ],
+          "citation_id": "SAFF-TOTIK-1997",
+          "date": "1997",
+          "locator": "Grundlehren der mathematischen Wissenschaften 316, Springer-Verlag (1997)",
+          "title": "Logarithmic Potentials with External Fields",
+          "verified_fact": "Establishes external-field logarithmic potential theory and equilibrium measures governing asymptotic determinants of Cauchy/Hankel Gram matrices and weighted polynomial approximation."
+        },
+        {
+          "authors": [
+            "Jeffrey C. Lagarias"
+          ],
+          "citation_id": "LAGARIAS-2013",
+          "date": "2013-03",
+          "locator": "Bull. Amer. Math. Soc. 50 (2013), 527-628; arXiv:1303.1856 [math.NT]",
+          "title": "Euler's constant: Euler's work and modern developments",
+          "verified_fact": "Comprehensive survey confirming irrationality of gamma and delta = e E_1(1) are both open and documenting classical Archimedean and p-adic approximation barriers."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-wave66-web-and-zero-lll-scout"
+    },
+    {
+      "conjecture_id": "CONJ-932",
+      "frozen_at": "2026-12-22T14:24:59Z",
+      "known_limitations": [
+        "Scoped search finds no published proof or explicit formulation of the uniform m-indexed adelic decoupling inequality |B*delta - A|_inf >= c(eps) * m! / max(|B|,|A|)^{1+eps} for all m >= 1 and all (B,A) in Gamma_m\\{0}; scoped search is not a certificate of global unsolvedness.",
+        "Strictly stronger than irrationality of delta = e E_1(1) AND Roth irrationality exponent mu(delta) = 2 (recovered immediately at m = 1, where Gamma_1 = Z^2), both of which are famously open problems (Lagarias 2013; Rivoal 2012 proved only that at least one of gamma, delta is transcendental).",
+        "Check sharp boundary & metric validity: unconditionally FALSE for eps < 0 (and at eps = 0 up to Minkowski constant 1) for every real delta and every m >= 1 by Minkowski's Convex Body Theorem on Gamma_m (det = m!); unconditionally TRUE for Lebesgue-almost every real delta in R for every eps > 0 by First Borel-Cantelli combined with PROP-65-1 Part II (lambda_1(Gamma_m) >= (m!)^{1/2 - o(1)} => sum_{m>=1} sum_{2^k >= lambda_1(Gamma_m)} 2^{-eps k} ~ sum (m!)^{-eps/2 + o(1)} < inf).",
+        "Local verification (m = 6..60, m! up to 8.32e81) uses delta = e*E_1(1) purely as a post-hoc diagnostic target on a 13-point logarithmic grid of H in [(m!)^{0.50}, (m!)^{1.30}]; finite-m checks up to m=60 cannot prove absence of astronomical-height adelic resonances."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "wave65b_verify_prop65_1_and_eg_coupling.json (1.252s zero LLL): proves PROP-65-1 Part I (Gamma_{m,N} == Gamma_m for ALL 1D/multipole/compactified/sym-2D e^{-t} Bost-Charles bundles B_N, 12/12 exact) and Part II (lambda_1(Gamma_m) >= k!/(L_k(-1)+A_k) = (m!)^{1/2 - o(1)}, 7/7 exact), plus Part IV Harder-Narasimhan obstruction.",
+        "wave66b_verify_prop66_1.json (0.133s zero LLL): proves PROP-66-1A (two-point (0,oo) M_Ein exact equivalence to confluent Mellin-Barnes F_{N,B} to 1.28e-110 across 20/20 splits) and PROP-66-1B (Sym^d ceiling 4 d sqrt(N)), locking Chasm II to adelic Stokes-Frobenius comparison.",
+        "wave66d_extended_stress_test.json (9.807s zero LLL): 220-digit exact 2D Lagrange-Gauss scan across m = 6..60 (m! up to 10^{81.92}) measuring mu_eff(m) = max_{(B,A) in Gamma_m\\{0}} log(m!/|B*target - A|)/log(max(|B|,|A|)) for target = delta = e*E_1(1) vs generic irrational control sqrt(2) - 1: drops steadily from 1.3389 (m=6) -> 1.1366 (m=15) -> 1.0956 (m=25) -> 1.0676 (m=40) -> 1.0493 (m=50) -> 1.0424 (m=60), matching control sqrt(2)-1 (1.5410 -> 1.2502 -> 1.1051 -> 1.0917 -> 1.0455 -> 1.0367) with zero adelic anomaly.",
+        "Explicit Laguerre Pade sequence (B_r, A_tilde_r) = (r! L_r(-1), r! A_r) in Gamma_r has |B_r| ~ c_1 r^{-1/4} e^{2 sqrt(r)} r! and |B_r delta - A_tilde_r| ~ c_2 r^{-1/4} e^{-2 sqrt(r)} r!, giving mu_eff(r) -> 0 << 1 (satisfies CONJ-932 with enormous margin because (r!)^2 divisibility only covers primes p <= r, not primes in (r, 2r])."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Vladimir G. Chirskii"
+          ],
+          "citation_id": "CHIRSKII-1989",
+          "date": "1989",
+          "locator": "Mat. Zametki 46 (1989) / Uspekhi Mat. Nauk 44 (1989) & Moscow Univ. Math. Bull. 45 (1990)",
+          "title": "On global relations (and arithmetic properties of Euler-type factorial series)",
+          "verified_fact": "Establishes non-triviality of global linear/algebraic relations for Euler's factorial series sum_{k>=0} (-1)^k k! z^k across infinitely many p-adic completions Q_p, proving g(1) not in Q in the profinite ring Z_hat."
+        },
+        {
+          "authors": [
+            "Daniel Bertrand",
+            "Vladimir G. Chirskii",
+            "Johan Yebbou"
+          ],
+          "citation_id": "BERTRAND-CHIRSKII-YEBBOU-2004",
+          "date": "2004",
+          "locator": "Ann. Fac. Sci. Toulouse Math. (6) 13 (2004), no. 2, 241-260",
+          "title": "Effective estimates for global relations on Euler-type series",
+          "verified_fact": "Proves fully effective quantitative global-relation lower bounds for Euler-type irregular differential equations by making Shidlovsky's lemma constants effective via irregular exponents; leaves sub-exponential/logarithmic sharpness of Gamma_m first minima open."
+        },
+        {
+          "authors": [
+            "Tapani Matala-aho",
+            "Wadim Zudilin"
+          ],
+          "citation_id": "MATALA-AHO-ZUDILIN-2018",
+          "date": "2018-05",
+          "locator": "J. Number Theory 186 (2018), 202-210; arXiv:1703.02633 [math.NT]",
+          "title": "Euler's factorial series and global relations",
+          "verified_fact": "Constructs explicit Pade approximations to Euler's factorial series E(z) = sum k! (-z)^k and sharpens quantitative p-adic global relation bounds, connecting them structurally to the Archimedean Hardy/Euler-Gompertz integral delta = int_0^inf e^{-t}/(1+t) dt without proving irrationality of delta or uniform adelic decoupling across Gamma_m."
+        },
+        {
+          "authors": [
+            "Tanguy Rivoal"
+          ],
+          "citation_id": "RIVOAL-2012",
+          "date": "2012",
+          "locator": "Michigan Math. J. 61 (2012), no. 2, 239-254",
+          "title": "On the arithmetic nature of the values of the gamma function, Euler's constant, and Gompertz's constant",
+          "verified_fact": "Proves via E-function/Shidlovskii methods that at least one of Euler's constant gamma and the Euler-Gompertz constant delta = e E_1(1) is transcendental; individual irrationality of gamma and delta remains open."
+        },
+        {
+          "authors": [
+            "Alexander I. Aptekarev"
+          ],
+          "citation_id": "APTEKAREV-2009",
+          "date": "2009-02",
+          "locator": "arXiv:0902.1768 [math.NT]",
+          "title": "On linear forms containing the Euler constant",
+          "verified_fact": "Constructs third-order recurrences / multiple orthogonal polynomial approximations to gamma and delta achieving exp(-4 sqrt(N)) relative decay against factorial denominator growth."
+        },
+        {
+          "authors": [
+            "Jeffrey C. Lagarias"
+          ],
+          "citation_id": "LAGARIAS-2013",
+          "date": "2013-03",
+          "locator": "Bull. Amer. Math. Soc. 50 (2013), 527-628; arXiv:1303.1856 [math.NT]",
+          "title": "Euler's constant: Euler's work and modern developments",
+          "verified_fact": "Comprehensive survey confirming irrationality of gamma and delta = e E_1(1) are both open and documenting classical Archimedean and p-adic approximation barriers."
+        },
+        {
+          "authors": [
+            "Javier Fresan",
+            "Peter Jossen"
+          ],
+          "citation_id": "FRESAN-JOSSEN-2021",
+          "date": "2021",
+          "locator": "Monograph preprint (2021-2024), http://javier.fresan.perso.math.cnrs.fr/expmot.pdf",
+          "title": "Exponential motives",
+          "verified_fact": "Develops the Tannakian theory of exponential motives and exponential periods; places both gamma and delta = e E_1(1) as irregular exponential periods outside classical Kontsevich-Zagier periods."
+        },
+        {
+          "authors": [
+            "Jean-Benoit Bost",
+            "Francois Charles"
+          ],
+          "citation_id": "BOST-CHARLES-2022",
+          "date": "2022-06",
+          "locator": "arXiv:2206.14242 [math.AG]; Annals of Mathematics Studies 224, Princeton Univ. Press",
+          "title": "Quasi-projective and formal-analytic arithmetic surfaces",
+          "verified_fact": "Establishes Arakelov intersection theory, capacity bounds, and Harder-Narasimhan slope criteria for formal-analytic arithmetic surfaces and algebraization of formal power series; does not resolve irregular Gevrey-1 exponential periods delta or gamma."
+        },
+        {
+          "authors": [
+            "Frank Calegari",
+            "Vesselin Dimitrov",
+            "Yunqing Tang"
+          ],
+          "citation_id": "CDT-2025",
+          "date": "2025-10",
+          "locator": "arXiv:2510.04156 [math.NT] (building on J. Amer. Math. Soc. 38 (2025), 627-702)",
+          "title": "Arithmetic holonomy bounds and effective Diophantine approximation",
+          "verified_fact": "Proves arithmetic holonomy bounds and irrationality/linear independence results for G-function periods (e.g. L(2, chi_{-3})), while leaving irregular exponential periods gamma and delta open."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-wave66-web-and-zero-lll-scout"
+    }
+  ],
+  "stage2b_audit_report": {
+    "audited_at": "2026-12-22T14:42:32Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-930",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 1,
+        "pairwise_wins": 1,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-19"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-931",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-21",
+          "OBJ-22",
+          "OBJ-23"
+        ],
+        "pairwise_losses": 2,
+        "pairwise_wins": 0,
+        "recommended_action": "RESOLVE_BEFORE_GATE_D: close open blocking objection(s) ['OBJ-21', 'OBJ-22', 'OBJ-23'] first.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-932",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 2,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": false,
+    "debate_id": "euler-gamma-66wave-obstruction-and-frontier-stage2b-20261222",
+    "killed_candidates": [],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 7,
+      "deferred": 0,
+      "rejected": 0,
+      "repaired": 1
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-932",
+      "CONJ-930",
+      "CONJ-931"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "f7641aaf-bcf8-45f3-9b06-9b82632cd6b0",
+    "blue_team_provider_model": "antigravity:isolated-research-subagent-blue-wave66",
+    "candidate_ids": [
+      "CONJ-930",
+      "CONJ-931",
+      "CONJ-932"
+    ],
+    "debate_id": "euler-gamma-66wave-obstruction-and-frontier-stage2b-20261222",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "Stage2a_rigor/V3",
+        "blocking_for_promotion": false,
+        "closing_note": "Dossier formula imprecision documented and exact Gauss totient proof recorded in Stage 2b; critical constant 1/2 is strengthened to two-sided exactness (non-blocking).",
+        "concrete_witness": "Both isolated teams caught that Stage 2a dossier line 73 crudely bounded the Borel-Cantelli sum by sigma_{-1}(m!) * m^{-2c} (~ e^gamma ln(m) m^{-2c}) by dropping phi(m!/d)/(m!/d). Exact Gauss totient identity sum_{d|m!} (1/d) phi(m!/d)/(m!/d) == 1 yields exact expectation 4 m^{-2c} + O(L_m tau(m!)/m!) and sharp two-sided limsup = 1/2 Haar-a.s. via Levy/Chung-Erdos conditional Second Borel-Cantelli. Blue Team's exact m=6..1000 zero-LLL extension (995 lattices, m! <= 10^{2567}) confirmed 4 one-step survivals (expected 5.20), finding a new peak at m=860 (Delta=3.9078, Delta/ln(860)=0.5783).",
+        "conjecture_id": "CONJ-930",
+        "final_status": "repaired",
+        "obj_id": "OBJ-19",
+        "red_team_stance": "CONCEDE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "V1_V2_V4_V6_anti_inflation",
+        "blocking_for_promotion": false,
+        "closing_note": "Anti-inflation consensus adopts conservative V1=1, V2=1, V4=1, V6=1 -> 8/12 (Zone B SERIOUS_CONJECTURE, strictly blocked from PROGRAM_ANCHOR; non-blocking for Zone B archiving).",
+        "concrete_witness": "CONJ-930 is purely profinite/p-adic on G_m mod m!, completely severed from real delta = e E_1(1) and gamma irrationality, and unnecessary for PROP-65-1 Part IV (which already needs only unconditional Part II). Moreover, 1/2 is the universal Haar-generic constant rather than a g(1)-specific invariant. Red Team proactively capped V1=1, V2=1, V4=1; Blue Team additionally witnessed V6=1.",
+        "conjecture_id": "CONJ-930",
+        "final_status": "accepted",
+        "obj_id": "OBJ-20",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "CRF6_baseline_conflation",
+        "blocking_for_promotion": true,
+        "closing_note": "Blocking defect independently flagged by both Red Team (W1, W2) and Blue Team (OBJ-21); CONJ-931 rejected from Zone B.",
+        "concrete_witness": "CONJ-931 claims to close PROP-63-1's analytic hypothesis via liminf > 1, but (a) omits PROP-63-1's independent orthogonality hypothesis rho_12 < 1-eps, (b) contradicts brief_wave63_core62_bp_coset_and_prop63_1_to_3.md L27-28 & wave63a L19 which recorded the pre-audit 1.50 Bezout threshold (tightened to 1.00 only in Wave 63 bot reply without updating brief/probe), and (c) Wall 4B (PROP-63-3) unconditionally severs Engine 62-BP-COSET from proving gamma not in Q. Forces V2=0, V4=0.",
+        "conjecture_id": "CONJ-931",
+        "final_status": "accepted",
+        "obj_id": "OBJ-21",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V3_V6_library_subsumption",
+        "blocking_for_promotion": true,
+        "closing_note": "Blocking library-subsumption and unsharp-threshold defect accepted by both isolated teams.",
+        "concrete_witness": "INDEX.md already archives strictly sharper Zone B conjectures CONJ-401-r1 (exact Saff-Totik limit 2 ln(2+sqrt(3)) ~ 2.6339) and CONJ-501-r1 (exact collapse rate Theta(pi(M)/M)) on the directly coupled Abel-Plana kernel (G^AP = (1/4 r r') + (1/12) G_tilde_BP => G_tilde_BP^{-1} >= (1/12)(G^AP)^{-1}). Threshold > 1 lies 1.2-1.6 below the true capacity (>= 1.9178 even by elementary monomial bound at a=0.50), and THM-M39-5b already proved beta_p/ln(p) locking is non-arithmetic. Forces V1=1, V3=0, V6=0.",
+        "conjecture_id": "CONJ-931",
+        "final_status": "accepted",
+        "obj_id": "OBJ-22",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V5_zero_in_formula_support",
+        "blocking_for_promotion": true,
+        "closing_note": "Blocking literal-formula empirical collapse accepted by both isolated teams; CONJ-931 archived as Zone D STERILE_DROP (2/12).",
+        "concrete_witness": "In wave66c_conjecture_stress_test.json, 0/6 direct tests of the exact stated cutoff y = floor(N/(ln N)^2) at N=30,45,60 exceed 1 (all collapse to y=3, |S_y|=4..10, c_Sy_mod_Vy = 0.3012..0.7893 < 1; reaching u < 1.5 literally requires N >= 10^8). All > 1 measurements in wave63a/wave66d substituted an ad-hoc proxy y ~ N/4.",
+        "conjecture_id": "CONJ-931",
+        "final_status": "accepted",
+        "obj_id": "OBJ-23",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V6_generic_metric_decoupling",
+        "blocking_for_promotion": false,
+        "closing_note": "Witness-beats-rhetoric consensus adopts Blue Team's conservative V6=1 cap (9/12 instead of Red Team's 10/12); non-blocking because (delta, g(1)) is uniquely canonically paired by PROP-65-1 Part I and completely unsubsumed.",
+        "concrete_witness": "The First Borel-Cantelli proof (+ PROP-65-1 Part II) proves the identical inequality with identical critical exponent 1+eps for Lebesgue-a.e. real number alpha in R without using any property of delta = e E_1(1), and exact CF-in-Gamma_m scans across m=6..60 show delta and the unrelated algebraic control sqrt(2)-1 are numerically indistinguishable (max_mu_eff(60) = 1.04239 vs 1.03668). Caps V6 = 1.",
+        "conjecture_id": "CONJ-932",
+        "final_status": "accepted",
+        "obj_id": "OBJ-24",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V4_terminal_super_roth_cap",
+        "blocking_for_promotion": false,
+        "closing_note": "Hard-blocks PROGRAM_ANCHOR (which requires V4=2); CONJ-932 remains a clean 9/12 Zone B SERIOUS_CONJECTURE.",
+        "concrete_witness": "At m=1 (Gamma_1 = Z^2), CONJ-932 specializes to pure Archimedean mu(delta) = 2 — strictly harder than delta not in Q and stronger than proved for any classical period — with no currently viable intermediate proof scaffold; leaves gamma not in Q open (Rivoal 2012) and does not imply CONJ-930 (gives only lambda_1 >= c'(m!)^{1/(2+eps)}, weaker than unconditional PROP-65-1 Part II). Both teams independently cap V4 = 1.",
+        "conjecture_id": "CONJ-932",
+        "final_status": "accepted",
+        "obj_id": "OBJ-25",
+        "red_team_stance": "CONCEDE",
+        "severity": "MAJOR_DOWNGRADE"
+      },
+      {
+        "axis_or_gate": "V5_coarse_grid_blind_spot",
+        "blocking_for_promotion": false,
+        "closing_note": "Exact CF-in-Gamma_m diagnostic confirms no H3 violation while honestly capping V5 = 1 (non-blocking).",
+        "concrete_witness": "probe_wave66d scanned only m <= 60 on a 13-point coarse H-grid frac in [0.50, 1.30] (12,500x jumps at m=60), skipping B=0 and H > (m!)^{1.30}. Blue Team's exact continued-fraction scan in Gamma_m (up to 10^{170} sqrt(m!)) confirmed max_mu_eff on m=6..60 (zero counterexamples) while exposing 2,680x smaller min_H_res_over_mf at m=10 (7e-6 vs 0.018754) and 6.2x smaller at m=60 (0.00114 vs 0.00705). Both teams independently cap V5 = 1.",
+        "conjecture_id": "CONJ-932",
+        "final_status": "accepted",
+        "obj_id": "OBJ-26",
+        "red_team_stance": "CONCEDE",
+        "severity": "MODERATE_CAVEAT"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-932",
+        "candidate_b": "CONJ-930",
+        "decisive_witness": "Both isolated teams independently rank CONJ-932 > CONJ-930 by NARROW margin (consensus 9/12 vs 8/12; both clean, unfalsified, logically incomparable Zone B SERIOUS_CONJECTUREs with 0 blockers and V4=1 blocking PROGRAM_ANCHOR). CONJ-930 leads strictly on exact integer testability (V5=2 vs 1, verified on all 995 consecutive lattices m=6..1000), but CONJ-932 outweighs it on cross-structure breadth and two-way stakes (V1+V2 = 4/4 vs 2/4), coupling Archimedean delta = e E_1(1) with profinite Gamma_m (True => delta not in Q & mu(delta)=2; False => mu(delta)>2 or Chasm-II-breaking adelic resonance).",
+        "margin": "NARROW",
+        "winner": "CONJ-932"
+      },
+      {
+        "candidate_a": "CONJ-932",
+        "candidate_b": "CONJ-931",
+        "decisive_witness": "CONJ-932 (9/12, Zone B, 0 blockers) survives exhaustive corner-case, Borel-Cantelli, Minkowski, Laguerre Pade, and exact CF-in-Gamma_m audits with sharp eps=0 phase transition and zero library overlap, whereas CONJ-931 (2/12, Zone D, 3 blockers OBJ-21..23) is subsumed/weakened relative to archived CONJ-401-r1/CONJ-501-r1, severed from gamma not in Q by Wall 4B, incomplete for PROP-63-1, and fails 0/6 literal-y tests.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-932"
+      },
+      {
+        "candidate_a": "CONJ-930",
+        "candidate_b": "CONJ-931",
+        "decisive_witness": "CONJ-930 (8/12, Zone B, 0 blockers) is clean, atomic, unsubsumed, directly verified with zero proxies across 995 lattices m=6..1000, and anchored on the exact two-sided Haar-a.e. constant 1/2 (Gauss totient identity + Levy conditional Borel-Cantelli), decisively beating blocked Zone D CONJ-931 (2/12, 3 blockers OBJ-21..23).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-930"
+      }
+    ],
+    "recorded_at": "2026-12-22T14:42:32Z",
+    "red_response_id": "b56163d0-5d47-4d4e-9c97-04b7bdc363db",
+    "red_team_provider_model": "antigravity:isolated-research-subagent-red-wave66",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-930": "a694f9eb9bdd430099004a8c10a1d972c3916298051b61d4dd484892459577e4",
+      "CONJ-931": "6e4fca0325cc699806c6d8d3fc4f4a4785c6c642ab4ffeaa2c41f4893c2d436b",
+      "CONJ-932": "bd933ba4533dd7c806ab9c6f85457a5dbc269a316049ada708dd6d2c54d777a6"
+    }
+  },
+  "valuations": [
+    {
+      "candidate_sha256": "588d16097d9c965a2ef747e9587965c6769866e3d49d23dec40cd7a4ac2be912",
+      "conjecture_id": "CONJ-930",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-12-22T14:42:32Z",
+      "evaluator_model": "antigravity:stage2-wave66-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 2,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=8/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-22T14:42:32Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-930",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "a694f9eb9bdd430099004a8c10a1d972c3916298051b61d4dd484892459577e4",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 8,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure profinite / p-adic Diophantine geometry conjecture on Euler's factorial lattice Gamma_m; no direct non-mathematical engineering delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "017eac4bb133b6572e564ef1d3e2efc99baae728249ba35222ef6674bf7ddd6e",
+      "conjecture_id": "CONJ-931",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 0,
+        "V4": 0,
+        "V5": 1,
+        "V6": 0
+      },
+      "eligible_for_gate_d_review": false,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-22T14:42:32Z",
+      "evaluator_model": "antigravity:stage2-wave66-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 0,
+        "V4": 0,
+        "V5": 1,
+        "V6": 0
+      },
+      "red_flags": [
+        "CRF6_baseline_conflation",
+        "CRF5_win_lose_sterile"
+      ],
+      "release_eligible": false,
+      "routing_summary": "Blocked in Zone D (REJECT_FOR_RESCOPE) by flags ['CRF6_baseline_conflation', 'CRF5_win_lose_sterile']; archive witness and do NOT consume Stage-2 debate or Gate-D budget.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-22T14:42:32Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-931",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "6e4fca0325cc699806c6d8d3fc4f4a4785c6c642ab4ffeaa2c41f4893c2d436b",
+      "stage2a_literature_status": "open",
+      "tier": "REJECT_FOR_RESCOPE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 2,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "none",
+        "w4_modeling_gaps": [
+          "Blocked in Zone D by OBJ-21..23 (subsumed by CONJ-401-r1/501-r1, severed by Wall 4B, 0/6 literal-y passes)."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "D_sterile_or_exercise"
+    },
+    {
+      "candidate_sha256": "d63d5f9a009a3ef91003d54ad771417acf51e3cfdb6a8b22ed2972420d3b5129",
+      "conjecture_id": "CONJ-932",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-12-22T14:42:32Z",
+      "evaluator_model": "antigravity:stage2-wave66-witness-beats-rhetoric-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-22T14:42:32Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-932",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "bd933ba4533dd7c806ab9c6f85457a5dbc269a316049ada708dd6d2c54d777a6",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure transcendental number theory / irregular exponential-motive adelic Diophantine frontier; no direct non-mathematical engineering delta."
+        ],
+        "w5_blast_radius": "none"
+      },
+      "zone": "B_pure_math_infrastructure"
+    }
+  ]
+}

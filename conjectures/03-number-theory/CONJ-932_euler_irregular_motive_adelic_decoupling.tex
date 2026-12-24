@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-932：欧拉不规则动机 (delta, g(1)) 在同余格 Gamma_m 上的一致阿代尔解耦猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-932} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-12-22}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Zhat}{\widehat{\mathbb{Z}}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-932}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 欧拉不规则动机 $(\delta, g(1))$ 在同余格 $\Gamma_m$ 上的一致阿代尔解耦猜想}\\[0.5em]
+  {\small\color{slate} 纯数学前沿开放猜想完整中文描述 \quad$\cdot$\quad 数论与丢番图逼近（\texttt{math.NT}）\quad$\cdot$\quad 2026-12-22}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与核对说明：}
+本猜想源自 Aletheia 欧拉常数 66 轮联合攻关中 Chasm~II（不规则指数动机 Bost--Charles 斜率壁垒 \texttt{PROP-65-1} 与 \texttt{PROP-66-1A/B}）的精确阿代尔前沿（\texttt{SERIOUS\_CONJECTURE}，反通胀共识评分 \texttt{9/12}，纯数学 \texttt{Zone B}，\texttt{0} 阻断异议，Wave~66 Condorcet 排名 \textbf{\#1}；由同厂商双隔离红蓝子代理 \texttt{b56163d0} vs \texttt{f7641aaf} 独立严审并通过 \texttt{conjecture bundle-audit} 加密校验，\texttt{cross\_provider\_verified = False}，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。按“证据压倒修辞”规则，\texttt{V4 = 1}（超 Roth 终极下界、缺中间脚手架）严格封顶，不晋升 \texttt{PROGRAM\_ANCHOR}；\texttt{V5 = 1}、\texttt{V6 = 1} 诚实限权。局部文献检索不构成全局未解性证明。
+\end{statusbox}
+
+\section{背景与 Bost--Charles 普遍像格 $\Gamma_m$}
+
+欧拉阶乘级数 $g(u) = \sum_{k=0}^\infty (-1)^k k!\, u^k$ 是不规则指数动机 $\mathcal{M}_{\mathrm{Ein}}^\vee$（Fres\'an--Jossen~\cite{FJ21}）的核心形式解：
+\begin{itemize}
+  \item 在\textbf{阿基米德位}，$g(u)$ 在 $u = 1$ 处的 Borel 和即欧拉--Gompertz 常数
+  \[
+    \delta := e E_1(1) = \int_0^\infty \frac{e^{-t}}{1+t}\,dt \approx 0.5963473623\ldots \in \RR,
+  \]
+  通过 $\operatorname{Ein}(1) = \gamma + e^{-1}\delta$ 与欧拉常数 $\gamma$ 直接耦合；Rivoal（2012）\cite{Riv12} 证明了 $\gamma$ 与 $\delta$ 至少其一超越，但二者的各自无理性至今仍完全开放\cite{Lag13}。
+  \item 在\textbf{全体有限素位}，$g_p(1) = \sum_{k=0}^\infty (-1)^k k! \in \ZZ_p$ 在每个 $\ZZ_p$ 中超收敛，合为射影有限整元素 $g(1) \in \Zhat = \prod_p \ZZ_p$；Chirskii（1989）\cite{Chi89}、Bertrand--Chirskii--Yebbou（2004）\cite{BCY04} 与 Matala-aho--Zudilin（2018）\cite{MZ18} 证明了 $g(1) \notin \QQ$ 及其有效全局关系下界。
+\end{itemize}
+
+在 Wave~65 的无条件定理 \texttt{PROP-65-1} Part~I 中，我们证明了对一切一维、多重极点、紧化 $[0,1]$ 及对称二维 $e^{-(s+t+st)}$ 的 Bost--Charles 算术向量丛族 $\mathcal{B}_N$，无论截断阶 $N > m$ 取何值，其整性像格 $\Gamma_{m,N}$ 恒精确等于仅由第 $m$ 项部分和 $G_m := \sum_{k=0}^{m-1} (-1)^k k! \in \ZZ$ 决定的秩 2 同余格：
+\[
+  \Gamma_m := \bigl\{(B, A) \in \ZZ^2 : A \equiv G_m B \pmod{m!}\bigr\}, \qquad \det(\Gamma_m) = m!.
+\]
+\texttt{PROP-65-1} Part~IV 与 \texttt{PROP-66-1A/B} 进一步将一维及有限维混合 $E \boxtimes G$ 局域 Bost--Charles 路径锁死于 $O(\sqrt{N})$ vs $\Omega(N\ln N)$，把 Chasm~II 的唯一非空前沿公理定标为\textbf{阿基米德 $\delta$ 与射影有限 $g(1)$ 之间的阿代尔 Stokes--Frobenius 全局耦合}。注意若朴素取全素数乘积 $|B\delta - A|_\infty \prod_{\text{all }p} |B g_p(1) - A|_p$，因随机大素数以概率 $1/p$（$\sum 1/p = \infty$）整除 $B G_p - A$（如 $5 \mid G_5 = 20$），乘积对几乎一切 $(B,A)$ 退化为 $0$；而限制到精确阶乘模 $m!$ 构成的普遍像格 $\Gamma_m$ 则完全良定且无任何人为截断参数。
+
+\section{猜想核心陈述}
+
+\textbf{猜想 \texttt{CONJ-932}（欧拉不规则动机 $(\delta, g(1))$ 在同余格 $\Gamma_m$ 上的一致阿代尔解耦猜想）：}
+设 $\delta := e E_1(1) = \int_0^\infty \frac{e^{-t}}{1+t}\,dt \in \RR$，对每个正整数 $m \ge 1$ 记 $G_m := \sum_{k=0}^{m-1} (-1)^k k! \in \ZZ$ 与秩 2 同余格 $\Gamma_m := \{(B, A) \in \ZZ^2 : A \equiv G_m B \pmod{m!}\}$。则对任意 $\varepsilon > 0$，存在仅依赖于 $\varepsilon$ 的常数 $c(\varepsilon) > 0$，使得对一切正整数 $m \ge 1$ 与一切非零整点 $(B, A) \in \Gamma_m \setminus \{(0, 0)\}$，恒成立
+\[
+  \bigl|B\delta - A\bigr|_\infty \;\ge\; c(\varepsilon)\,\frac{m!}{\max(|B|, |A|)^{1 + \varepsilon}}.
+\]
+
+\section{已证结构基础、精确相变边界与数值审计（与开放猜想严格分离）}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}l p{4.4cm} l p{3.8cm}@{}}
+\toprule
+\textbf{来源 / 编号} & \textbf{已无条件证明的局部定理（\texttt{CRF2}）或实测} & \textbf{精确边界 / 认证} & \textbf{距 \texttt{CONJ-932} 的剩余壁垒} \\
+\midrule
+\texttt{PROP-65-1} Part~I & 一切 $\mathcal{B}_N$ 族的 Bost--Charles 像格恒满足 $\Gamma_{m,N} \equiv \Gamma_m$ & $\det(\Gamma_m)=m!$（\texttt{12/12} 精确 HNF） & 仅刻画有限素位像格，未联立阿基米德 $\delta$ \\
+\texttt{PROP-65-1} Part~II & 5 行重证 Chirskii 全局界 $\lambda_1^{(\infty)}(\Gamma_m) > \frac{k!}{2 L_k(-1)}$ & $(m!)^{1/2} e^{-(\frac{\ln 2}{2}+o)m}$ & 无 $\delta$ 输入，不能推出 $\delta \notin \QQ$ \\
+Minkowski 凸体定理 & 对一切 $\varepsilon < 0$、一切实数 $\delta$ 与一切 $m \ge 1$ 均无条件为假 & $K_{m,H}$ 面积 $4m!$，$\inf \le 1$ & 锁定 $\varepsilon = 0$ 为精确不可退让相变点 \\
+\texttt{THM-66B}（双队独立证） & 结合 Part~II 与 Gauss 约化基计数，对 Lebesgue 几乎一切实数成立 & $\sum_{m\ge 1} (m!)^{-\varepsilon/2+o} < \infty$ & 测度 1 定理不涵括具体常数 $\delta = e E_1(1)$ \\
+\texttt{wave66d} + 蓝队精确 CF & $m=6..60$（$60! \approx 8.3\times 10^{81}$）零-LLL 2D 扫描与精确连分式 & $\mu_{\mathrm{eff}}(60)=1.0424$（对照 $\sqrt{2}-1$: $1.0367$） & 有限 $m \le 60$ 不能排除超高位阿代尔共振 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{双向信息增益、逻辑独立性与诚实限权}
+
+\begin{enumerate}
+  \item \textbf{严强于 Roth 指数 $\mu(\delta) = 2$ 且不可由有限素数子空间定理推出：} 在 $m = 1$（$\Gamma_1 = \ZZ^2$）处，本猜想直接等价于 $\delta \notin \QQ$ 且无理指数 $\mu(\delta) = 2$；代入最短向量 $u_m \in \Gamma_m$ 同时恢复 Chirskii 全局指数 $\mu_{\mathrm{glob}}(g(1)) = 2$。但在 $H \asymp \sqrt{m!}$ 尺度上，Roth 型界 $\mu(\delta)=2$ 仅给 $|B\delta - A| \ge c H^{-1-\varepsilon}$，与本猜想相差整整一个因子 $m! \approx |B|^2$；经典 Roth--Ridout--Schmidt 子空间定理仅适用于固定有限素数集 $S$，而本猜想要求对 $\pi(m)\to\infty$ 个素数一致成立（即使对代数数 $\sqrt{2}-1$ 亦未证明）。
+  \item \textbf{双向高价值信息增益：} 若猜想\textbf{为真}，立得 $\delta \notin \QQ$、$\mu(\delta) = 2$ 与 $(\delta, g(1))$ 在全部 $\Gamma_m$ 上的彻底阿代尔解耦（封死任何 $H \ll m!$ 尺度的次 Minkowski 阿代尔捷径）；若猜想\textbf{为假}，则必存在无穷列 $(B_k, A_k) \in \Gamma_{m_k}\setminus\{0\}$ 以幂律击穿 Minkowski 界——要么 $m_k$ 有界（暴露 $\delta \in \QQ$ 或超 Roth 异常 $\mu(\delta) > 2$），要么 $m_k \to \infty$（首次给出击穿 Chasm~II 的测度零阿代尔 Stokes--Frobenius 共振见证）。
+  \item \textbf{诚实反通胀限权与独立性说明：} (a) \texttt{OBJ-25}（\texttt{V4 = 1}）：因 $m=1$ 已严格蕴含 $\delta \notin \QQ$ 与 $\mu(\delta)=2$，本猜想属超高位终极判别准则而非易拆分的中间脚手架，且证出后仍不直接推出 $\gamma \notin \QQ$，亦不蕴含同批 \texttt{CONJ-930}（仅给 $\lambda_1 \ge c'(m!)^{1/(2+\varepsilon)}$，弱于已证 Part~II），二者逻辑不可比；(b) \texttt{OBJ-24}（\texttt{V6 = 1}）：第一 Borel--Cantelli 证明对几乎一切实数成立，且在 $m \le 60$ 上 $\delta$ 与 $\sqrt{2}-1$ 数值不可区分；(c) \texttt{OBJ-26}（\texttt{V5 = 1}）：\texttt{wave66d} 的 13 点粗网格遗漏极小比值，蓝队精确 $\Gamma_m$ 连分式扫描在 $m=10$ 测得 $7\times 10^{-6}$（仍无任何违反 $\mu_{\mathrm{eff}} \to 1$ 的反例）。
+\end{enumerate}
+
+\section{主要参考文献}
+
+{\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{7}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{Chi89} V.~G.~Chirskii, \emph{On global relations}, Mat.\ Zametki \textbf{46} (1989) / Uspekhi Mat.\ Nauk \textbf{44} (1989).
+\bibitem{BCY04} D.~Bertrand, V.~G.~Chirskii, J.~Yebbou, \emph{Effective estimates for global relations on Euler-type series}, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{13} (2004), no.~2, 241--260.
+\bibitem{Riv12} T.~Rivoal, \emph{On the arithmetic nature of the values of the gamma function, Euler's constant, and Gompertz's constant}, Michigan Math.\ J.\ \textbf{61} (2012), no.~2, 239--254.
+\bibitem{Lag13} J.~C.~Lagarias, \emph{Euler's constant: Euler's work and modern developments}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{50} (2013), 527--628 (\texttt{arXiv:1303.1856}).
+\bibitem{MZ18} T.~Matala-aho, W.~Zudilin, \emph{Euler's factorial series and global relations}, J.\ Number Theory \textbf{186} (2018), 202--210 (\texttt{arXiv:1703.02633}).
+\bibitem{FJ21} J.~Fres\'an, P.~Jossen, \emph{Exponential motives}, monograph preprint (2021--2024).
+\bibitem{BC22} J.-B.~Bost, F.~Charles, \emph{Quasi-projective and formal-analytic arithmetic surfaces}, Ann.\ of Math.\ Studies \textbf{224}, Princeton Univ.\ Press (\texttt{arXiv:2206.14242}).
+\end{thebibliography}
+}
+
+\end{document}

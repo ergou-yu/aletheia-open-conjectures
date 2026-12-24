@@ -1,0 +1,37 @@
+name: Verify Lean 4 & Checksums
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.29.1
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          cd formal/lean && lean --version
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python verification deps
+        run: python -m pip install --upgrade pip sympy mpmath
+
+      - name: Run full repository integrity, SHA-256, Lean build & axiom audit
+        run: python verification/verify_repo_integrity.py
+
+      - name: Run standalone mathematical witness scripts
+        run: |
+          python verification/verify_cyclotomic_kfrieze_conj941.py
+          python verification/verify_euler_congruence_lattice_conj930_932.py
+          python verification/verify_matroid_bessel_frontier.py

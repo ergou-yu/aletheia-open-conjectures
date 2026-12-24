@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-703：秩 2 拟阵 h*-多项式的尖锐 Bessel 极值复根张角锥与 Hurwitz 稳定性猜想},
+  pdfauthor={Aletheia 数学猜想发现项目}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-703} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-12-24}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-703}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 秩 $2$ 拟阵 $h^*$-多项式的尖锐 Bessel 极值复根张角锥与 Hurwitz 稳定性猜想}\\[0.5em]
+  {\small\color{slate} 纯数学前沿开放猜想完整中文描述 \quad$\cdot$\quad 组合与拟阵理论（\texttt{math.CO}）\quad$\cdot$\quad 2026-12-24}
+\end{center}
+
+\begin{statusbox}
+  \textbf{治理与状态声明：}
+  本猜想为 Aletheia 2026-12-24 后 Ferroni 拟阵 Ehrhart $h^*$-多项式与交替 Bessel 和发现轮次中的 \textbf{Condorcet \#2} 候选，经同厂商双隔离红蓝对抗严审（\texttt{blue=1525ecf5}, \texttt{red=aab78062}, \texttt{cross\_provider\_verified=False}）与密码学审计（\texttt{bundle-audit passed=True}, \texttt{sidecar\_sha256\_verified=True}, \texttt{condorcet\_consistent=True}），按见证优先反通胀裁决评级为 \textbf{\texttt{SERIOUS\_CONJECTURE}（Zone B，9/12，0 阻断异议）}（蓝队 \texttt{OBJ-05/06} 见证覆盖红队初始乐观评分）。本文件不构成形式化证明或发布认证（\texttt{machine\_verified=False}, \texttt{release\_eligible=False}, \texttt{gate\_d\_independent=True}, \texttt{paid\_calls=0}）。
+\end{statusbox}
+
+\section{研究背景与发现动机}
+
+2026 年 9 月 Houshan Fu（\texttt{arXiv:2609.37439}）证伪 Ferroni 的拟阵 $h^*$-多项式实根性猜想后，一个核心几何问题随之浮现：当秩 $2$（及对偶余秩 $2$）拟阵的 $h^*$-多项式离开负实轴产生复根时，这些复根究竟能偏离负实轴多远？它们是否总保持 Hurwitz 稳定（$\operatorname{Re}(z)<0$，即 $|\arg(-z)|<\pi/2$）或位于对数凹张角锥 $|\arg(-z)|\le\pi/3$ 内？
+
+通过 \texttt{THM-M70-2} 与 \texttt{THM-M70-3}，我们发现秩 $2$ 拟阵 $M_2(a_1,\dots,a_{m-2},b,s+b+g)$ 在 $b\to\infty$ 下的尾部复根由交替 Bessel 和 $\Psi_{K,\nu}(x)=\sum_{j=0}^{K-1}(-1)^j J_{\nu+2j}(x)$（$K=s-1,\ \nu=g+2$）通过 $z=-4b^2/x^2$ 精确控制，因而 $|\arg(-z^*)| = 2|\arg(x^*)|$。令人震惊的是：
+\begin{enumerate}
+  \item 在全部夹逼型 Debye 节点 $\beta_m < \arctan(1/\sqrt{2})$ 上，复零点虚部满足 $\operatorname{Im}(x^*)=O_K(1)$ 而实部 $\operatorname{Re}(x^*)\sim\nu/\cos\beta_m$，故对固定 $K$ 有 $|\arg(-z^*)|=O(\nu^{-1})\to 0$，且大 $K$ 峰值因 Airy 转折点约束按 $O(K^{-2})\to 0$ 衰减。
+  \item 跨 $K\in\{3,\dots,120\}$ 全部夹逼节点的 45 位高精度全局扫描表明，\textbf{唯一全局张角峰值落在 $(K,\nu)=(3,37)$（即 $s=4,\ g=35,\ c-b=39$，恰好就是包含 Fu 最小反例 $(4,561,600)$ 的那一族！）}，其极限张角仅约 $1.99205^\circ$——比对数凹锥 $60^\circ$ 紧 30 倍、比 Hurwitz 半平面 $90^\circ$ 紧 45 倍！
+  \item 更关键的是，双隔离红蓝两队及独立脚本 \texttt{probe\_24} 均精确导出 $O(1/b)$ 渐近张角斜率 $\kappa_1(35)=-608.6595\,\text{deg}\cdot b < 0$，并在 $b=10^6$ 上实测验证 $|\arg(-z^*)|$ \textbf{严格从下方单调逼近} $\theta_2^*$，直接击退了连续 $\nu=37.25$ 处 $1.99237^\circ$ 可能引发有限 $b$ 过冲的致命担忧。
+\end{enumerate}
+
+\section{精确陈述}
+
+\noindent\textbf{\large\sffamily\color{navy} 猜想 \texttt{CONJ-703}（秩 $2$ 拟阵 $h^*$-多项式的尖锐 Bessel 极值复根张角锥）}
+
+设 $\Psi_{3,37}(x) := J_{37}(x) - J_{39}(x) + J_{41}(x)$，并记其第一象限内唯一复零点为
+\[
+  x_{3,37}^* \;=\; 45.2966679421648091\dots \;+\; 0.7875114889210293\dots\, i,
+\]
+定义超越临界张角常数
+\[
+  \theta_2^* \;:=\; 2\,\arg\!\bigl(x_{3,37}^*\bigr) \;=\; 1.9920467178\dots^\circ \;\approx\; 0.03476777\ \mathrm{rad}.
+\]
+则对\textbf{任意}秩 $2$ 拟阵（由拟阵对偶等价于任意余秩 $2$ 拟阵）$M$ 以及其 Ehrhart $h^*$-多项式 $h^*(M;z)$ 的任意复根 $z\in\CC$，恒有严格不等式
+\[
+  \bigl|\arg(-z)\bigr| \;<\; \theta_2^* \;=\; 1.9920467178\dots^\circ.
+\]
+并且 $\theta_2^*$ 为全体秩 $2$ 拟阵复根张角的\textbf{精确上确界}，沿 $M_2(4,b,b+39)$（及余质量 $s=4$ 的任意分拆）随 $b\to\infty$ 按 $\theta(b)=\theta_2^* - 608.6595\,b^{-1} + O(b^{-2})$（度）从下方渐近达到。特别地，一切秩 $2$ 与余秩 $2$ 拟阵的 $h^*$-多项式皆为严格 Hurwitz 稳定（$\operatorname{Re}(z)<0$）。
+
+\section{精确数值见证与有限 $b$ 收敛谱}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Bessel 极限族 $(K,\nu)$ / 有限秩 $2$ 拟阵} & \textbf{认证零点 $x^*$ 或复根 $z^*$} & \textbf{张角 $|\arg(-z^*)|$} & \textbf{与 $\theta_2^*$ 之差 / 备注} \\
+\midrule
+$(K=3,\ \nu=37)$（$s=4, g=35$） & $x^*=45.296668 + 0.787511\,i$ & $\mathbf{1.99204672^\circ}$ & \textbf{全局峰值 $\theta_2^*$（唯一第一象限零点）} \\
+$(K=6,\ \nu=54)$（$s=7, g=52$） & $x^*=68.639132 + 0.883440\,i$ & $1.47480264^\circ$ & 亚军，低于 $\theta_2^*$ 达 $0.517^\circ$ \\
+$(K=5,\ \nu=155)$（$s=6, g=153$） & $x^*=168.038188 + 1.843740\,i$ & $1.25726544^\circ$ & 季军；$K\in[36..120]$ 峰值仅 $0.4617^\circ$ \\
+\midrule
+$M_2(4, 560, 599)$ & 全部 563 个根为负实根 & $0.000000^\circ$ & 精确起跳前一位（全实根） \\
+$M_2(4, 561, 600)$ & $z^*=-660.8321 \pm 0.8993\,i$ & $0.077970^\circ$ & Fu 2026 反例；$b=561$ 精确起跳点 \\
+$M_2(4, 1200, 1239)$ & $z^*=-2906.978 \pm 72.311\,i$ & $1.424941^\circ$ & $(\theta-\theta_2^*)b = -680.53\,\text{deg}\cdot b$ \\
+$M_2(4, 10^4, 10^4+39)$ & 精确尾部缩放 $M=125$ & $1.930544^\circ$ & $(\theta-\theta_2^*)b = -615.03\,\text{deg}\cdot b$ \\
+$M_2(4, 10^5, 10^5+39)$ & 精确尾部缩放 $M=125$ & $1.985954^\circ$ & $(\theta-\theta_2^*)b = -609.28\,\text{deg}\cdot b$ \\
+$M_2(4, 10^6, 10^6+39)$ & 精确尾部缩放 $M=125$ & $\mathbf{1.991438^\circ}$ & $(\theta-\theta_2^*)b = -608.72$ vs 解析 $-608.66$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{反通胀评分、潜在证伪口与稳健退路}
+
+\begin{itemize}
+  \item \textbf{反通胀六维估值（见证优先裁决）}：$(V_1,V_2,V_3,V_4,V_5,V_6)=(2,1,2,1,2,1)=\mathbf{9/12}$（Zone B \texttt{SERIOUS\_CONJECTURE}，Condorcet \#2，0 阻断）。按蓝队具体见证 \texttt{OBJ-05/06} 诚实封顶：$V_2=1$（因 Fu 2026 已证秩 $2$ ULC 与单峰性，若精确常数被微小刷新 $0.05^\circ$，Hurwitz 稳定性仍完好），$V_4=1$（尚无先于 Hurwitz 稳定性的代数脚手架），$V_6=1$（$\nu=37$ 系紧邻连续峰 $\nu\approx 37.25$ 处 $1.99237^\circ$ 的整数取整极值）。
+  \item \textbf{最尖锐的潜在证伪检验口}：当前 $O(1/b)$ 负斜率仅严格封闭了固定 $g$ 悬崖区，而联合标度 $g=\Theta(b^\gamma)$（$0<\gamma<1$）、大 $b\ge 10^3$ 的比例区 $c=\alpha b$ 以及三类以上大平行类尚未完全解析排除；若未来在联合标度下发现轻微越过 $1.99205^\circ$ 至 $(1.99205^\circ, 1.9924^\circ)$ 的有限实例，本猜想可自然微调为渐近上确界或连续上界 $1.9924^\circ$，而不损其 $<2^\circ$ 极窄锥与 Hurwitz 稳定核心。
+  \item \textbf{与高秩直和的关系}：蓝队见证 \texttt{OBJ-09}（经 \texttt{probe\_24} 独立复验）表明直和 $M_2(4,b,b+39)\oplus U_{1,2}^{\oplus(r-2)}$ 给出任意高秩 $r\ge 3$ 且无环无余环的非实根拟阵，其张角仍收敛于同一常数 $\theta_2^*=1.99205^\circ$（$r=3, b=1200$ 处为 $1.424125^\circ$）。
+\end{itemize}
+
+\section{主要参考文献与溯源指纹}
+
+\begin{enumerate}
+  \item H.~Fu, \textit{Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials}, \texttt{arXiv:2609.37439} (Sept 2026).
+  \item L.~Ferroni, \textit{Matroids are not Ehrhart positive}, Adv.\ Math.\ 402 (2022), 108337 (\texttt{arXiv:2105.07578}).
+  \item D.~G.~Wagner, \textit{Total positivity of Hadamard products}, J.\ Math.\ Anal.\ Appl.\ 163 (1992), 459--483; P.~Br\"and\'en, \textit{Unimodality, log-concavity, real-rootedness and beyond}, \texttt{arXiv:1410.6601} (2015).
+  \item G.~N.~Watson, \textit{A Treatise on the Theory of Bessel Functions} (2nd ed.), Cambridge Univ.\ Press (1944), Ch.\ XV--XVI.
+\end{enumerate}
+
+\medskip
+\noindent\footnotesize\color{slate}\textbf{密码学溯源：}
+Stage 2a 冻结摘要 \texttt{89e6af2c709673f505cb0bb8e98b0898cadc985e8d270b4bc2f95bb83b54ec41}；
+发现包 \texttt{artifacts/discoveries/matroid\_ehrhart\_bessel\_chirp\_frontier\_20261224.json}（SHA-256：\texttt{f02d1c38a5210e93...}）；
+审计回执 \texttt{matroid\_ehrhart\_bessel\_chirp\_frontier\_20261224.audit.json}（\texttt{passed=True}）。
+
+\end{document}

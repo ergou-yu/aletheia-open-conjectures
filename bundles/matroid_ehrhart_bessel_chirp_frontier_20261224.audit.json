@@ -1,0 +1,26 @@
+{
+  "audited_at": "2026-12-24T10:03:27Z",
+  "blocked_candidates": [
+    "CONJ-704"
+  ],
+  "bundle_id": "matroid-ehrhart-bessel-chirp-frontier-20261224",
+  "condorcet_consistent": true,
+  "cross_provider_verified": false,
+  "domain": "pure_mathematics.combinatorics_matroid_theory.ehrhart_hstar_and_special_functions",
+  "evaluated_conjecture_count": 4,
+  "integrity_errors": [],
+  "killed_candidates": [
+    "CONJ-701"
+  ],
+  "lakatos_self_refutation_count": 7,
+  "machine_verified": false,
+  "passed": true,
+  "proved_foundation_count": 6,
+  "release_eligible": false,
+  "schema_version": "conjecture-discovery-bundle-audit/v1",
+  "sidecar_sha256_verified": true,
+  "unblocked_ranked_candidates": [
+    "CONJ-702",
+    "CONJ-703"
+  ]
+}

@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Layout & Packages ---
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+% --- Fonts ---
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+% --- Colors & Hyperref ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-201：环面体余维投影体积单调性与 DCT 崩塌的次线性指数分离},
+  pdfauthor={Aletheia 纯数学发现试点}
+]{hyperref}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-201} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-27}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+% --- Status Box ---
+\newtcolorbox{statusbox}{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=3.5mm,right=3.5mm,top=2.2mm,bottom=2.2mm,
+  fontupper=\small
+}
+
+% --- Macros ---
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\vol}[1]{\left|#1\right|}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,topsep=2pt}
+
+\begin{document}
+
+% --- Title ---
+\begin{center}
+  {\Large\sffamily\bfseries\color{teal} 猜想 \texttt{CONJ-201}}\\[0.25em]
+  {\LARGE\sffamily\bfseries\color{navy} 环面体余维投影体积单调性与 DCT 崩塌的次线性指数分离}\\[0.5em]
+  {\small\color{slate} 纯数学前沿升级问题完整中文描述 \quad$\cdot$\quad 凸几何（\texttt{math.MG}）\quad$\cdot$\quad 2026-11-27}
+\end{center}
+
+\vspace{0.15em}
+\begin{statusbox}
+\textbf{状态与核对说明：}
+本猜想是对 \texttt{CONJ-101} 升级得到的\textbf{宏观缩放指数开放猜想}（\texttt{SERIOUS\_CONJECTURE}，评分 \texttt{10/12}，纯数学 \texttt{Zone B}，无阻断异议，\texttt{machine\_verified = False}，\texttt{release\_eligible = False}）。已完成 2022--2026 年该方向全部 5 篇一手 arXiv 论文（\texttt{2206.02123}、\texttt{2608.07702}、\texttt{2608.12681}、\texttt{2608.14909v2}、\texttt{2608.24081}）全文查重，并伴随 5 条新证结构定理（\texttt{THM-U1}--\texttt{THM-U5}）。局部查重不构成全局未解性证明。
+\end{statusbox}
+
+% ===========================================================================
+\section{背景与核心泛函定义}
+% ===========================================================================
+
+设维数 $n \ge 3$，$\cZ_n$ 表示 $\RR^n$ 中所有满维环面体（zonoids）。Fradelizi、Madiman、Meyer 与 Zvavitch（2024）\cite{FMMZ24} 证明，在环面体类上，Dembo--Cover--Thomas（DCT）体积表面积单调性、投影体积单调性与线段对数次模性相互等价；2026 年 8 月 Skorupinski \cite{Sko26} 与 Fradelizi 等 \cite{FHMNWZ26} 在 $n \ge 4$ 证伪了上述单调性，但此前文献均未研究\textbf{高维下环面体 DCT 稳定常数的渐近崩塌速率}。
+
+对任意 $n \ge 3$、满维凸体 $A \subset \RR^n$、非退化子空间 $W \subset \RR^n$（令 $r := \dim W \in \{1,\dots,n-2\}$）与单位方向 $u \in W^\perp \cap S^{n-1}$，定义如下三个 $GL_n(\RR)$ 仿射不变的稳定性最优常数：
+\begin{align*}
+  \delta_n^{\mathrm{DCT},\mathrm{zon}}
+  &:= \inf_{\substack{A, B \in \cZ_n\\ \vol{A}>0}}
+      \frac{\vol{A + B}\,S(A)}{\vol{A}\,S(A + B)}
+      \qquad\text{（DCT 体积表面积单调稳定常数）},\\
+  \delta_{n,r}^{\mathrm{proj},\mathrm{zon}}
+  &:= \inf_{\substack{A \in \cZ_n,\ \dim W = r\\ u \in W^\perp \cap S^{n-1}}}
+      \frac{\vol{P_{W^\perp} A}\,\vol{P_{u^\perp} A}}{\vol{A}\,\vol{P_{(W\oplus \RR u)^\perp} A}}
+      \qquad\text{（余维 $r$ 投影高度单调常数）},\\
+  \delta_n^{\mathrm{proj},\mathrm{zon}}
+  &:= \inf_{\substack{A \in \cZ_n\\ B \in \cZ_n,\ \dim B \ge 1}}
+      \frac{\vol{P_{B^\perp} A}\,\vol{A + B}}{\vol{A}\,\vol{P_{B^\perp}(A + B)}}.
+\end{align*}
+本项目已严格证明（\texttt{THM-U1}）：对一切 $n \ge 3$，上述三者满足精确恒等式
+\[
+  \delta_n^{\mathrm{DCT},\mathrm{zon}}
+  = \delta_n^{\mathrm{proj},\mathrm{zon}}
+  = \min_{1 \le r \le n-2} \delta_{n,r}^{\mathrm{proj},\mathrm{zon}},
+\]
+其中 $r = 1$ 切片恰好退化为 \texttt{CONJ-101} 的倒数：$\delta_{n,1}^{\mathrm{proj},\mathrm{zon}} = 1 / c_n^{\mathrm{zon}}$。
+
+% ===========================================================================
+\section{猜想核心陈述}
+% ===========================================================================
+
+\textbf{猜想 \texttt{CONJ-201}（核心原子命题——余维 $r$ 次线性崩塌指数分离）：}
+存在与维数 $n$ 及余维数 $r$ 均无关的绝对常数 $c > 0$ 与严格次线性指数 $\alpha \in [1/2,\, 1)$，使得对一切维数 $n \ge 3$ 与一切余维数 $1 \le r \le n - 2$，均有
+\[
+  \delta_{n,r}^{\mathrm{proj},\mathrm{zon}} \;\ge\; c\,(r + 1)^{-\alpha}.
+\]
+\textbf{直接推论（经已证 \texttt{THM-U1}）：} 环面体类上的 Dembo--Cover--Thomas 体积表面积单调稳定常数严格满足次线性衰减下界 $\delta_n^{\mathrm{DCT},\mathrm{zon}} = \delta_n^{\mathrm{proj},\mathrm{zon}} \ge c\,n^{-\alpha}$（$\alpha < 1$），从而在\textbf{宏观幂律指数层级}上与一般中心对称凸体类（其精确极值为 $\delta_{n,r}^{\mathrm{proj},\mathrm{sym}} = \frac{n}{(r+1)(n-r)} = \Theta(n^{-1})$，对应临界指数 $\alpha_{\mathrm{sym}} = 1$）发生严格分离。
+
+\textbf{与 \texttt{CONJ-101} 的精确逻辑关系：}
+因存在任意常数 $c > 0$，当 $c \le 2^{\alpha - 1}$ 时 \texttt{CONJ-201} 在 $r = 1$ 处退化为平庸下界 $1/2$，故 \texttt{CONJ-201} 与 \texttt{CONJ-101}（局部 $r=1$ 常数鸿沟）\textbf{逻辑互不包含，互为互补伴随问题}；本项目已证 \texttt{THM-U3} 表明 $r=1$ 不能控制 $\delta_n^{\mathrm{DCT},\mathrm{zon}}$，完整控制 DCT 必须面向体相 $r \to \infty$ 的 \texttt{CONJ-201}。
+
+\textbf{伴随定量问题（与主命题严格解耦）：} 确定环面体的精确崩塌临界指数
+\[
+  \alpha_{\mathrm{zon}} := \limsup_{r \to \infty} \frac{-\log \inf_{n > r+1}\delta_{n,r}^{\mathrm{proj},\mathrm{zon}}}{\log r} \;\in\; \left[\frac{1}{2},\; 1\right],
+\]
+尤其检验 $\alpha_{\mathrm{zon}}$ 是否恰好锁定在 $L_1$/环面体余型-2（cotype-2）壁垒值 $\alpha_{\mathrm{zon}} = 1/2$。
+
+% ===========================================================================
+\section{已证结构定理与精确定量锚点（与开放猜想严格分离）}
+% ===========================================================================
+
+在通向 \texttt{CONJ-201} 的探索中，本项目已严格证明 4 项基础定理（均已通过独立数值核验），先证伪了两条朴素假设（“维数无关稳定 $\alpha=0$”与“单轴最优指数 $\alpha=1/3$”），再将猜想精确锚定在 $[1/2, 1)$ 区间：
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}l p{3.8cm} l p{3.8cm}@{}}
+\toprule
+\textbf{编号} & \textbf{已证结果（\texttt{CRF2} 基础定理）} & \textbf{精确定量界} & \textbf{对 \texttt{CONJ-201} 的意义} \\
+\midrule
+\texttt{THM-U1} & DCT / 投影体积 / 余维 $r$ 投影高度三者精确等价 & $\delta_n^{\mathrm{DCT},\mathrm{zon}} = \min_{1\le r\le n-2}\delta_{n,r}^{\mathrm{proj},\mathrm{zon}}$ & 将全局 DCT 精确化约到 $(n,r)$ 投影族 \\
+\texttt{THM-U2} & 单轴高斯环面体 $A_k \subset \RR^{k+1}$ 渐近崩塌 & $\delta_n^{\mathrm{DCT},\mathrm{zon}} \le 2.768\,n^{-1/3} \to 0$ & 彻底证伪环面体维数无关稳定性（$\alpha=0$） \\
+\texttt{THM-U3} & 显式多轴抬升立方高斯环面体 $A_{M,r}$ 构造 & $\delta_n^{\mathrm{DCT},\mathrm{zon}} \le (\frac{1}{2}+o(1))\frac{\log n}{\sqrt{n}}$ & 证伪 $\alpha_{\mathrm{zon}}=1/3$，严格下锚 $\alpha_{\mathrm{zon}} \ge 1/2$ \\
+\texttt{THM-U4} & 普适等距-$L_1$ 障碍体 $K' = Q_{r+1} +_1 B_2^d$ & $d_{\mathrm{BM}}(K',\cZ_n) \le 2$ 取满 $\Theta(n^{-1})$ & 排斥一切 Banach 同构 / John / 切片工具 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{为什么本猜想高度非平凡（等距-$L_1$ 壁垒）}
+% ===========================================================================
+
+\begin{enumerate}
+  \item \textbf{多轴相干抬升已将已知上界压至余型-2 极限 $O(\log n/\sqrt{n})$：}
+  取 $A_{M,r} = \sum_{i=1}^M \mathbb{E}_{\xi_i \sim \mathcal{N}(0,I_r)}[0, e_i + \xi_i] \subset \RR^{M+r}$，利用 Cochran 正交性与精确生成函数 $f(x)=\sum_{s\ge 0}\frac{x^s}{s!\sqrt{s+1}}$ 可得严格数值上界：$n=9$ 时 $\le 0.8272$，$n=100$ 时 $\le 0.4251$，$n=1200$ 时 $\le 0.1683$，表明任何想证明 $\alpha_{\mathrm{zon}} < 1$ 的方法都必须越过 $1/\sqrt{n}$ 以上的强崩塌区。
+  \item \textbf{Banach--Mazur 同构工具彻底失效（\texttt{THM-U4}）：}
+  中心对称凸体 $K' = (Q_{r_1}\times Q_{r_2}) +_1 B_2^d$ 满足 $\frac{1}{2}Z \subset K' \subset Z$（其中 $Z \in \cZ_n$），即其在一切维数下与环面体类的 Banach--Mazur 距离不超过 $2$，却精确打满一般凸体的 $\Theta(n^{-1})$ 极值。因此，John 椭球、Bourgain--Milman 体积商、Klartag--Lehec 各向同性常数 $L_K \le C$ 等任何同构不变量都\textbf{不可能}证明 \texttt{CONJ-201}，证明必须动用环面体的\textbf{精确等距 $L_1$ 正定性 / 支撑函数负定核结构}。
+\end{enumerate}
+
+% ===========================================================================
+\section{主要参考文献}
+% ===========================================================================
+
+{\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{FMMZ24}
+M.~Fradelizi, M.~Madiman, M.~Meyer, A.~Zvavitch,
+\emph{On the volume of the Minkowski sum of zonoids},
+J.\ Funct.\ Anal.\ \textbf{286} (2024), no.~3, 110247 (\texttt{arXiv:2206.02123}).
+
+\bibitem{Sko26}
+R.~Skorupinski,
+\emph{Zonoid volumes are not log-submodular},
+\texttt{arXiv:2608.07702v1} [math.MG], 2026-08.
+
+\bibitem{FHMNWZ26}
+M.~Fradelizi, A.~Hubard, M.~Manui, C.~S.~Ndiaye, S.~Wang, A.~Zvavitch,
+\emph{Volume and Projection Inequalities I: Zonoids and Courtade's Conjecture},
+\texttt{arXiv:2608.12681v1} [math.MG], 2026-08.
+
+\bibitem{AvDS26}
+G.~Averkov, K.~von Dichter, I.~Soprunov,
+\emph{On the Log-submodularity for zonoids: from Mixed Volume inequalities to the Hypercube},
+\texttt{arXiv:2608.14909v2} [math.MG], 2026-08 / rev.\ 2026-10.
+
+\bibitem{FMNZ26}
+M.~Fradelizi, A.~Manui, C.~S.~Ndiaye, A.~Zvavitch,
+\emph{Volume and Projection Inequalities II: Determinants and $L_p$-Sums},
+\texttt{arXiv:2608.24081v1} [math.MG], 2026-08.
+
+\end{thebibliography}
+}
+
+\end{document}

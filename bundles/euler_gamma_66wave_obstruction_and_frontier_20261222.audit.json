@@ -1,0 +1,24 @@
+{
+  "audited_at": "2026-12-22T14:42:38Z",
+  "blocked_candidates": [
+    "CONJ-931"
+  ],
+  "bundle_id": "euler-gamma-66wave-obstruction-and-frontier-20261222",
+  "condorcet_consistent": true,
+  "cross_provider_verified": false,
+  "domain": "pure_mathematics.number_theory.irregular_exponential_motives_and_diophantine_approximation",
+  "evaluated_conjecture_count": 3,
+  "integrity_errors": [],
+  "killed_candidates": [],
+  "lakatos_self_refutation_count": 7,
+  "machine_verified": false,
+  "passed": true,
+  "proved_foundation_count": 17,
+  "release_eligible": false,
+  "schema_version": "conjecture-discovery-bundle-audit/v1",
+  "sidecar_sha256_verified": true,
+  "unblocked_ranked_candidates": [
+    "CONJ-932",
+    "CONJ-930"
+  ]
+}
