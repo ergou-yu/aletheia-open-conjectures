@@ -35,3 +35,4 @@ jobs:
           python verification/verify_cyclotomic_kfrieze_conj941.py
           python verification/verify_euler_congruence_lattice_conj930_932.py
           python verification/verify_matroid_bessel_frontier.py
+          python verification/verify_discrete_zonotope_p3u.py

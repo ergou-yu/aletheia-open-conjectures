@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-603-r2：无 gamma 残差纤维非 LLL 小波幺半群覆盖与横截非平坦性猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-603-r2} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+\newtcolorbox{statusbox}{
+  colback=warnbg, colframe=warnborder, boxrule=0.7pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{navy} 猜想 \texttt{CONJ-603-r2}（由 \texttt{CONJ-603-r1} 经第 7 领域精确分解升级）}\\[6pt]
+  {\Large\sffamily\bfseries\color{teal} 无 $\gamma$ 残差纤维非 LLL 小波幺半群覆盖与横截非平坦性猜想}\\[6pt]
+  {\small\color{slate} Aletheia 欧拉常数 $\gamma$ 无理性项目（Sprint \#42，非齐次格覆盖 $\times$ $\mathbb{Z}[\mathbb{N}^\times]$ 交换代数 $\times$ 多极点 Padé 对偶筛查）\quad\textbar\quad 发现包：\texttt{euler\_gamma\_m3\_sprint42\_20261128.json}}
+\end{center}
+
+\begin{statusbox}
+\textbf{研究状态与明确界锁（Scope Lock）：}
+本猜想由 Sprint \#41 的 \texttt{CONJ-603-r1} 升级而来，定级为 \textbf{Zone B \texttt{SERIOUS\_CONJECTURE}}（总分 \textbf{9/12}：$V_1=2, V_2=2, V_3=1, V_4=1, V_5=2, V_6=1$，0 项阻断异议，Sprint \#42 Condorcet 循环赛第 2 名）。
+\textbf{严格界锁（\texttt{THM-M42-1} 与 \texttt{S42\_C1 PROVED\_DEAD\_IN\_SCOPE}）}：残差格 $\Gamma_M=\ker(q,h)$ 满足 $q=h=I(P_c)=0$，与 $\gamma$ 完全无关；本猜想是一个\textbf{纯无 $\gamma$ 高维归约定理}，即便彻底证明亦\textbf{不能}单独导出 $\gamma \notin \mathbb{Q}$。
+\textbf{明确声明}：\texttt{machine\_verified = False}，\texttt{release\_eligible = False}，\texttt{final\_target\_proved = False}。
+\end{statusbox}
+
+\section{Sprint \#42 已证跨领域结构基石（\texttt{CRF2}）}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{精确正合裂解（\texttt{THM-M42-1}）}：在全部 15 组检验配置（$M\in\{16,20,24,30,36\}$，$\theta\in\{\tfrac{1}{16},\tfrac{3}{20},\tfrac{1}{5}\}$）上，联合映射 $\Phi_{q,h}:\Lambda_{M,\theta}^{\mathrm{bal},(M_2=0)}\twoheadrightarrow \mathbb{Z}^2$ 满足 $q_{\gcd}=1$ 且 $g=1$（满射），导出无 $\gamma$ 残差格 $\Gamma_M:=\ker(q,h)$（秩 $d_M-2$）；60 位 Dikin 纤维椭球 $E_\Gamma$ 的体积余量在 $M=24,\theta=0.15$ 达 $+46.08$（体积覆盖半径下界 $\rho_{\mathrm{vol}}=0.00315\ll 1$），但未约化 HNF 基给出 $\rho_{\mathrm{GS}}=2.38\times 10^{12}$。
+  \item \textbf{180+ 对偶全量筛查与 $y_i=\Psi_1$ 唯一孤立（\texttt{THM-M42-2}）}：在 $M=16..24$ 共 180 余个跨领域原始对偶（多极点 Padé $\Psi_{1..4}$、有理极点 $F_c(ia/b), F_c(a/b)$、中段素数 $c_p/p^2$ 与 $p$-进扇区特征）中，无一宽度 $<1$；在 $\theta=0.20$ 时 $y_i=\Psi_1=2L_{M+1}F_c(i)$（宽度 $8.84\times 10^5$）唯一凸显为最窄非平面原始对偶。
+  \item \textbf{6 项非 LLL 小波幺半群生成元（\texttt{THM-M42-5}）}：在乘法幺半群环 $\mathbb{Z}[\mathbb{N}^\times]$ 中，$v = (-[1]+4[2]-3[3])*(-5[1]+32[2]-27[3]) = 5[1]-52[2]+42[3]+128[4]-204[6]+81[9]$ 满足 $\|v\|_\infty=204$ 及 $q=M_1=M_2=v_p=0$，其伸缩族 $[k]*v \in \Lambda_0^{(M_2=0)}$ 满足 $h([k]*v)/L_{M-1}=\Theta(k^{-4})$（精确趋近 $M_4(v)/120=0.021862$），为构造 $\Gamma_M$ 的非 LLL 解析短基提供了显式代数骨架。
+\end{enumerate}
+
+\section{猜想 \texttt{CONJ-603-r2} 的精确陈述（\texttt{CRF1}）}
+
+固定移位截断 $\theta \in [0.15, 0.30]$。对 $K_{M,\theta}^{(M_2=0)}(1/2)$ 内部 SDP 楔形区域 $\delta_0=-L_{M-1}I(P_c)\in[\tfrac{1}{5},\tfrac{2}{5}]$ 内的每条 $(d_M-2)$ 维残差纤维 $F(q_0,\delta_0)$ 及其 Sonnevend 内接椭球 $E_F$：
+\begin{enumerate}[leftmargin=2.0em,itemsep=2pt]
+  \item \textbf{非 LLL 解析覆盖}：存在由 $\mathbb{Z}[\mathbb{N}^\times]$ 伸缩高阶小波与 $(q,h)$ 伴随子式显式生成的满秩子格基 $\{b_j\}\subset\Gamma_M$，满足最近平面覆盖准则 $\sum_{j=1}^{d_M-2}\|b_j^*\|_{E_F}^2 < 4$（从而覆盖半径 $\rho_{\mathrm{cov}}(\Gamma_M, E_F) < 1$）；
+  \item \textbf{横截非平坦性}：存在常数 $C_0>0$ 使所有大 $M$ 均满足 $\min_{y\in\Gamma_M^*\setminus\{0\}} w(F(q_0,\delta_0), y) \ge C_0 d_M(\ln d_M)^4$（其中极点分裂对偶 $y_i=\Psi_1$ 为临界最窄横截方向）。
+\end{enumerate}
+
+\section{研究价值与证伪信息增益}
+
+若成立，本猜想一举永久消除全部 $d_M-2$ 个横截格维，将双平衡锥盖整点存在性严格无损地压缩为 $\mathbb{Z}^2$ 二维条带问题（并与第 8 领域 \texttt{CONJ-801} 形成互补）；若被证伪，则必在 $\Gamma_M^*$ 内部显式暴露继 $e_1$（\texttt{THM-M40-6}）与 $M_2$（\texttt{THM-M41-2}）之后的第三道无 $\gamma$ 横截算术平坦墙。
+
+\end{document}

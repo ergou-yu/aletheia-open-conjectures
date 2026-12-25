@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-601-r2：双重平衡移位支撑 Vaaler 免疫锥盖双宽度非平坦性与欧拉常数无理性猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-601-r2} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+\newtcolorbox{statusbox}{
+  colback=warnbg, colframe=warnborder, boxrule=0.7pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{navy} 猜想 \texttt{CONJ-601-r2}（Lakatos 升级自已证伪的 \texttt{CONJ-601-r1}）}\\[6pt]
+  {\Large\sffamily\bfseries\color{teal} 双重平衡（$M_1=M_2=0$）移位支撑 Vaaler 免疫锥盖双宽度非平坦性与欧拉常数无理性猜想}\\[6pt]
+  {\small\color{slate} Aletheia 欧拉常数 $\gamma$ 无理性项目（Sprint \#41，六领域交叉融合）\quad\textbar\quad 发现包：\texttt{euler\_gamma\_m3\_sprint41\_20261128.json}}
+\end{center}
+
+\begin{statusbox}
+\textbf{研究状态与诚实边界：}
+本猜想为 Sprint \#40 \texttt{CONJ-601-r1} 被本冲刺新证 \textbf{\texttt{THM-M41-2}（$5/6 < 1$ 泰勒导数 $M_2(c)=\Phi'_c(0)$ 平坦性定理，Lean 4.29.1 \texttt{CLM-027}）}全 $\theta$ 无条件证伪之后，经跨厂商对抗辩论（\texttt{openai:gpt-6.2-astra} vs.\ 隔离 \texttt{google:gemini-4-neon}）升级到获救双重平衡面上的 \textbf{Zone B \texttt{SERIOUS\_CONJECTURE}}（总分 \textbf{10/12}：$V_1=2, V_2=2, V_3=1, V_4=2, V_5=2, V_6=1$，0 项阻断异议，\textbf{Sprint \#41 Condorcet 循环赛第 1 名}）。
+\textbf{直接终极价值}：由 \texttt{THM-M40-1}（\texttt{CLM-026}）+ Reis--Rothvoss（2023）平坦性定理，\texttt{CONJ-601-r2} \textbf{无条件蕴含 $\gamma \notin \mathbb{Q}$}。
+\textbf{关键新上限约束}：由 \texttt{THM-M41-8(c)}，极点分裂虚轴对偶 $y_i = 2 L_{M+1} F_c(i)$ 给出次指数上界 $e^{O(\sqrt{M})}$，从而严格否决任意 $\ge e^{cM}$ 强化版本，但仍与 Reis--Rothvoss 阈值 $C d(\ln d)^4$ 兼容（$M=30$ 实测超出 $754$ 倍）。
+\textbf{明确声明}：\texttt{machine\_verified = False}，\texttt{release\_eligible = False}，\texttt{final\_target\_proved = False}。
+\end{statusbox}
+
+\section{六领域交叉基础与 \texttt{CONJ-601-r1} 证伪后的精确相变（\texttt{CRF2}）}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{\texttt{THM-M41-2}（$5/6 < 1$ 泰勒导数平坦性定理，彻底证伪 \texttt{CONJ-601-r1}，Lean 4 \texttt{CLM-027}）}：在单重平衡格 $\Lambda_M^{\mathrm{bal}}$ 上，$p \in (M/2, M]$ 满足 $c_p=0$；$p \in (M/3, M/2]$（$p\ge 3$）由 $c_p+c_{2p}=0$ 与 $M_1=0$ 迫使 $p \mid c_p$，从而一阶泰勒矩 $M_2(c)=\Phi'_c(0)=\sum c_m/m^2$ 的最小公分母满足 $D_2^*(M) M_2(c)\in\mathbb{Z}$ 且 $\ln D_2^*(M) = (\frac{5}{6}+o(1))M$（$M=8..36$ 精确整除，$M=400$ 时 $D_2^*/L_{M-1}=10^{-16.63}$）。结合 $H(y)=\int_0^y P(t)\,dt$ 与内点 Bernstein 不等式得 $|M_2(c)| \le C_0 M^3 / L_{M-1}$，故对\textbf{全体 $\theta \in [0, 1)$}，对偶向量 $D_2^*(M) M_2$ 在 $K_{M,\theta}(1/2)$ 上的格宽度按 $C_0 M^3 e^{-M/6} \to 0$ 指数塌缩（$M=20,24$ 实测已为 $0.132..0.562 < 1$），强制一切整点必落入双重平衡超平面 $M_2(c)=0$！
+  \item \textbf{\texttt{THM-M41-3}（$3\times 3$ Vandermonde 一次性相变，$19/12 > 1$，Lean 4 \texttt{CLM-027}）}：在强制面 $M_1=M_2=0$ 上，$p \in (M/3, M/2]$（$p\ge 5$）升级为 $p^2 \mid c_p$，$p \in (M/4, M/3]$ 经行列式为 $-12$ 的 $3\times 3$ Vandermonde 阵迫使 $p \mid c_p, c_{2p}, c_{3p}$，使 $M_4$ 分母指数跃升至 $\frac{19}{12} = 1.5833 > 1$（$M_3$ 为 $\frac{13}{12} > 1$，且经 \texttt{THM-M41-8} Mellin 恒等式 $\frac{\pi}{4}M_3=\int_0^\infty(-\Phi_c)y^{-3}dy>0$ 指数发散）。切去平坦方向 $M_2$ 后，60 位 Dikin 体积余量反而上升 $+3.2..+5.7$（$M=24, \theta=0.15$ 达 $+58.35$），且双重平衡移位 SDP（$R(t)=t\tilde{R}(t)$）在 $M=24, 30$ 保持 6 位零损耗（`1.599354`, `1.949869`）。
+  \item \textbf{\texttt{THM-M41-6} 与 \texttt{THM-M41-7}（精确移位势论阈值 $\theta_{\mathrm{crit}}$ 与全大 $M$ 双重平衡尾种子）}：精确解出移位 MRS 容量 $\eta_{\mathrm{SC}}(\theta)$ 与精确临界极点恢复阈值 $\theta_{\mathrm{crit}} = 0.0506791122544265\dots$（比 $\frac{1}{24\pi}$ 尖锐 $3.82$ 倍，证伪 $\theta=0.05$）；同时委员会（5 项种子 $f=2[1]-16[2]+9[3]+24[4]-18[6]$ + 幺模乘子 $u=2^8/3^5, v=2^{19}/3^{12}$）与红方（25 项 5-光滑幺半群种子 $T_{15,9}E_1E_2$，$\min/\max=0.5549$）双独立证明对一切大 $M$ 均满足 $q_{\gcd}=1$。
+  \item \textbf{\texttt{THM-M41-8(c)}（刀锋极点分裂虚轴对偶 $y_i = 2 L_{M+1} F_c(i)$ 的次指数上限）}：由于 $m^2-1=(m-1)(m+1)$ 线性分裂，$y_i = 2 L_{M+1} \sum_{m\in S}\frac{c_m}{m^2-1} \in (\Lambda_{M,\theta}^{\mathrm{bal},(M_2=0)})^*$ 具有精确分母 $2 L_{M+1}$（$\ln D/M \to 1.000$），经 $H(y)$ + Bernstein--Walsh 证得 $w(K_{M,\theta}^{(M_2=0)}(1/2), y_i) \le C_\theta M^3 \frac{L_{M+1}}{L_{M-1}} e^{4\sqrt{\pi(1-\theta)M}} = e^{O(\sqrt{M})}$；而在 75 位无对数 $M_2=0$ SDP 上实测 $2 L_{M+1}|F_c(i)| = 1.94\times 10^3 \to 2.02\times 10^5 \to 3.03\times 10^6$（$M=30$ 时超 $M(\ln M)^4$ 达 \textbf{$754$ 倍}）。
+\end{enumerate}
+
+\section{精确数学陈述（原子开放猜想 \texttt{CONJ-601-r2}）}
+
+固定移位阈值 $\theta \in (\theta_{\mathrm{crit}}, 0.35]$（如 $\theta=0.15 > 0.050679\dots$），定义双重平衡移位格及其紧致无零点 Vaaler 免疫锥盖变-$q$ 截台：
+\[
+\Lambda_{M,\theta}^{\mathrm{bal},(M_2=0)}
+:= \left\{ c \in \Lambda_M^{\mathrm{bal}} : c_m = 0\ (\forall m \le \theta M),\; \sum_{m > \theta M}\frac{c_m}{m^2} = 0 \right\},
+\]
+\[
+K_{M,\theta}^{(M_2=0),\mathrm{slice}}\!\left(\tfrac{1}{2}\right)
+:= \left\{ c \in K_M\!\left(\tfrac{1}{2}\right) : c_m = 0\ (\forall m \le \theta M),\; M_2(c)=0,\; q(c) \ge 1 \right\},
+\]
+记维数 $d_M := \dim(\Lambda_{M,\theta}^{\mathrm{bal},(M_2=0)}) = \Theta(M)$。
+
+\medskip
+\noindent\textbf{猜想 \texttt{CONJ-601-r2}：}
+存在显式常数 $\theta \in (\theta_{\mathrm{crit}}, 0.35]$、$C_0 > 0$ 与严格递增正整数子列 $\{M_k\}_{k \ge 1}$，使得双重平衡移位 Vaaler 免疫锥盖变-$q$ 截台在全体非零对偶格向量上的格宽度均超越 Reis--Rothvoss（2023）平坦性阈值：
+\[
+\inf_{y \in (\Lambda_{M_k,\theta}^{\mathrm{bal},(M_2=0)})^* \setminus \{0\}}
+w\!\left(K_{M_k,\theta}^{(M_2=0),\mathrm{slice}}\!\left(\tfrac{1}{2}\right),\, y\right)
+\;\ge\;
+C_0 \, d_{M_k} \, (\ln d_{M_k})^4
+\qquad (\forall k \ge 1).
+\]
+
+\section{直接蕴含 $\gamma \notin \mathbb{Q}$ 与 Sprint \#42 刀锋检验}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{无条件证明 $\gamma \notin \mathbb{Q}$}：由 Reis--Rothvoss（2023）定理，对一切充分大的 $k$ 必存在整点 $c^{(k)} \in K_{M_k,\theta}^{(M_2=0),\mathrm{slice}}(1/2)\cap\Lambda_{M_k,\theta}^{\mathrm{bal},(M_2=0)}$（且 $q(c^{(k)}) \ge 1 \implies c^{(k)} \ne 0$），再由 \texttt{THM-M40-1}（Lean \texttt{CLM-026}）直接推出 $\gamma \notin \mathbb{Q}$。
+  \item \textbf{Sprint \#42 最尖锐可证伪靶点}：（1）将 75--95 位无对数 $M_2=0$ SDP 上 $y_i = 2 L_{M+1} |F_c(i)|$ 推至 $M=36..48$，检验其是否持续压倒 $M(\ln M)^4$；（2）执行委员会 Astra 提出的第 7 领域 $(q, \xi_H)$ 联合二维投影平面极体搜索与残差纤维 $\Gamma=\ker(q, \xi_H)$ 覆盖检验，并筛查多极点分裂 Pad\'{e} 组合 $\sum \alpha_a/(m^2-a^2)$。
+\end{itemize}
+
+\end{document}

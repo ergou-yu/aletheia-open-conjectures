@@ -1,0 +1,949 @@
+{
+  "bundle_id": "euler-gamma-m3-sprint52-20261130",
+  "cross_provider_telemetry": {
+    "aletheia_version": "v9.1.1",
+    "blue_team_prosecutor_model": "openai:gpt-6.2-astra",
+    "blue_team_prosecutor_thread_id": "01a229df-23e2-7192-86a6-ba28c3f3c94d",
+    "blue_team_prosecutor_usage": {
+      "cached_input_tokens": 1192576,
+      "input_tokens": 1225533,
+      "output_tokens": 25204,
+      "reasoning_output_tokens": 15975
+    },
+    "discovery_sprint_receipt_sha256": "e42dcdeb0d3ae2d993ebbd75baa5dc0e3f3106e79b856f0a8f3ce03c9afe1bbe",
+    "independent_post_verification_sha256": "97c6cae7277c508686cff2a472c71832b697c71527b03ab644a22ef2eed22d46",
+    "lean_build_triggered": false,
+    "literature_proof_graph_sha256": "41d68029d14a5141cf6a7483bd834fb6fb6a97ee8a914d668d3cb111e911d2a5",
+    "opus_calls_used": 1,
+    "paid_calls_used": 0,
+    "red_team_isolated_subagent_conversation_id": "b25242ae-6c6e-4153-aa6a-80c3d65196b1",
+    "red_team_isolated_subagent_model": "google:gemini-4-pro-isolated",
+    "retrospective_approval_sha256": "8b704ee1235fe71a613cb4e05b4129ca4016458d41b28a7fc6cb2dfa32c458d3",
+    "stage1_preflight_receipt_sha256": "c03d914a56d7b9e6d335610b4ca508053cc08a2cd783e65c4b2a051e8cf2d591",
+    "stage2b_architect_request_id": "f48e25c7-32db-4d80-b6a7-8c604dbe12df",
+    "stage2b_frontier_architect_model": "anthropic:claude-opus-5-5-high",
+    "stage2b_frontier_architect_worker_id": "b1c901b8-746c-40e9-a664-449af687422d"
+  },
+  "domain": "pure_mathematics.number_theory.diophantine_approximation_euler_gamma",
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": true,
+    "final_target_proved": false,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "note": "Aletheia v9.1.1 Sprint #52 tri-provider discovery & obstruction bundle (GPT-6.2 Astra Ultra 01a229df + Claude Opus 5.5 High #78 + isolated Google Gemini b25242ae; retrospective R-51-1..R-51-4 human-approved; opus_calls_used=1, paid_calls_used=0, lean_build_triggered=False, 5 LitGraphs / 25 sources / 20 verified segments). Zero new Zone-B conjectures minted; 34 verified barriers compiled. Explicitly preserves Astra's coupled companion-Wronskian quotient and all-n Type-II log-Macdonald arithmetic as DEFERRED_NOT_REFUTED.",
+    "release_eligible": false
+  },
+  "newly_proved_theorems_and_refutations": {
+    "lakatos_self_refutations": [
+      {
+        "naive_hypothesis": "Gemini Field-11 CONJ-912: bivariate Sondow-Siegel ideals have K_eff=2*d_s+1 prime-log collapse with quadratic N=(d_s+1)^2 surplus and sub-threshold Bombieri-Vaaler tax tau_BV=o(1).",
+        "refuted_by": "THM-M48-3 & THM-M48-4 (Probes 48B/48C + Astra/Opus/Gemini tri-provider consensus): 2*d_s+1 is the exact total integral rank ceiling (C(d_s,2) dims lie identically in Im(D_n) subset ker(I)), tau_BV=0.096 at (40,6) was 100% zero-integral pollution (r=zdim=15, q=0), and clean quotient B_{d_s} suffers zdim=r-2 and NET <= -1.665. CONJ-912 permanently retired as CRF2."
+      },
+      {
+        "naive_hypothesis": "Opus Backup Route #2: taking d_s ~ 2.5 sqrt(n/ln n) gives N/K >= 6 on bivariate Sondow ideals with e^{o(n)} Archimedean loss.",
+        "refuted_by": "THM-M48-3 (conceded by Opus #53): effective rank is <= 2*d_s+1 (not (d_s+1)^2), and even asymmetric or d-dimensional product kernels collapse to d*d_s+1."
+      },
+      {
+        "naive_hypothesis": "Opus Flagship Part (b): fixed-prime Volkenborn p-adic / global adelic Sondow moment forms can achieve positive margin nu_p(M) > 0 for Diamond-Morita gamma_p^x or global (gamma, gamma_p^x).",
+        "refuted_by": "THM-M48-2 (Probe 48A b0886102 + Gemini Z_q-Vandermonde theorem d0cff83c): floor(M/p) duplicate columns, max nu_form=-0.016948 (global -6.528), and unconditional Z_q-Vandermonde lower bound ln H >= (J/2-o(J))ln(q_max) >> J ln p."
+      },
+      {
+        "naive_hypothesis": "Non-product kernel 1/((1-xy)(-ln x)) escapes THM-M48-3 while remaining inside Q + Q*gamma + sum Q*ln(p).",
+        "refuted_by": "Suite 3 (9d6fa89e, 50 dps err=0.0): int_{[0,1]^2} (1-x)(1-y)/((1-xy)(-ln x)) dx dy = sum_{k>=2} 2*ln(k)/(k*(k^2-1)), injecting odd-zeta-derivative / Glaisher-Kinkelin constants outside Q + Q*gamma + sum Q*ln(p)."
+      },
+      {
+        "naive_hypothesis": "Initial Stage-0 THM-M49-1 phrasing: CDT / Bost-Charles proves gamma notin Q iff gamma in Frac(G), and fixed lambda_p(z) has tau_den=2.0.",
+        "refuted_by": "Tri-provider Stage-2b audit (Astra 01a226c3, Opus #60, Gemini b31e4588): Fischler-Rivoal Thm 2 characterizes holonomic G-representation (not irrationality proofs, leaving non-holonomic CDT contrapositive open), and d_n*lambda_{p,n} in Z gives tau_den(lambda_p)<=1.0 (measured 0.947 at N=60)."
+      },
+      {
+        "naive_hypothesis": "Switching from Aptekarev confluent r_n ~ e^{-2*sqrt(2n)}*q_n to the non-confluent slope-0 16^{-n} third mode Y_n escapes Birkhoff-Trjitzinsky confluence to yield an exponential form for gamma.",
+        "refuted_by": "All-n creative-telescoping proof (Suite 2, 177f2c48): Y_n = q_n*(gamma+E_1(1)) - p_n - s_n*e^{-1} fails gamma-isolation (3-term finite-point form in Siegel-Shidlovskii-independent (Ein(1),e^{-1})) and retains slope-2 integer heights ln(|Y_400|*q_400)=+3461.78."
+      },
+      {
+        "naive_hypothesis": "Opus Stage-2b rational-shadow frontier: non-product single-log kernels 1/((1-xy)(-ln x)) or (1/(1-xy))*(1/(-ln x)-1/(1-x)) bypass THM-M48-3 to produce a log-free rational shadow of Sondow F.",
+        "refuted_by": "Probe 49C (220851eb) & Suite 3 (177f2c48): literal K_1 forces (1-x)|P and q(P)==0 identically via Frullani; pole-regularized K_1* has full-rank Cauchy pole matrix {1/(p-d)} forcing (1-xy)|P identically and collapsing 2D -> 1D Vacca/Ser space with alpha_{p-1}=0 for all primes p in (N/2,N]."
+      },
+      {
+        "naive_hypothesis": "Aletheia 9.0 ab_multiray_with_labyrintha_ranker (+0.151 surplus, green_gap=1.151) achieves genuine multi-ray Angelesco equilibrium detachment beating the tau=1 denominator wall.",
+        "refuted_by": "Probe 50A (d68166a0) + Suite 1 (86529c10): C_off=+2.0 > C_jj=1.0 yields an indefinite matrix with eigenvalues [-1,-1,5] (violating PSD -1/(m-1)<=c<=1) and non-integer alpha=2.48; under physical Angelesco C_off=+0.5 ([0.5,0.5,2.0]), green_gap_0 collapses from +1.151 to +0.135. Separately, Astra caught mp.euler target-digit leakage in invention_engine.py:550 (_eval_cmf_recurrence_genome)."
+      },
+      {
+        "naive_hypothesis": "Physical 2-ray Laguerre-Angelesco pushing (detaching ray 0 off the origin) yields exponentially convergent Type-II or Type-I rational approximations to gamma.",
+        "refuted_by": "THM-M50-1 (Astra 01a227ed + isolated Gemini aa417c1d + Probe 50B b4905920 + Suite 1 86529c10): exact all-N probabilistic identity R_N/Q_N = E[log(U_N/(1-U_N))] proves convergence to log((m1-m0/kappa)/(m0(1+1/kappa))) (O(1/N) even if oracle-tuned) or divergence as -(1/2)ln N / -ln N; Type-I kills gamma (j=0) or leaks ln(kappa)/diverges at kappa=1 (j=1..N-1)."
+      },
+      {
+        "naive_hypothesis": "Two-scale Brent-McMillan Bessel cancellation A_s = (s+1)T(2^s)-sT(2^{s+1}) or dyadic non-holonomic CDT test h_n = (n+1)H_{2^n}-nH_{2^{n+1}} beats the denominator wall for gamma.",
+        "refuted_by": "THM-M50-2 (Astra 01a227ed + Opus #63 + Gemini aa417c1d + Probe 50B b4905920 + Suite 2 86529c10): Candidate A has exponent 4 decay but primitive height ln(q_s)/x ~ 36 ln x -> 187.80 (17,340 bits at x=64); Candidate B proves non-D-finiteness with analytic radius 2 via infinitely many Euler-Maclaurin double poles at z=2^k, yet isolated primes p in (2^n,2^{n+1}] force v_p(h_n)=-1 and superexponential ln den(h_n) >= theta(2^{n+1})-theta(2^n) ~ 2^n."
+      },
+      {
+        "naive_hypothesis": "Nikishin hierarchical Cauchy-transform MOPs (C_off=-1/2), log(x)-weighted MOPs over Q+Q*gamma, or Van Assche-Yakubovich Macdonald MOPs escape THM-M50-1 hard-edge collapse for gamma.",
+        "refuted_by": "THM-M51-1 (Astra 01a2286f + Opus #72 + Gemini e0d7fc6a + Suite 2 315f45aa): Macdonald gives exact R_N/Q_N=-H_N for all even N>=2; exponential Nikishin gives alternating R_{2n}/Q_{2n}=(-1)^{n-1}(H_n+H_{2n})/C(2n,n)->0 (gamma-blind); formal log-Laguerre gives exact -H_n, +3H_n, -2H_n; cubic 3-star decouples mod 3."
+      },
+      {
+        "naive_hypothesis": "The r=3 complex-conjugate linear star density factor Q_2(t) is strictly positive on [0,1] for all (n0, m, kappa), yielding an all-N probabilistic saddle limit.",
+        "refuted_by": "Astra 01a2286f + Suite 2 (315f45aa): exact rational arithmetic at (n0, m, kappa)=(181, 30, 4) yields Q_2(1/2) = -1.217147e+36 < 0, refuting universal positivity on [0,1] and keeping sign-changing r=3 stars honestly DEFERRED_NOT_REFUTED."
+      },
+      {
+        "naive_hypothesis": "Scalar diagonal [n/n] Pade of B(z)/A(z) or [m/m] Ismail Stieltjes Pade of K_0(2x)/K_1(2x) achieves factorial-reduced exponential convergence beating primitive denominator height.",
+        "refuted_by": "THM-M51-2 (Astra 01a2286f + Opus #72 + Gemini e0d7fc6a + Suite 3 315f45aa): B/A Pade satisfies Fourier-Bessel height >= (n!)^2/C^n (1,211-bit two-scale q at x=8, n=12) + nonzero fixed-scale bias; K_0(w)/K_1(w) converges only root-exponentially at exact rate 4*sqrt(2w)=8*sqrt(x)."
+      },
+      {
+        "naive_hypothesis": "Initial Aletheia v9.1 patch to invention_engine.py completely closed all false-hit paths in CMF and paired-form gates.",
+        "refuted_by": "Astra 01a2286f executable counterexamples: line 614 accepted string 'False' as True (returning strict_hit=True on Fibonacci limit 1/phi) and line 959 accepted uniform < 1 on rational 1/2 (q=2k+1, p=k) as proves_irrationality=True. Both fixed and regression-tested in Aletheia v9.1.1 (15/15 pytest green)."
+      },
+      {
+        "naive_hypothesis": "Probe 52A / Opus initial Wronskian obstruction: substituting asymptotic (S_{K0}, S_{K1}) into the Wronskian identity leaves an uneliminable transcendental factor e^{2x}/sqrt(pi*x).",
+        "refuted_by": "Astra 01a229df & isolated Gemini b25242ae + Suite 1: dividing by the companion Wronskian 2x(A K_1 + x A' K_0) = 1 cancels e^{2x}/sqrt(pi*x) identically into gamma+ln(x)=(B*rho+xB'-A/(2x))/(A*rho+xA') with rho=K_1(2x)/K_0(2x)=S_{K1}/S_{K0}, preserving coupled Bessel approximation as DEFERRED_NOT_REFUTED."
+      },
+      {
+        "naive_hypothesis": "Along the sign-changing r=3 linear-star ray (6m+1, m, 4), R_N/Q_N smoothly diverges to -infinity like -ln(N) because the sign change is crushed by (1-t)^{n0}.",
+        "refuted_by": "Astra 01a229df + Suite 2 exact rational verification: conjugate saddles u_+-=(63+-i*sqrt(63))/64 with b=(64/63)^{7/2}>1 drive exponentially growing oscillations of BOTH signs, flipping R_N/Q_N from -4.80 at m=40 to +75.61454334 at (1201, 200, 4) (disproving convergence of the full ray while refuting the naive -ln N law)."
+      }
+    ],
+    "note": "Strictly separated from open atomic conjectures (CRF2 compliance); independently verified across 4 suites with exact Sturm certification and zero target-digit oracle.",
+    "proved_theorems": [
+      {
+        "id": "THM-M48-1",
+        "summary": "Classifies known gamma-carrying small-integral mechanisms into Cell G (Laplace/Meijer-G, Aptekarev Newton Gevrey slope 2.0), Cell L ([0,1] Sondow, private-prime log-rank >= pi(2n)-pi(n)), Cell A (Automorphic/CM gamma-cancellation verified symbolically & at 65 dps on D in {-3,-4,-7,-8}, max diff 7.12168e-66), Cell P (Adelic Disjointness v_p(z)>1/(p-1) vs v_p(z)<=0 + Localization Lemma blocking p-adic transfer to real gamma notin Q without gamma_p=r), and Filter F (gamma_{F_q[T]}=1/2 in Q). Open Cell 5 frontier: irregular-singular Arakelov-Bost holonomy beyond R_p=1.",
+        "title": "Gamma-Factor (partial_s) Localization Classification (Cells G/L/A/P + Function-Field Filter F)"
+      },
+      {
+        "id": "THM-M48-2",
+        "summary": "Proves Psi_p^x(pm+1)==Psi_p^x(pm) generates an exact floor(M/p)-dim duplicate kernel (N_eff=M+1-floor(M/p)); kills all split, pooled, and global R_p==R_inf aligned Volkenborn forms across p in {2,3,5}, M in {12..32} (max nu_form=-0.016948, global -6.528, Probe 48A b0886102); upgraded by isolated Gemini (d0cff83c) to an unconditional Z_q-Vandermonde theorem ln H_inf(c) >= (J/2-o(J))*ln(q_max) >> J*ln(p) for all fixed-p moment supports with M=O_p(J).",
+        "title": "Volkenborn Duplicate-Column Degeneracy & Unconditional Z_q-Vandermonde Height Wall"
+      },
+      {
+        "id": "THM-M48-3",
+        "summary": "Explicit injective map D_n(A)=(1-x)(1-y)(x d_x-y d_y)A-(n+1)(x-y)A splits S_{d_s}=span(B_{d_s})(+)Im(D_n) with dim Im(D_n)=C(d_s,2) subset ker(I) and dim B_{d_s}=2*d_s+1 (Probe 48C af4a1db9). Independently generalized by Astra (01a22669 Mellin-Beta), Opus (#53 k-fold IBP), and Gemini (d0cff83c 3D lexicographic descent) to arbitrary dimension d>=2 and asymmetric Beta weights: rank(I_d) <= d*d_s+1 (verified in Suite 3 9d6fa89e at h=2,3,4). Unconditionally kills CONJ-912 and Opus Backup Route #2 (d_s=O(sqrt(n/ln n))).",
+        "title": "Hyperbolic Euler-Derivation Zero-Integral Kernel Collapse & Tri-Provider d-Dimensional Asymmetric Rank Theorem"
+      },
+      {
+        "id": "THM-M48-4",
+        "summary": "Structurally (Opus #53), on any prime-log-free lattice Lambda of rank r, I takes values in Z*gamma+(1/den)*Z (rank 2), forcing zdim=r-2 zero-integral dimensions and reducing every nonzero Siegel/BV form to the rank-2 planar quotient Lambda/(Lambda cap ker I). Across all 14 clean quotient rows of B_{d_s} (n=10..50, alpha=0.33..0.70), zdim=r-2, NET <= -1.665327, and rho_V < 0 for all n>=40, alpha>=0.50 (SNF divisibility hDiff=+114.85 at n=40, ds=28).",
+        "title": "Codimension-2 Rank-2 Planar Quotient Reduction & Twin-Vise Wall on Quotient Basis B_{d_s}"
+      },
+      {
+        "id": "THM-M49-1 (Rescoped) + Probe 49C",
+        "summary": "Proves (1) holonomic G-function coefficient-ratio representation a_n/b_n->gamma requires gamma in Frac(G_Q) (Fischler-Rivoal 2014 Thm 2; non-holonomic CDT contrapositive preserved as open boundary); (2) 5A Gregory F_prime=1/z+1/ln(1-z) is non-D-finite with R_p=p^{-1/(p-1)}; (3) 5B F_Sondow notin K[[z]] for every number field K via I_2-3*I_1=3*ln(3)-41/12, A(z) fails even on the full universal cover C\\{1/4,16} (R=(2/pi)K(1/8)K(sqrt(63)/8)=3.489144, ln R=1.2497<2.0), and d_n*lambda_{p,n} in Z (tau<=1.0); (4) 5C all three Aptekarev normalizations fail (T_{pk}==1 mod p => liminf v_p/n=-1/(p-1); Borel-Aptekarev ODE has Poincare-rank-1 irregularity at z=1/4; exp(-8z/(1-4z)) retains v_p/n->-1/(p-1)); (5) Opus Probe 49C non-product single-log kernels K_1 (q==0) and K_1* (Cauchy-pole uniqueness forces (1-xy)|P, collapsing 2D->1D Vacca space).",
+        "title": "Cell-5 Holonomic CDT Scope, Unconditional 5A/5B/5C Obstructions (Universal Cover & Rank-1 Irregular ODE), and Non-Product Single-Log Collapse"
+      },
+      {
+        "id": "THM-M49-2 (Rescoped) + Aptekarev All-n Y_n",
+        "summary": "Proves for ALL n>=0 via degree-9 symbolic creative telescoping (0/0/0 overdetermined residuals) and double Beta evaluation that Y_n = int_{[0,1]^2}[x(1-x)y(1-y)]^n e^{-xy}dxdy = q_n*(gamma+E_1(1)) - p_n - s_n*e^{-1} ~ (pi*e^{-1/4}/(4n))*16^{-n} (correcting Aptekarev 2009 eq. 9 sign/factor, matching Hessami Pilehrood^2 2013 Prop. 2), closing direct 2-term small-form irrationality on raw r_n (divergent) and Y_n (fails gamma-isolation; (Ein(1),e^{-1}) already independent by Siegel-Shidlovskii 1959). Independently proves positive-log MRS identity U(t)-t/2==-1 on [0,4] (err 1.02e-56), giving conditional deficit -tau_G+O(n^{-1/2}) for single-ray e^{-t} forms with proved o(n) separation and effective clearing cost tau_G>0.",
+        "title": "All-n Creative-Telescoping Proof of Aptekarev Third Mode Y_n & Single-Ray Rapid-Decay MRS Equilibrium Identity"
+      },
+      {
+        "id": "THM-V9-S48-C3 (Aletheia 9.0 + Astra 01a22795, independently audited in Suite 3)",
+        "summary": "All-K Hermite/Jacobi determinant identity det[Lambda_t(z^c)] = det(B_{T^c, 0..s-r-1}) / (det(B) * prod(2K-1-c)) > 0 plus two disjoint isolated-prime sets P_1=(U/2,U] and P_2=(U/3,n] prove unconditionally rank_Q(A_log) = 2*d_s+1 and ker(A_log)=Im(D_n) for all d_s <= (2/3-eps)*n/ln(n). Independently verified in exact QQ across all 7/7 subsets at K=4 and all 15/15 subsets at K=5 in Sprint #50 Suite 3 (86529c10).",
+        "title": "Double-Pole Gap-Moment Determinant Identity & Unconditional Resolution of Sprint #48 Prime-Log Row-Rank Sub-Lemma"
+      },
+      {
+        "id": "THM-M50-1",
+        "summary": "Proves (1) m x m C=(1-c)I+c*11^T is PSD iff -1/(m-1)<=c<=1, exposing v9's C_off=+2.0 ([-1,-1,5]) + alpha=2.48 artifact; (2) for ALL n0>=0, n1>=1, kappa>0, shifted Type-II 2-ray Laguerre-Angelesco polynomials satisfy G'(t)=C(t-c)(1-t)^{n0}(t+1/kappa)^{n1-1} (-1/kappa<c<0, C>0) and exact identity R_N/Q_N = E[log(U_N/(1-U_N))] (err <= 1.02e-56 across 13 nullspaces + 4 independent points), forcing convergence to log((m1-m0/kappa)/(m0(1+1/kappa))) (O(1/N) even oracle-tuned) or divergence as -(1/2)ln N / -ln N; (3) Type-I standard j=0..N-2 kills gamma identically (12/12) and shifted j=1..N-1 leaks ln(kappa) or grows at kappa=1. Scoped to collinear 2-ray real Laguerre-Angelesco; leaves Nikishin, log(x)-MOPs, complex rays, mixed Type I/II, and r>=3 rational forms open.",
+        "title": "Non-PSD Multi-Ray Artifact Audit & Exact All-N 2-Ray Laguerre-Angelesco Type-II Probabilistic Limit / Type-I Obstruction"
+      },
+      {
+        "id": "THM-M50-2",
+        "summary": "Proves (1) Candidate A A_s=(s+1)T(2^s)-sT(2^{s+1}) cancels log x identically with oracle-free decay (s+1)*pi*e^{-4x} (exponent 4), yet primitive height explodes ln(q_s)/x ~ 36 ln x -> 187.80 (17,340 bits at x=64); (2) Candidate B h_n=(n+1)H_{2^n}-nH_{2^{n+1}}, Q=1/(1-z), H=sum h_n z^n achieves analytic continuation radius 2 > 1 and unconditional non-D-finiteness of aQ-bH (b!=0) via infinitely many nonzero Euler-Maclaurin double poles at z=2^k (k in {1} U 2N), yet every prime p in (2^n,2^{n+1}] has v_p(h_n)=-1 (verified 100% n=1..11), forcing superexponential log den(h_n) >= theta(2^{n+1})-theta(2^n) ~ 2^n (actual 2.0022*2^n), defeating CDT. Polynomial M(n) and sparse H_a+H_b-H_{ab} also fail.",
+        "title": "Two-Scale Brent-McMillan Bessel Height Wall & Dyadic Non-Holonomic CDT Superexponential Denominator Obstruction"
+      },
+      {
+        "id": "THM-M51-1",
+        "summary": "Proves unconditionally: (a) Van Assche-Yakubovich shifted Type-II Macdonald (2K_0(2sqrt(x)), 2sqrt(x)K_1(2sqrt(x))) satisfies b_k=(-1)^k C(N,k)/(k+1), Q_N=1/(N+1), and R_N/Q_N=-H_N for ALL even N=2n>=2 (verified N=4..20); (b) shifted Type-II 2-level exponential Nikishin (e^{-x},E_1(x)) satisfies R_{2n}/Q_{2n}=(-1)^{n-1}(H_n+H_{2n})/C(2n,n) -> 0 for ALL n>=1 (verified QQ n=1..7, e.g. n=4: -4033/58800), while int x^k e^{-x}E_1(x)dx in Q+Q*ln 2 is gamma-blind; (c) formal Q+Q*T log-Laguerre yields exact ratios -H_n (Type-I), +3H_n (diagonal Type-II s=n), and -2H_n (shifted Type-II s=0) for ALL n>=1, plus Type-I log-Macdonald collapse (verified n<=8); (d) cubic 3-star z^2 e^{-kappa z^3} decouples mod 3 (z->omega*z) and 6 Probe 51A r=3 linear stars fail, while Astra exact counterexample (n0=181,m=30,kappa=4) gives Q_2(1/2)=-1.217147e+36 < 0 refuting universal positivity of G_prime on [0,1].",
+        "title": "All-N Macdonald (-H_N), Alternating Exponential Nikishin ((-1)^{n-1}(H_n+H_{2n})/C(2n,n)), Formal Log-Laguerre Mellin Ratios, & Exact r=3 Star Positivity Counterexample"
+      },
+      {
+        "id": "THM-M51-2",
+        "summary": "Proves unconditionally: (a) radial Dirichlet Fourier-Bessel expansion B(z)/(zA(z))=sum 8/(j_l^4 J_1(j_l)^2 (1+4z/j_l^2)) forces normalized [n/n] Pade denominator Q_n(z)=prod(1+theta_i z) to satisfy 0<[z^n]Q_n<=prod 4/j_i^2 <= C^n/(n!)^2, giving primitive polynomial height >= (n!)^2/C^n for ALL n>=1 (617 bits at n=12; fresh odd n=5,7,9 verified), while fixed x=2^s retains nonzero bias (s+1)D(x)-sD(2x)>0 (two-scale x=8, n=12: 1,211-bit q, ln(q*err)=+821.63); (b) exact slit-plane Stieltjes representation 1-K_0(w)/K_1(w)=int_0^inf dt/((w+t)t(K_1(t)^2+pi^2 I_1(t)^2)) proves lim_{m->inf}(-ln|err_m(w)|)/sqrt(m) = 4*sqrt(2w) = 8*sqrt(x) for every fixed w=2x>0 (zero exponential rate in m; odd m=5..11 verified), contrasting with entire Gauss CF I_0(2)/I_1(2) (q_14*err=5.12e-13). Preserves simultaneous Type-II Hermite-Pade at infinity for (S_I,S_K) as open.",
+        "title": "Scalar B(z)/A(z) [n/n] Pade Fourier-Bessel Polynomial Height Lower Bound & Fixed-Scale Bias, plus Ismail K_0(w)/K_1(w) Exact Root-Exponential 4*sqrt(2w) Collapse"
+      },
+      {
+        "id": "THM-M52-1",
+        "summary": "Proves unconditionally: (a) c_j=(1/2)_j^2/(2^j j!) are moments of X=UV/2 (Gamma(1/2,1)*Beta(1/2,1/2)/2) on [0,inf), proving normality for EVERY (m_I,m_K) and exact even parity Q_{2m}(-w)=Q_{2m}(w)=Q~_m(w^2), P_K(w)=P_I(-w) for ALL m>=1 (verified m<=9; ln(q*err_K)=+222.79 at m=9, w=4); (b) 4th-order ODE Type-I (A,A',B,B') at z=0 has unique closed-form binomial solution v_j=(1/(j+1))C(h,j)C(2h-j,h) (h=2n+1), exact vanishing order 4n+3, and O(n log n)-bit height for ALL n>=1 (verified n=1..6; known specialization of Mahler 1968 / Siegel-Shidlovskii), yet cannot isolate gamma from (K_0(2),K_1(2)); (c) dividing the Wronskian by 2x(A K_1 + x A' K_0)=1 cancels e^{2x}/sqrt(pi*x) identically into gamma+ln(x)=(B*rho+xB'-A/(2x))/(A*rho+xA') (verified err<1e-50), preserving coupled Bessel approximation honestly DEFERRED_NOT_REFUTED.",
+        "title": "All-Multi-Index Normality/Evenness of (S_I, S_K) Type-II Hermite-Pade, Exact Closed-Form 4th-Order ODE Type-I Height & Non-Isolation (Mahler 1968), & Companion-Wronskian Quotient"
+      },
+      {
+        "id": "THM-M52-2",
+        "summary": "Proves unconditionally: (a) symmetric unit r-star shifted Type-I satisfies R_d/Q_d=-H_d/r for ALL d>=1 via Mellin-Fourier inversion (conjugate-paired r=3 gives pure gamma at -H_d/3, verified d=1..7 & r=5 d=2,3); (b) linear r=3 Type-II supercritical positivity Q_2>0 on [0,1] holds for ALL h<=kappa*m via Gegenbauer C_j^m(y) zero bounds (exact Sturm-certified); (c) on subcritical ray (6m+1,m,4), conjugate saddles u_+-=(63+-i*sqrt(63))/64 with b=(64/63)^{7/2}>1 drive exponentially growing oscillations of both signs R/Q=-ln m - a/(2m)+O(b^m/m^{5/2}) (independently verified in exact rational arithmetic at (1201,200,4): R/Q=+75.61454334), plus exact Sturm witnesses (181,30,4) [1 root], (195,25,5) [2 roots], (292,17,10) [2 roots]; (d) formal Type-II log-Macdonald polynomials are normal with 2n simple positive roots for ALL n>=1 (extended-Chebyshev; arithmetic failures verified n<=7 only).",
+        "title": "All-d Symmetric r-Star Shifted Type-I (-H_d/r), All-Order Supercritical r=3 Positivity (h<=kappa*m), Wild Oscillation Divergence on Ray (6m+1,m,4), & Extended-Chebyshev Log-Macdonald Roots"
+      }
+    ]
+  },
+  "recorded_at": "2026-11-30T00:02:00+08:00",
+  "schema_version": "aletheia-pure-math-discovery-upgrade/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-911",
+      "frozen_at": "2026-11-29T05:06:01Z",
+      "known_limitations": [
+        "Fixed-fiber (a,n) Farey witnesses (including Probe 47D pure CONJ-911 M=4,6,8,10 and THM-M47-1 M=10 Babai pair) only exclude finite denominators Q | a*b*L_M; they CANNOT prove gamma not in Q because rational gamma = P/Q empties one (1,1) fiber for M >= Q (Global Rational-Hyperplane Non-Circularity Wall).",
+        "THM-M47-4 (Gemini cb6ac227, symbolically verified in Suite 2 a81df7d8) proves G_k^(2) is an exact total derivative whose span lifts ANY polynomial with d_0 >= 0 and I(D) > 0, explaining 3-term sparse witnesses and confirming G_k^(s) alone does NOT escape fixed-fiber circularity.",
+        "Probe 47D 2000-point scans + 60-digit quadrature checks strongly verify finite pure CONJ-911 witnesses, but rigorous continuous interval-subdivision proofs between sample nodes remain a separate obligation (flagged by Astra 01a2258a); M=28 d_0 dual IPM stalled at res=1.0 (only M=24 d_0 & d_1 and M=28 conditional d_1 are certified).",
+        "Both Astra (01a2258a) and Gemini (cb6ac227) strictly cap CONJ-911 at 9/12 pending a non-circular infinite explicit construction; scoped literature search through 2026-11-29 is not a certificate of global unsolvedness."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "THM-M47-2 (Probe 47D 1f964e7e + Suite 3 a81df7d8): Exact mutual-exclusion (bp_k=0 OR bm_k=0) Z3 CEGAR produced the FIRST explicit zero-LLL, zero-gamma, exact-rational-multiplier witnesses inside PURE CONJ-911 (E_k alone): M=4(+) (1-2u^3+2u^4, beta_4=151/100, err 1.67e-58) & M=4(-) global B=700 UNSAT (0.09s); complete M=6 (1,1) Unimodular Farey Pair 34/60 < gamma < 35/60 (|d|<=38,46, rat_den=1000, err 3.1e-60/3.4e-59) despite LP_w=0.507 < 1 & ln(Vol/detG)=-1.53 < 0; M=8(+) (|d|=9, err 5.51e-59) despite LP_w=0.0907; M=10(-) peeled r=3 (|d|=151, err 1.51e-59).",
+        "THM-M47-1 (Probes 47A/C + Suite 2 a81df7d8): Explicit tridiagonal harmonic-kernel sublattice Lambda_trid = span_Z{-k u^{k-1}+(2k+1)u^k-(k+1)u^{k+1}} has exact factorial index M!/(r!*lcm(r+1..M)) (2 at (4,0), 720 at (10,2), 8640 at (12,2)), unconditional coordinate-rounding bound < (sqrt(6)/4)*(M-1)*(M+2) (Astra 01a2258a fix), and sharper Babai Nearest-Plane bound < M^{3/2}/sqrt(2) (Gemini cb6ac227); first-try certified M=10 (1,1) E+G2 Farey pair (1454/2520 < gamma < 1455/2520) while M=12 dense rounding exposed a 2e-16 relative dip (-3.07e-4) caught by our 2000-pt verifier.",
+        "THM-M47-3 (Probe 47B 65178a53 + Gemini Remez/tol audit): Dual-certified BOTH d_0=0 (4.61e-5 < 1, res 9.8e-27) AND d_1=0 (0.2651 < 1, res 7.95e-25) at M=24, plus conditional d_1=0 at M=28 (0.1346 < 1, res 1.75e-25); composite-tail M=28 (24..28 all five composite) eliminated the upper-endpoint thin mode, rebounding LP_w 33.6x at matched r=6 (0.1406 -> 4.721) and to 11.694 at r=7 (true tol=1e-34 mu_peeled(28,r=6)=2.46321, LP_w >= 5.85 >> 1); free-q primitive integer widths >= 284.6..1.89e7 across K <= 1000.",
+        "THM-M47-4 (Gemini cb6ac227 + Suite 2 SymPy a81df7d8): Proved symbolically G_k^(2)(u) == d/du[u(u^{k-1}-1-(k-1)(u-1))/(-ln u)] for k=3..12 and proved universal lifting for all D with d_0>=0, I(D)>0; Remez-tightened continuous E_k+G_k^(2) capacity at M=16,r=4 is [3.6766, 3.6797] > 4 ln(1+sqrt(2))=3.5255 (catching Probe 47A's +0.418 n_cheb=100 artifact).",
+        "CLM-033 (Lean 4.29.1 pure k_core, canonical sha256 065547dd, Init only, constructive axioms [Quot.sound, propext] ONLY): machine-verifies all 4 zero-redundancy clauses (Farey exclusion for any Q | a*b*L, minimal tridiagonal annihilation k*qk=(k+1)*qk1, mutual-exclusion outward-interval soundness+tightness, and arbitrary-n Nat induction peeling cascade)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2003",
+          "date": "2003",
+          "locator": "Proc. Amer. Math. Soc. 131 (2003), 3335-3344 / arXiv:math/0209070",
+          "title": "Criteria for irrationality of Euler's constant",
+          "verified_fact": "Establishes Euler-Sondow linear forms and Beukers-type double integrals on [0,1]^2 for gamma whose rational harmonic denominators divide L_M = lcm(1..M) with zero (M, 2M] mirror-prime tax."
+        },
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2005",
+          "date": "2005",
+          "locator": "Amer. Math. Monthly 112 (2005), 61-65 / arXiv:math/0211148",
+          "title": "Double integrals for Euler's constant and ln(4/pi) and an analog of Hadjicostas's formula",
+          "verified_fact": "Provides Sondow double integrals on [0,1]^2 projected via THM-M45-1 onto 1D hyperbolic fibers D(u) + S(u)/ln u, whose minimax real capacity is dual to Markov-Krein extremal quadrature (THM-M46-1)."
+        },
+        {
+          "authors": [
+            "M. G. Krein",
+            "A. A. Nudelman"
+          ],
+          "citation_id": "KREIN-NUDELMAN-1977",
+          "date": "1977",
+          "locator": "Translations of Mathematical Monographs, Vol. 50, AMS (1977)",
+          "title": "The Markov Moment Problem and Extremal Problems",
+          "verified_fact": "Establishes canonical Markov-Krein extremal quadrature duality for Chebyshev/Stieltjes systems; applied in THM-M46-1 and THM-M46-4 to phi(u) = int_0^inf dx / ((u+x)((ln x)^2 + pi^2)) over Q_M^+."
+        },
+        {
+          "authors": [
+            "Victor Reis",
+            "Thomas Rothvoss"
+          ],
+          "citation_id": "REIS-ROTHVOSS-2023",
+          "date": "2023",
+          "locator": "FOCS 2023 / arXiv:2303.14605 [math.OC, math.MG]",
+          "title": "The Subspace Flatness Conjecture and Faster Integer Programming",
+          "verified_fact": "Establishes flt(d) = O(d log^3 d) governing convex-body lattice width; combined with THM-M42-1 and Sprint #47 global rational-hyperplane non-circularity, confirms no black-box fiber volume argument can prove gamma not in Q."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-euler-gamma-m3-sprint47-scout"
+    },
+    {
+      "conjecture_id": "CONJ-910",
+      "frozen_at": "2026-11-29T05:06:01Z",
+      "known_limitations": [
+        "Strictly subsumed by 1D CONJ-911 via Phi_M (THM-M45-1); inherits every non-circularity barrier of CONJ-911 plus pi(M) integer prime-log equations.",
+        "Unlifted ds=1 super-critical Gram cones (M >= 8) remain PROVED_DEAD_IN_SCOPE (THM-M45-2); naive RREF lifts at M=16..24 inflate height to 3.16..5.02 M."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Unchanged in Sprint #47; remains Condorcet #2 behind CONJ-911 at 9/12."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2003",
+          "date": "2003",
+          "locator": "Proc. Amer. Math. Soc. 131 (2003), 3335-3344 / arXiv:math/0209070",
+          "title": "Criteria for irrationality of Euler's constant",
+          "verified_fact": "Establishes Euler-Sondow linear forms and Beukers-type double integrals on [0,1]^2 for gamma whose rational harmonic denominators divide L_M = lcm(1..M) with zero (M, 2M] mirror-prime tax."
+        },
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2005",
+          "date": "2005",
+          "locator": "Amer. Math. Monthly 112 (2005), 61-65 / arXiv:math/0211148",
+          "title": "Double integrals for Euler's constant and ln(4/pi) and an analog of Hadjicostas's formula",
+          "verified_fact": "Provides Sondow double integrals on [0,1]^2 projected via THM-M45-1 onto 1D hyperbolic fibers D(u) + S(u)/ln u, whose minimax real capacity is dual to Markov-Krein extremal quadrature (THM-M46-1)."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-euler-gamma-m3-sprint47-scout"
+    },
+    {
+      "conjecture_id": "CONJ-502-r3",
+      "frozen_at": "2026-11-29T05:06:01Z",
+      "known_limitations": [
+        "Sprint #42 105-dps SDP records 2.1792 (M=44) and 2.0953 (M=48) remain 0.455..0.539 below L^2 Robin 2.6339 with no asymptotic SOS proof.",
+        "Continuous real 1D L^1 capacity alone does not resolve discrete non-vanishing (THM-M42-1)."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Unchanged in Sprint #47; retained at 9/12 (#3)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2003",
+          "date": "2003",
+          "locator": "Proc. Amer. Math. Soc. 131 (2003), 3335-3344 / arXiv:math/0209070",
+          "title": "Criteria for irrationality of Euler's constant",
+          "verified_fact": "Establishes Euler-Sondow linear forms and Beukers-type double integrals on [0,1]^2 for gamma whose rational harmonic denominators divide L_M = lcm(1..M) with zero (M, 2M] mirror-prime tax."
+        },
+        {
+          "authors": [
+            "Jacques Binet"
+          ],
+          "citation_id": "BINET-1839",
+          "date": "1839",
+          "locator": "J. Ecole Polytech. 16 (1839), 123-343",
+          "title": "Memoire sur les integrales definies euleriennes et sur leur application a la theorie des suites",
+          "verified_fact": "Classical harmonic/digamma integral representations underlying shifted Markov-Lukacs capacity benchmarks."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-euler-gamma-m3-sprint47-scout"
+    },
+    {
+      "conjecture_id": "CONJ-601-r2",
+      "frozen_at": "2026-11-29T05:06:01Z",
+      "known_limitations": [
+        "THM-M42-1 and Lean CLM-028(iii) prove the planar half embeds ||a L_{M-1} gamma|| circularity."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Unchanged in Sprint #47; retained at 9/12 (#4)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2003",
+          "date": "2003",
+          "locator": "Proc. Amer. Math. Soc. 131 (2003), 3335-3344 / arXiv:math/0209070",
+          "title": "Criteria for irrationality of Euler's constant",
+          "verified_fact": "Establishes Euler-Sondow linear forms and Beukers-type double integrals on [0,1]^2 for gamma whose rational harmonic denominators divide L_M = lcm(1..M) with zero (M, 2M] mirror-prime tax."
+        },
+        {
+          "authors": [
+            "Victor Reis",
+            "Thomas Rothvoss"
+          ],
+          "citation_id": "REIS-ROTHVOSS-2023",
+          "date": "2023",
+          "locator": "FOCS 2023 / arXiv:2303.14605 [math.OC, math.MG]",
+          "title": "The Subspace Flatness Conjecture and Faster Integer Programming",
+          "verified_fact": "Establishes flt(d) = O(d log^3 d) governing convex-body lattice width; combined with THM-M42-1 and Sprint #47 global rational-hyperplane non-circularity, confirms no black-box fiber volume argument can prove gamma not in Q."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-euler-gamma-m3-sprint47-scout"
+    },
+    {
+      "conjecture_id": "CONJ-603-r2",
+      "frozen_at": "2026-11-29T05:06:01Z",
+      "known_limitations": [
+        "Sprint #43 Pre-Probe 43B showed 4/4 wavelet-minor rank failures at M <= 24 and 6/6 Siegel Gamma-flooding failures."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Unchanged in Sprint #47; retained at 8/12 (#5)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Jonathan Sondow"
+          ],
+          "citation_id": "SONDOW-2003",
+          "date": "2003",
+          "locator": "Proc. Amer. Math. Soc. 131 (2003), 3335-3344 / arXiv:math/0209070",
+          "title": "Criteria for irrationality of Euler's constant",
+          "verified_fact": "Establishes Euler-Sondow linear forms and Beukers-type double integrals on [0,1]^2 for gamma whose rational harmonic denominators divide L_M = lcm(1..M) with zero (M, 2M] mirror-prime tax."
+        },
+        {
+          "authors": [
+            "Victor Reis",
+            "Thomas Rothvoss"
+          ],
+          "citation_id": "REIS-ROTHVOSS-2023",
+          "date": "2023",
+          "locator": "FOCS 2023 / arXiv:2303.14605 [math.OC, math.MG]",
+          "title": "The Subspace Flatness Conjecture and Faster Integer Programming",
+          "verified_fact": "Establishes flt(d) = O(d log^3 d) governing convex-body lattice width; combined with THM-M42-1 and Sprint #47 global rational-hyperplane non-circularity, confirms no black-box fiber volume argument can prove gamma not in Q."
+        },
+        {
+          "authors": [
+            "Enrico Bombieri",
+            "Jeffrey D. Vaaler"
+          ],
+          "citation_id": "BOMBIERI-VAALER-1983",
+          "date": "1983",
+          "locator": "Inventiones Mathematicae 73 (1983), 11-32",
+          "title": "On Siegel's Lemma",
+          "verified_fact": "Bounds successive minima of integer kernels; underpins both residual fiber bounds and Gemini's Sprint #48 Field-11 signed Sondow-Siegel rank-2 scout."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:stage2a-euler-gamma-m3-sprint47-scout"
+    }
+  ],
+  "stage2b_debate_audit": {
+    "audited_at": "2026-11-29T05:06:01Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-911",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 4,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-471",
+          "OBJ-472",
+          "OBJ-473",
+          "OBJ-474"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-910",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 1,
+        "pairwise_wins": 3,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-502-r3",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 2,
+        "pairwise_wins": 2,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-601-r2",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 3,
+        "pairwise_wins": 1,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-603-r2",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 4,
+        "pairwise_wins": 0,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": true,
+    "debate_id": "euler-gamma-m3-sprint47-astra-gemini-stage2b-20261129",
+    "killed_candidates": [],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 0,
+      "deferred": 0,
+      "rejected": 0,
+      "repaired": 4
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-911",
+      "CONJ-910",
+      "CONJ-502-r3",
+      "CONJ-601-r2",
+      "CONJ-603-r2"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "openai:gpt-6.2-astra:council=01a22588-44e9-78f3-a3e8-3863cc440578+prosecutor=01a2258a-4fb9-7591-9018-e59d3f413152",
+    "blue_team_provider_model": "openai:gpt-6.2-astra",
+    "candidate_ids": [
+      "CONJ-911",
+      "CONJ-910",
+      "CONJ-502-r3",
+      "CONJ-601-r2",
+      "CONJ-603-r2"
+    ],
+    "debate_id": "euler-gamma-m3-sprint47-astra-gemini-stage2b-20261129",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "THM_M47_1_sqrt6_M2_tail_bug",
+        "blocking_for_promotion": false,
+        "closing_note": "Repaired in full and verified in Suite 2 (a81df7d8): replaced by Astra's exact unconditional bound rho_trid(M,r) < (sqrt(6)/4)(M-1)(M+2) plus Gemini's exact factorial index M!/(r!*lcm(r+1..M)) and sharper O(M^{3/2}) Babai Nearest-Plane bound rho_NP < M^{3/2}/sqrt(2).",
+        "concrete_witness": "Both Prosecutor Astra (01a2258a) and isolated Red-Team Gemini (cb6ac227) independently caught that the draft strict upper bound rho_trid(M, 0) < (sqrt(6)/4) M^2 fails asymptotically for M >= e^{12} due to a divergent logarithmic excess ~ (1/(8*sqrt(6))) ln M over (sqrt(6)/4)(M^2 - 1).",
+        "conjecture_id": "CONJ-911",
+        "final_status": "repaired",
+        "obj_id": "OBJ-471",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "G2_universal_lift_circular",
+        "blocking_for_promotion": false,
+        "closing_note": "Accepted in full: THM-M47-4 total-derivative identity verified symbolically in Suite 2 (SymPy exact 0 for k=3..12), Remez M=16 capacity [3.6766, 3.6797] recorded honestly, and CONJ-911 strictly capped at 9/12 with Sprint #48 pivoting to genuinely non-circular constructions (Astra 3-monomial collocation & Gemini Field-11 signed Sondow-Siegel rank-2 scout).",
+        "concrete_witness": "Both Prosecutor Astra (01a2258a: 3-term Diophantine line diagnosis) and Gemini (cb6ac227: exact total-derivative collapse & 6-line Universal Lifting Theorem THM-M47-4) proved that G_k^(2) lifts ANY polynomial with d_0 >= 0 and I(D) > 0, so G_k^(2) alone does NOT escape fixed-fiber circularity; Gemini also caught Probe 47A's +0.418 under-sampling inflation at M=16 (4.098 -> Remez [3.6766, 3.6797]).",
+        "conjecture_id": "CONJ-911",
+        "final_status": "repaired",
+        "obj_id": "OBJ-472",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "S47_C1_sampled_pos_and_M28",
+        "blocking_for_promotion": false,
+        "closing_note": "Accepted in full: S47_C1 kept honestly as DEFERRED_NOT_REFUTED matching Prosecutor Astra, both 33.6x (matched r=6) and >= 40x (tol-corrected r=7) rebound ratios reported transparently, M=28 d_0 stall explicitly documented, and rigorous interval-subdivision certification queued in Sprint #48 Option B.",
+        "concrete_witness": "Prosecutor Astra (01a2258a) flagged that 2000-pt scans + 60-digit quadrature do not yet constitute a continuous interval-subdivision proof between nodes, that M=28 matched-r=6 rebound is 33.6x (83.1x crosses r=6->7), and that M=28 d_0 dual IPM stalled at res=1.0; Gemini (cb6ac227) also caught probe47b's tol=1e-26 floor at M=28,r=6 (true tol=1e-34 mu_peeled=2.46321, LP_w >= 5.85).",
+        "conjecture_id": "CONJ-911",
+        "final_status": "repaired",
+        "obj_id": "OBJ-473",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      },
+      {
+        "axis_or_gate": "CLM033_min_c2_and_ind_c4",
+        "blocking_for_promotion": false,
+        "closing_note": "All three tightenings applied before final Gate K: CLM-033 machine_verified in Lean 4.29.1 pure k_core (canonical sha256 065547dd, Init only, spec_harness_bound=true, purely constructive axioms [Quot.sound, propext] ONLY, zero Classical.choice).",
+        "concrete_witness": "Council Astra (01a22588) recommended tightening CLM-033 Clause (ii) by eliminating L into k*qk=(k+1)*qk1, Gemini (cb6ac227) suggested strengthening Clause (iv) to arbitrary-n Nat strong induction covering the entire THM-M46-4 peeling cascade, and Suite 4 caught a Classical.choice leak from omega closing a conjunction.",
+        "conjecture_id": "CONJ-911",
+        "final_status": "repaired",
+        "obj_id": "OBJ-474",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-911",
+        "candidate_b": "CONJ-910",
+        "decisive_witness": "Strict inclusion CONJ-910 => CONJ-911 reinforced by Probe 47D first certified pure CONJ-911 integer witnesses & M=6 Farey pair (34/60 < gamma < 35/60), M=24 d_0=d_1=0 peeling, and M=28 composite-tail rebound.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-911"
+      },
+      {
+        "candidate_a": "CONJ-911",
+        "candidate_b": "CONJ-502-r3",
+        "decisive_witness": "CONJ-911 (9/12) directly implies gamma not in Q, surpasses CONJ-502-r3's real SDP rate (2.463 at M=28 peeled / 2.506 at M=24 vs 2.179 at M=44), and now holds explicit pure integer witnesses at M=4,6,8,10.",
+        "margin": "CLEAR",
+        "winner": "CONJ-911"
+      },
+      {
+        "candidate_a": "CONJ-911",
+        "candidate_b": "CONJ-601-r2",
+        "decisive_witness": "CONJ-911 (9/12) admits explicit finite integer witnesses and direct non-circular collocation tests (Astra 01a22588), whereas CONJ-601-r2 (9/12) is directly embedded in THM-M42-1 flatness circularity.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-911"
+      },
+      {
+        "candidate_a": "CONJ-911",
+        "candidate_b": "CONJ-603-r2",
+        "decisive_witness": "CONJ-911 (9/12) targets gamma not in Q with explicit pure integer witnesses M=4..10, outranking gamma-free CONJ-603-r2 (8/12).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-911"
+      },
+      {
+        "candidate_a": "CONJ-910",
+        "candidate_b": "CONJ-502-r3",
+        "decisive_witness": "CONJ-910 (9/12, V4=2) directly implies gamma not in Q with exact Sylvester ZZ PD lifts (M=16..24), outranking real-only CONJ-502-r3 (9/12, V4=1).",
+        "margin": "CLEAR",
+        "winner": "CONJ-910"
+      },
+      {
+        "candidate_a": "CONJ-910",
+        "candidate_b": "CONJ-601-r2",
+        "decisive_witness": "CONJ-910 (9/12) bypasses THM-M42-1 planar circularity via 2D pointwise positivity.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-910"
+      },
+      {
+        "candidate_a": "CONJ-910",
+        "candidate_b": "CONJ-603-r2",
+        "decisive_witness": "CONJ-910 (9/12, V4=2) directly targets gamma not in Q, outranking gamma-free CONJ-603-r2 (8/12).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-910"
+      },
+      {
+        "candidate_a": "CONJ-502-r3",
+        "candidate_b": "CONJ-601-r2",
+        "decisive_witness": "CONJ-502-r3 (9/12, V5=2) has zero circularity and 105-dps M=44/48 witnesses, outranking circular CONJ-601-r2 (9/12, V5=1).",
+        "margin": "CLEAR",
+        "winner": "CONJ-502-r3"
+      },
+      {
+        "candidate_a": "CONJ-502-r3",
+        "candidate_b": "CONJ-603-r2",
+        "decisive_witness": "CONJ-502-r3 (9/12) has zero falsifications, whereas CONJ-603-r2 (8/12) suffered 4/4 wavelet-minor rank failures.",
+        "margin": "CLEAR",
+        "winner": "CONJ-502-r3"
+      },
+      {
+        "candidate_a": "CONJ-601-r2",
+        "candidate_b": "CONJ-603-r2",
+        "decisive_witness": "CONJ-601-r2 (9/12, V4=2) targets gamma not in Q without wavelet rank failures, outranking gamma-free CONJ-603-r2 (8/12).",
+        "margin": "CLEAR",
+        "winner": "CONJ-601-r2"
+      }
+    ],
+    "recorded_at": "2026-11-29T05:06:01Z",
+    "red_response_id": "google:gemini-4-neon:subagent=cb6ac227-030a-4ced-9893-657f7c2c8c70",
+    "red_team_provider_model": "google:gemini-4-neon",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-502-r3": "a3e615b16a8f65f559287cdd5f78ada64c1018e2f2f9425ab4a77cc92a0c77be",
+      "CONJ-601-r2": "346545003d001825bbdf796f7c4dd53789f27318795eaadb80f7820c37a23ee3",
+      "CONJ-603-r2": "83670d99c502d74c8a308c29d31b986cc0785fb096f072b5bbfe516f1e098c5c",
+      "CONJ-910": "e63756099d61106ae8696a9d1a74fc2b3ba13006868732d571725d8ac252efdd",
+      "CONJ-911": "9390b21ef9fe971e975c94030fa7e15f07e23b798baaf939427e657787668987"
+    }
+  },
+  "upgrade_id": "euler-gamma-m3-sprint49-20261129",
+  "valuations": [
+    {
+      "candidate_sha256": "5a58e43d46eb61f89f47ffd703e4e4791a7c5dbd4206dcb380da3a2a2296552b",
+      "conjecture_id": "CONJ-911",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-29T05:06:01Z",
+      "evaluator_model": "aletheia:stage2-cross-provider-astra-gemini-sprint47",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-29T05:06:01Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-911",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "9390b21ef9fe971e975c94030fa7e15f07e23b798baaf939427e657787668987",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Fixed-fiber (a,n) Farey constructions only rule out finite denominators Q | a*b*L_M and cannot prove gamma not in Q.",
+          "THM-M47-4 proves G_k^(2) universal lifting reduces liftability to I(D) > 0, leaving non-circular infinite D_M generation open.",
+          "Sprint #48 targets two concrete non-circular routes: Council Astra's 3-monomial positive-density collocation (h > 3 L_M/2) and Gemini's Field-11 signed Sondow-Siegel rank-2 determinant scout (CONJ-912 candidate)."
+        ],
+        "w5_blast_radius": "systemic"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "3fa29d0d08bffbb307685854a087c02ccdb39aa8c1eb6f93b655af79d76f1d20",
+      "conjecture_id": "CONJ-910",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 2,
+        "V5": 1,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-29T05:06:01Z",
+      "evaluator_model": "aletheia:stage2-cross-provider-astra-gemini-sprint47",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 2,
+        "V5": 1,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-29T05:06:01Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-910",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "e63756099d61106ae8696a9d1a74fc2b3ba13006868732d571725d8ac252efdd",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Naive RREF lifts blow up height (3.16..5.02 M); strictly harder than 1D CONJ-911."
+        ],
+        "w5_blast_radius": "systemic"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "7385ee908037a9411eedd0cb94d42ad540e14b7ced7fc91c431347a542ec403b",
+      "conjecture_id": "CONJ-502-r3",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-29T05:06:01Z",
+      "evaluator_model": "aletheia:stage2-cross-provider-astra-gemini-sprint47",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-29T05:06:01Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-502-r3",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "a3e615b16a8f65f559287cdd5f78ada64c1018e2f2f9425ab4a77cc92a0c77be",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "method_infrastructure",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "0.455..0.539 gap below L^2 Robin 2.6339; real-only 1D capacity."
+        ],
+        "w5_blast_radius": "class_wide"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "4fd6e294c1cb37ec7e1155c3111a84e51b0aec90abfb64607ea5b374c297fa80",
+      "conjecture_id": "CONJ-601-r2",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 2,
+        "V5": 1,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-29T05:06:01Z",
+      "evaluator_model": "aletheia:stage2-cross-provider-astra-gemini-sprint47",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 2,
+        "V5": 1,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-29T05:06:01Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-601-r2",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "346545003d001825bbdf796f7c4dd53789f27318795eaadb80f7820c37a23ee3",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Planar half embeds ||a L_{M-1} gamma|| circularity (THM-M42-1)."
+        ],
+        "w5_blast_radius": "systemic"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "cf6bd808d2ede3cde336322129b439d6a59121c1ddf5ee79c55ecde4c130cc0e",
+      "conjecture_id": "CONJ-603-r2",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-11-29T05:06:01Z",
+      "evaluator_model": "aletheia:stage2-cross-provider-astra-gemini-sprint47",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 1,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=8/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-11-29T05:06:01Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-603-r2",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "83670d99c502d74c8a308c29d31b986cc0785fb096f072b5bbfe516f1e098c5c",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 8,
+      "world_impact": {
+        "w1_mechanism": "method_infrastructure",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "4/4 wavelet-minor failures below M ~ 45..60; Gamma-flooding."
+        ],
+        "w5_blast_radius": "class_wide"
+      },
+      "zone": "B_pure_math_infrastructure"
+    }
+  ]
+}

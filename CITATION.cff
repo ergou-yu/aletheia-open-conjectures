@@ -4,8 +4,8 @@ message: "If you reference these open conjectures, structural theorems, or Lean 
 type: software
 authors:
   - name: "Aletheia Research Contributors"
-version: "0.1.0"
-date-released: "2026-12-24"
+version: "0.2.0"
+date-released: "2026-12-25"
 license: "MIT"
 keywords:
   - mathematics

@@ -1,0 +1,516 @@
+{
+  "bundle_id": "christmas-2026-p3-upgrade-20261224",
+  "domain": "pure_mathematics.convex_and_discrete_geometry.zonotope_log_submodularity",
+  "frontier_anchors": [
+    "Fradelizi-Madiman-Meyer-Zvavitch (JFA 2024, arXiv:2206.02123) — c_2^{zon} = c_3^{zon} = 1",
+    "Skorupinski (Aug 2026, arXiv:2608.07702) — Zonoid log-submodularity breaks at d=4 (49/48)",
+    "Averkov-von Dichter-Soprunov (Oct 2026, arXiv:2608.14909v2) — m <= d+1 threshold",
+    "Shephard (1974) & Stanley (1980) — Cubillage and exact lattice zonotope Ehrhart formula"
+  ],
+  "honesty_and_gate_boundaries": {
+    "cross_provider_verified": false,
+    "gate_d_independent": true,
+    "machine_verified": false,
+    "note": "Post-Winter-2026-Part4 strengthening of Christmas 2026 Problem 3 via Aletheia Stage 1-6 pipeline. Same-provider isolated Stage-2b Blue Skeptic (46c0fae4) does NOT replace Aletheia's 10-round cross-Provider release debate or Lean Gate K.",
+    "paid_calls": 0,
+    "release_eligible": false
+  },
+  "newly_proved_theorems_and_refutations": {
+    "lakatos_self_refutations": [
+      {
+        "id": "LSR-P3U-1",
+        "naive_hypothesis": "Since continuous zonoids satisfy c_3^{zon} = 1 and Phi_3([0,1]^3) = 8, discrete R_E([0,1]^3; B, C) <= 8 (and C_d^{cube,seg} = 2^d)",
+        "refuted_by": "b_1=(0,3,1), b_2=(-3,0,-1) gives R_E([0,1]^3) -> 9 > 8 (M=1009 gives 8.9154); index-2 checkerboard gives [0,1]^4 -> 24 > 16; general d hits Theta(4^d/d^3) >> 2^d."
+      },
+      {
+        "id": "LSR-P3U-2",
+        "naive_hypothesis": "C_3^{zon,seg} = 9 and beta_cube = 3 are hard open conjectures suitable for Part (4)",
+        "refuted_by": "Blue Team (46c0fae4) completely proved both in Stage 2b (THM-P3U-2 & THM-P3U-3); graduated to Parts (2)-(3) so Part (4) stays genuinely open (CONJ-101 + CONJ-945-r1)."
+      }
+    ],
+    "note": "Strictly separated from open conjectures (CRF2 compliance); exact Python/SymPy verified.",
+    "proved_theorems": [
+      {
+        "domain": "discrete_zonotope_logsub",
+        "id": "THM-P3U-1",
+        "summary": "Unlike general lattice polytopes (where C_d^{seg} = +infinity for all d >= 4), every full-dimensional lattice zonotope A subset Z^d satisfies E(A) <= 2^d Vol_d(A) (2-line half-open parallelepiped translate proof), E(A+[0,u])-E(A) >= V_1(A;u), and Delta_{u,v} E(A) = ind(u,v) E_{d-2}(pi_E(A)) <= 2^{d-2} V_2(A;u,v) (for lattice quotient pi_E: Z^d -> Z^d/(E cap Z^d)), proving C_d^{zon,seg} <= 2^{2d-2} c_d^{zon} < 4^d / 2 for every d >= 2.",
+        "title": "All-Dimension Finiteness of Lattice Zonotope Log-Submodularity: C_d^{zon,seg} <= 2^{2d-2} c_d^{zon} < 4^d / 2"
+      },
+      {
+        "domain": "discrete_zonotope_logsub",
+        "id": "THM-P3U-2",
+        "summary": "For A=[0,1]^3, b_1=(0,3,1), b_2=(-3,0,-1) yields lim_{M->inf} R_E([0,1]^3; [0,M b_1+b_2], [0,b_1-M b_2]) = 9 > 8. Blue Team (46c0fae4) proved R_E < 9 for ALL 3D lattice zonotopes: 5-line AM-GM proof on [0,1]^3 via min(X,Y,Z)-s <= 1/8, plus cubillage bound E(A) <= 6 Vol_3(A) for Vol_3(A) >= 2 combined with c_3^{zon}=1 (giving 6*(3/2)*1 = 9 for L>=2 and reducing to 2D <= 4 for L=1).",
+        "title": "Exact 3D Lattice Zonotope Constant C_3^{zon,seg} = 9 (Beating Continuous Cube Ceiling 8)"
+      },
+      {
+        "domain": "discrete_zonotope_logsub",
+        "id": "THM-P3U-3",
+        "summary": "Choosing (b_{1,i}, b_{2,i}) as the d shortest non-collinear primitive vectors in Z^2 (or index-q sublattices: d=4 -> 24, d=5 -> 2880/49, d=6 -> 1360/9, d=8 -> 1038.22) proves C_d^{cube,seg} >= Omega(4^d/d^3), pinning lim_{d->inf} (C_d^{zon,seg})^{1/d} = 4. Blue Team (46c0fae4) proved the matching upper bound C_d^{cube,seg} = O(4^d/d^3) via collinearity-class grouping, Markov/Chernoff concentration, and Pick's theorem in the 2D diamond B(tau), and extended it to all lattice parallelepipeds via Jacobi's complementary minor identity.",
+        "title": "Sharp Hypercube Exponential-Polynomial Law C_d^{cube,seg} = Theta(4^d / d^3) and Exponential Base 4"
+      },
+      {
+        "domain": "discrete_full_polytope_logsub",
+        "id": "THM-P3U-4",
+        "summary": "Replacing Winter-2026-Part4's thick cones conv(Delta_3, u) (which gave 32/5 = 6.4) with thin volume-1/6 lattice simplices B=conv(0,(m,m,1),(1,1,0),(1,0,0)), C=conv(0,(1,1,-2m),(0,0,-1),(1,0,0)) yields E(A+B)=2m+11, E(A+C)=2m+12, E(A+B+C) ~ (225/32)m^2, giving R_E -> 225/32 = 7.03125 (and ultra-thin simplices with E(A+B) = (3/2)m + 13 push further past ~10).",
+        "title": "Sharpened Lower Bound on 3D Full-Dimensional Polytopes: C_3^{full} >= 225/32 = 7.03125 > 32/5"
+      }
+    ]
+  },
+  "recorded_at": "2026-12-24T15:25:54Z",
+  "schema_version": "aletheia-pure-math-discovery-pilot/v1",
+  "stage2a_dossiers": [
+    {
+      "conjecture_id": "CONJ-101",
+      "frozen_at": "2026-12-24T15:25:54Z",
+      "known_limitations": [
+        "Scoped full-text check covers 2022-2026 zonoid log-submodularity literature (5 arXiv papers); scoped search is not a certificate of global unsolvedness.",
+        "Cross-provider verification is false (same-provider isolated Stage-2b Blue Skeptic)."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "Verified K_{2,4} totally unimodular graphic zonotope in R^5 (vol=32, v1u=16, v1v=60, v2=32) gives exact R_5 = 16/15 = 1.066667 > 49/48.",
+        "Verified 6-gen Skorupinski zonotope in R^4 gives exact R_4 = 49/48 at u=(0,1,1,-1), v=(1,-1,0,0), and discrete scaling L*A -> 49/48 (L=20 gives R_E = 1.00896 > 1).",
+        "Isolated Blue Team (46c0fae4) failed to push orthogonal ball sums (B_2^(x,z)+B_2^(y,z) -> 1^-) or symmetric +-1 zonotopes (<= 1) above 1, and confirmed single-direction Berwald bounds hit 2(d-1)/d -> 2 on non-zonoid double cones."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Matthieu Fradelizi",
+            "Mokshay Madiman",
+            "Mathieu Meyer",
+            "Artem Zvavitch"
+          ],
+          "citation_id": "FMMZ-2024",
+          "date": "2024",
+          "locator": "J. Funct. Anal. 286(3), 110247 (arXiv:2206.02123)",
+          "title": "On the volume of the Minkowski sum of zonoids",
+          "verified_fact": "Proves c_2^{zon} = c_3^{zon} = 1 and general convex ceiling c_n^{conv} = 2(n-1)/n -> 2 (attained by cross-polytope B_1^n)."
+        },
+        {
+          "authors": [
+            "Ruben Skorupinski"
+          ],
+          "citation_id": "Skorupinski-2026",
+          "date": "2026-08",
+          "locator": "arXiv:2608.07702 [math.MG]",
+          "title": "Zonoid volumes are not log-submodular",
+          "verified_fact": "Disproves c_n^{zon} = 1 for n >= 4 via a 6-generator 2-modular zonotope in R^4 achieving R_4 = 49/48."
+        },
+        {
+          "authors": [
+            "Gennadiy Averkov",
+            "K. von Dichter",
+            "Ivan Soprunov"
+          ],
+          "citation_id": "AvDS-2026",
+          "date": "2026-10",
+          "locator": "arXiv:2608.14909v2 [math.MG]",
+          "title": "On the Log-submodularity for zonoids: from Mixed Volume inequalities to the Hypercube",
+          "verified_fact": "Proves m <= n + 1 generators always satisfy R_n <= 1; m = n + 2 is the sharp counterexample threshold."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:gemini-neon-p3-upgrade-scout"
+    },
+    {
+      "conjecture_id": "CONJ-945-r1",
+      "frozen_at": "2026-12-24T15:25:54Z",
+      "known_limitations": [
+        "Blue Team (46c0fae4) completely proved d=3 (C_3^{zon,seg}=9) and the cube exponent beta_cube=3 (C_d^{cube,seg} = Theta(4^d/d^3)); those are stripped to proved_theorems.",
+        "Multi-generator (m > d) extension of the O(4^d/d^3) upper bound may be attackable via cubillage, capping V3/V4 conservatively at Zone M (7/12)."
+      ],
+      "literature_status": "open",
+      "local_verification_notes": [
+        "probe_p3_zonotope_adversarial.py: 0/20 mismatches on Shephard-Stanley E(Z), E(Z)<=2^d Vol(Z), and quotient identity Delta_{u,v}E = ind(u,v)*E_{d-2}(pi_E(A)) across 3D/4D random zonotopes.",
+        "Exhaustive L_1<=4, index-K sublattice (K<=12), and 400-restart hill-climbing confirm [0,1]^4 max M-rotated ratio = 24.0 (index-2 checkerboard b_i in {(-1,1),(1,1),(0,2),(2,0)}); non-cube 4D zonotopes <= 16.49.",
+        "Fibonacci-index sublattice scan for d=4..10 gives L*d^3/4^d up to 8.1111 (at d=8, q=8, a=3), beating naive Z^2 primitive packing constant 54/pi^2 = 5.471.",
+        "Bonus C_3^{full} improvement: thin simplex B=[(0,0,0),(m,m,1),(1,1,0),(1,0,0)] gives exact limit 225/32 = 7.03125 > 32/5 = 6.4 (ultra-thin variant climbs toward ~10.7)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Geoffrey C. Shephard"
+          ],
+          "citation_id": "Shephard-1974",
+          "date": "1974",
+          "locator": "Canad. J. Math. 26 (1974), pp. 302-321",
+          "title": "Combinatorial properties of associated zonotopes",
+          "verified_fact": "Establishes cubillage dissection of zonotopes into half-open parallelepipeds."
+        },
+        {
+          "authors": [
+            "Richard P. Stanley"
+          ],
+          "citation_id": "Stanley-1980",
+          "date": "1980",
+          "locator": "Annals of Discrete Mathematics 6 (1980), pp. 333-342",
+          "title": "Decompositions of rational convex polytopes",
+          "verified_fact": "Derives exact lattice-point Ehrhart polynomial E(Z) = sum_{|J|<=d} ind(w_J) for lattice zonotopes."
+        },
+        {
+          "authors": [
+            "External Solver"
+          ],
+          "citation_id": "Winter-2026-Part4",
+          "date": "2026-12-24",
+          "locator": "D:/Winter-2026-Part4.pdf, pp. 12-19",
+          "title": "2026 Christmas Open Exploration Set Part 4 Solutions (External Solver)",
+          "verified_fact": "Proves C_2^{seg}=4, C_3^{seg}=24, C_d^{seg}=+infinity (d>=4) for general lattice polytopes, and 32/5 <= C_3^{full} <= 865."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:gemini-neon-p3-upgrade-scout"
+    },
+    {
+      "conjecture_id": "CONJ-945",
+      "frozen_at": "2026-12-24T15:25:54Z",
+      "known_limitations": [
+        "Killed as an open conjecture (Zone D LOCAL_EXERCISE / CRF2) and promoted into Parts (2)-(3) of the strengthened P3 problem ladder."
+      ],
+      "literature_status": "known_proved",
+      "local_verification_notes": [
+        "Both C_3^{zon,seg}=9 and C_d^{cube,seg}=Theta(4^d/d^3) were independently verified numerically and proved in full during Stage 2b; stripped to proved_theorems (CRF2 compliance)."
+      ],
+      "machine_verified": false,
+      "primary_sources": [
+        {
+          "authors": [
+            "Aletheia Stage-2b Blue Skeptic (46c0fae4-c9a5-4ead-8608-62ce66eed3d6)"
+          ],
+          "citation_id": "Blue-Witness-46c0fae4",
+          "date": "2026-12-24",
+          "locator": "Conversation transcript 46c0fae4-c9a5-4ead-8608-62ce66eed3d6",
+          "title": "Isolated Stage-2b Blue-Team Quick-Kill Proof of C_3^{zon,seg}=9 and C_d^{cube,seg}=Theta(4^d/d^3)",
+          "verified_fact": "Proves C_3^{zon,seg}=9 (5-line AM-GM on [0,1]^3 + E<=6*Vol cubillage + c_3^{zon}=1) and C_d^{cube,seg}=Theta(4^d/d^3) (collinearity grouping + Markov/Chernoff + Pick's theorem in 2D diamond)."
+        }
+      ],
+      "release_eligible": false,
+      "schema_version": "conjecture-stage2a-dossier/v1",
+      "scout_model": "antigravity:gemini-neon-stage2b-witness-override"
+    }
+  ],
+  "stage2b_debate_audit": {
+    "audited_at": "2026-12-24T15:25:54Z",
+    "candidates": [
+      {
+        "conjecture_id": "CONJ-101",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 0,
+        "pairwise_wins": 2,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      },
+      {
+        "conjecture_id": "CONJ-945-r1",
+        "fatal_kill_accepted": false,
+        "gate_d_ready": true,
+        "open_blocking_objections": [],
+        "pairwise_losses": 1,
+        "pairwise_wins": 1,
+        "recommended_action": "READY_FOR_GATE_D_REVIEW: all Stage-2b objections closed.",
+        "rejected_objections": [],
+        "repaired_objections": [
+          "OBJ-02"
+        ]
+      },
+      {
+        "conjecture_id": "CONJ-945",
+        "fatal_kill_accepted": true,
+        "gate_d_ready": false,
+        "open_blocking_objections": [
+          "OBJ-01"
+        ],
+        "pairwise_losses": 2,
+        "pairwise_wins": 0,
+        "recommended_action": "ARCHIVE_KILLED: do not register in Gate D.",
+        "rejected_objections": [],
+        "repaired_objections": []
+      }
+    ],
+    "condorcet_consistent": true,
+    "cross_provider_verified": false,
+    "debate_id": "christmas-2026-p3-upgrade-stage2b-20261224",
+    "killed_candidates": [
+      "CONJ-945"
+    ],
+    "machine_verified": false,
+    "objection_status_counts": {
+      "accepted": 1,
+      "deferred": 0,
+      "rejected": 0,
+      "repaired": 1
+    },
+    "release_eligible": false,
+    "schema_version": "conjecture-stage2b-audit/v1",
+    "tournament_order": [
+      "CONJ-101",
+      "CONJ-945-r1"
+    ]
+  },
+  "stage2b_debate_receipt": {
+    "blue_response_id": "46c0fae4-c9a5-4ead-8608-62ce66eed3d6",
+    "blue_team_provider_model": "antigravity:gemini-neon-isolated-blue",
+    "candidate_ids": [
+      "CONJ-101",
+      "CONJ-945-r1",
+      "CONJ-945"
+    ],
+    "debate_id": "christmas-2026-p3-upgrade-stage2b-20261224",
+    "machine_verified": false,
+    "objection_ledger": [
+      {
+        "axis_or_gate": "CRF2_quick_kill",
+        "blocking_for_promotion": true,
+        "closing_note": "Graduated both proofs into proved_theorems (THM-P3U-2 & THM-P3U-3) for Parts (2)-(3) of strengthened P3; rescoped surviving open discrete questions to CONJ-945-r1.",
+        "concrete_witness": "Isolated Blue Team (46c0fae4) completely proved both parts of naive CONJ-945: (1) C_3^{zon,seg}=9 via 5-line AM-GM on [0,1]^3 + E(A)<=6*Vol_3(A) cubillage + c_3^{zon}=1; (2) C_d^{cube,seg}=Theta(4^d/d^3) via collinearity-class grouping + Markov/Chernoff + Pick's theorem in 2D diamond B(tau) + Jacobi complementary minors for all parallelepipeds.",
+        "conjecture_id": "CONJ-945",
+        "final_status": "accepted",
+        "obj_id": "OBJ-01",
+        "red_team_stance": "CONCEDE",
+        "severity": "FATAL_KILL"
+      },
+      {
+        "axis_or_gate": "wording_and_V3_cap",
+        "blocking_for_promotion": false,
+        "closing_note": "Fixed lattice-quotient definition, kept conservative 7/12 Zone M score, and paired with Zone B anchor CONJ-101.",
+        "concrete_witness": "Blue Team caught two precision traps: pi_E must be the lattice quotient Z^d -> Z^d/(E cap Z^d) (not orthogonal projection), and u,v must be linearly independent; also multi-generator O(4^d/d^3) may yield to cubillage, capping CONJ-945-r1 honestly at Zone M (7/12).",
+        "conjecture_id": "CONJ-945-r1",
+        "final_status": "repaired",
+        "obj_id": "OBJ-02",
+        "red_team_stance": "PARTIAL_CONCEDE_AND_RESCOPE",
+        "severity": "MODERATE_CAVEAT"
+      }
+    ],
+    "pairwise_tournament": [
+      {
+        "candidate_a": "CONJ-101",
+        "candidate_b": "CONJ-945-r1",
+        "decisive_witness": "CONJ-101 (9/12, Zone B) is protected by a proved single-direction Berwald obstruction and resists all standard convex-geometry tools, whereas CONJ-945-r1 (7/12, Zone M) is a local discrete follow-up after Blue Team already resolved d=3 and beta_cube=3.",
+        "margin": "CLEAR",
+        "winner": "CONJ-101"
+      },
+      {
+        "candidate_a": "CONJ-101",
+        "candidate_b": "CONJ-945",
+        "decisive_witness": "CONJ-945 was completely proved during Stage 2b (CRF2 quick-kill).",
+        "margin": "DECISIVE",
+        "winner": "CONJ-101"
+      },
+      {
+        "candidate_a": "CONJ-945-r1",
+        "candidate_b": "CONJ-945",
+        "decisive_witness": "CONJ-945 was completely proved during Stage 2b; CONJ-945-r1 preserves only the genuinely open d=4 and multi-generator frontier.",
+        "margin": "DECISIVE",
+        "winner": "CONJ-945-r1"
+      }
+    ],
+    "recorded_at": "2026-12-24T15:25:54Z",
+    "red_response_id": "98beac8c-2789-4c50-8f4d-f890eb80b908",
+    "red_team_provider_model": "antigravity:gemini-neon-coordinator-red",
+    "release_eligible": false,
+    "rounds_completed": 2,
+    "schema_version": "conjecture-stage2b-debate/v1",
+    "stage2a_dossier_sha256s": {
+      "CONJ-101": "c8271909997c1ba01a82ebc7b0bb986549f8f7e5e13531619928eb0ac5206598",
+      "CONJ-945": "32a35f852a8477b296980633300cc59ca4403625cc3b8286a8f20705e8cb1b25",
+      "CONJ-945-r1": "10f8453aadbe2c56206f9ff058f464525a3ea68c5ad2cc4ed50813fd9c784297"
+    }
+  },
+  "valuations": [
+    {
+      "candidate_sha256": "2c81b28e83f38c2773ffaa9283abb1e3ddd41496302a02a7022f9de12e02aa81",
+      "conjecture_id": "CONJ-101",
+      "effective_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": true,
+      "evaluated_at": "2026-12-24T15:25:54Z",
+      "evaluator_model": "antigravity:gemini-neon-stage2b-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 2,
+        "V2": 2,
+        "V3": 2,
+        "V4": 1,
+        "V5": 1,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Admitted to Stage-2 DeepResearch & Red/Blue Value Debate as SERIOUS_CONJECTURE in B_pure_math_infrastructure (V-sum=9/12; lit_checked=True).",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T15:25:54Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-101",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "c8271909997c1ba01a82ebc7b0bb986549f8f7e5e13531619928eb0ac5206598",
+      "stage2a_literature_status": "open",
+      "tier": "SERIOUS_CONJECTURE",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 9,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Pure convex and discrete geometry (math.MG / math.CO)."
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "B_pure_math_infrastructure"
+    },
+    {
+      "candidate_sha256": "602ef2fb144041770010c7895e1ee5d17a18eccda659dbdcf9c0fa97983c93f6",
+      "conjecture_id": "CONJ-945-r1",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "eligible_for_gate_d_review": true,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-24T15:25:54Z",
+      "evaluator_model": "antigravity:gemini-neon-stage2b-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 1,
+        "V3": 1,
+        "V4": 1,
+        "V5": 2,
+        "V6": 1
+      },
+      "red_flags": [],
+      "release_eligible": false,
+      "routing_summary": "Placed in local backlog (WORKING_HYPOTHESIS in M_isolated_or_local_math, V-sum=7/12); suitable for low-cost local probing rather than expensive Stage-2 debate.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T15:25:54Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-945-r1",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "10f8453aadbe2c56206f9ff058f464525a3ea68c5ad2cc4ed50813fd9c784297",
+      "stage2a_literature_status": "open",
+      "tier": "WORKING_HYPOTHESIS",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 7,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "H2",
+        "w4_modeling_gaps": [
+          "Discrete geometry and Ehrhart theory of zonotopes."
+        ],
+        "w5_blast_radius": "local"
+      },
+      "zone": "M_isolated_or_local_math"
+    },
+    {
+      "candidate_sha256": "174bd78f432c1c178fab31d4420b36ba26b91344486032924d0101484abfa483",
+      "conjecture_id": "CONJ-945",
+      "effective_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 0,
+        "V4": 0,
+        "V5": 2,
+        "V6": 0
+      },
+      "eligible_for_gate_d_review": false,
+      "eligible_for_stage2_debate": false,
+      "evaluated_at": "2026-12-24T15:25:54Z",
+      "evaluator_model": "antigravity:gemini-neon-stage2b-consensus",
+      "gate_d_independent": true,
+      "machine_verified": false,
+      "raw_v_axes": {
+        "V1": 1,
+        "V2": 0,
+        "V3": 0,
+        "V4": 0,
+        "V5": 2,
+        "V6": 0
+      },
+      "red_flags": [
+        "CRF2_unscreened_quick_kill",
+        "CRF5_win_lose_sterile",
+        "Gate_C_known_proved"
+      ],
+      "release_eligible": false,
+      "routing_summary": "Blocked in Zone D (STERILE_DROP) by flags ['CRF2_unscreened_quick_kill', 'CRF5_win_lose_sterile', 'Gate_C_known_proved']; archive witness and do NOT consume Stage-2 debate or Gate-D budget.",
+      "schema_version": "conjecture-valuation/v1",
+      "stage0": {
+        "actual_rank": null,
+        "checked_at": "2026-12-24T15:25:54Z",
+        "claimed_ambient_dim": null,
+        "conjecture_id": "CONJ-945",
+        "detected_red_flags": [],
+        "dimensionality_rank_checked": false,
+        "hygiene_receipt": null,
+        "machine_verified": false,
+        "passed_stage0": true,
+        "release_eligible": false,
+        "schema_version": "conjecture-valuation-stage0/v1",
+        "z3_quick_kill_elapsed_ms": 0.0,
+        "z3_quick_kill_status": "not_run",
+        "z3_quick_kill_witness": null
+      },
+      "stage2a_dossier_sha256": "32a35f852a8477b296980633300cc59ca4403625cc3b8286a8f20705e8cb1b25",
+      "stage2a_literature_status": "known_proved",
+      "tier": "STERILE_DROP",
+      "v6_capped_due_to_unchecked_literature": false,
+      "v_sum": 3,
+      "world_impact": {
+        "w1_mechanism": "pure_epistemic_only",
+        "w2_concrete_delta_present": false,
+        "w2_concrete_delta_witness": "",
+        "w3_horizon": "none",
+        "w4_modeling_gaps": [],
+        "w5_blast_radius": "none"
+      },
+      "zone": "D_sterile_or_exercise"
+    }
+  ]
+}

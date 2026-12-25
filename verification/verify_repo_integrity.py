@@ -5,9 +5,9 @@ Repository Integrity, Cryptographic Checksum, Lean 4 Build & Hygiene Auditor
 Verifies:
   1. Every .sha256 sidecar across conjectures/ and bundles/ matches its target file.
   2. Every .lean file in formal/lean/ contains zero `sorry`, zero `admit`, zero `axiom`,
-     zero `native_decide`, and zero non-Core (Mathlib) imports.
+     zero `native_decide`, and zero non-Core (`Mathlib` / `Batteries`) imports.
   3. Runs `lake build` inside formal/lean/ (when `lake` is available or passed via --lean-bin)
-     and checks `#print axioms` on key public theorems using `lean`.
+     and checks `#print axioms` on all 22 flagship public theorems using `lean`.
   4. Scans text files for accidental leakage of private local paths or API credentials.
 """
 
@@ -19,7 +19,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -62,16 +61,16 @@ def check_lean_source_hygiene() -> list[Path]:
         (r"^\s*axiom\s+", "custom axiom"),
         (r"\bnative_decide\b", "native_decide"),
         (r"^\s*import\s+Mathlib", "Mathlib import (expected Core Lean only)"),
+        (r"^\s*import\s+Batteries", "Batteries import (expected Core Lean only)"),
     ]
     for lf in lean_files:
-        # Strip line and block comments before scanning for banned tokens
         raw = lf.read_text(encoding="utf-8")
         no_block = re.sub(r"/-.*?-/", "", raw, flags=re.S)
         no_comments = "\n".join(re.sub(r"--.*$", "", line) for line in no_block.splitlines())
         for pat, label in banned_patterns:
             if re.search(pat, no_comments, flags=re.M):
                 raise AssertionError(f"Banned construct `{label}` found in {lf.relative_to(REPO_ROOT)}")
-    print(f"[PASS] Audited {len(lean_files)}/{len(lean_files)} Lean source files (zero sorry/axiom/native_decide/Mathlib).")
+    print(f"[PASS] Audited {len(lean_files)}/{len(lean_files)} Lean source files (zero sorry/axiom/native_decide/Mathlib/Batteries).")
     return lean_files
 
 
@@ -81,6 +80,7 @@ def check_privacy_hygiene() -> None:
         (r"C:/Users/", "Windows user path"),
         (r"D:\\MathResearch", "Local workspace path"),
         (r"D:/MathResearch", "Local workspace path"),
+        (r"/Users/ergou", "macOS user path"),
         (r"sk-[A-Za-z0-9]{20,}", "Potential API key"),
         (r"ghp_[A-Za-z0-9]{20,}", "Potential GitHub token"),
     ]
@@ -111,7 +111,15 @@ def check_lean_build_and_axioms(lean_bin: str | None) -> None:
         return
 
     lean_dir = REPO_ROOT / "formal" / "lean"
-    res = subprocess.run([lake_exe, "build"], cwd=lean_dir, env=env, capture_output=True, text=True)
+    res = subprocess.run(
+        [lake_exe, "build"],
+        cwd=lean_dir,
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if res.returncode != 0:
         print(res.stdout)
         print(res.stderr)
@@ -127,14 +135,24 @@ def check_lean_build_and_axioms(lean_bin: str | None) -> None:
 #print axioms AletheiaConjectures.CyclotomicFriezes.ThmX1_X4.thm_x3_W_composite_composition
 #print axioms AletheiaConjectures.EulerMotive.Prop65_1.gm_profinite_stability
 #print axioms AletheiaConjectures.EulerMotive.Prop65_1.gamma_lattice_refinement_index
+#print axioms AletheiaConjectures.EulerMotive.CLM024.s38_logfree_prime_bands_lcm_clearing_and_slope
+#print axioms AletheiaConjectures.EulerMotive.CLM027.claim_027_five_sixths_cancellation_and_vandermonde
+#print axioms AletheiaConjectures.EulerMotive.CLM031.claim_031_hyperbolic_syzygy_positive_closure_farkas_and_rayleigh
+#print axioms AletheiaConjectures.EulerMotive.CLM033.claim_033_farey_exclusion_tridiagonal_kernel_and_peeling_cascade
 #print axioms AletheiaConjectures.ConvexGeometry.ZonoidCore.cauchy_binet_2x2
 #print axioms AletheiaConjectures.ConvexGeometry.ZonoidCore.zonotope_2d_log_submodularity_sharp
+#print axioms AletheiaConjectures.ConvexGeometry.ThmP3U.thm_p3u_2_min_cross_minus_dot_le_eighth
+#print axioms AletheiaConjectures.ConvexGeometry.ThmP3U.thm_p3u_2_cube_cross_bound
+#print axioms AletheiaConjectures.ConvexGeometry.ThmP3U.thm_p3u_2_cube_witness_beats_8
+#print axioms AletheiaConjectures.ConvexGeometry.ThmP3U.thm_p3u_3_d4_checkerboard_limit_24
 #print axioms theorem1_span1_matroid_surgery_and_tanh_bound
 #print axioms theorem8_walkt_leaf_collapse_and_2tanh_bound
 #print axioms conj302_benchmark_networks_exact_atomic_bounds
 #print axioms clm005_theorem9_thomson_dirichlet_qn
 #print axioms clm006_theorem13_cross_ulc_bridge
+#print axioms AletheiaConjectures.OpenConjectureStatements.spec_sanity_check
 """
+    expected_count = 23
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=lean_dir, delete=False, encoding="utf-8") as tf:
         tf.write(axiom_probe)
         probe_path = Path(tf.name)
@@ -145,6 +163,8 @@ def check_lean_build_and_axioms(lean_bin: str | None) -> None:
             env=env,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         if res_ax.returncode != 0:
             print(res_ax.stdout)
@@ -161,8 +181,8 @@ def check_lean_build_and_axioms(lean_bin: str | None) -> None:
             checked += 1
         for name in re.findall(r"'([^']+)'\s+does not depend on any axioms", out_txt):
             checked += 1
-        assert checked == 14, f"Expected 14 axiom reports, got {checked}:\n{out_txt}"
-        print(f"[PASS] Kernel `#print axioms` audit passed across all {checked}/14 flagship theorems (standard axioms only, zero sorryAx).")
+        assert checked == expected_count, f"Expected {expected_count} axiom reports, got {checked}:\n{out_txt}"
+        print(f"[PASS] Kernel `#print axioms` audit passed across all {checked}/{expected_count} flagship theorems (standard axioms only, zero sorryAx).")
     finally:
         probe_path.unlink(missing_ok=True)
 

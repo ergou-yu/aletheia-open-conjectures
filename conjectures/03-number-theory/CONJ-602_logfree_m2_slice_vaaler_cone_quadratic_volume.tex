@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-602：无对数 m^2 切片 Vaaler 免疫锥盖二次指数体积保持猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-602} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+\newtcolorbox{statusbox}{
+  colback=warnbg, colframe=warnborder, boxrule=0.7pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{navy} 猜想 \texttt{CONJ-602}}\\[6pt]
+  {\Large\sffamily\bfseries\color{teal} 无对数 $\mathfrak{m}^2$ 切片 Vaaler 免疫锥盖二次指数体积保持猜想}\\[6pt]
+  {\small\color{slate} Aletheia 欧拉常数 $\gamma$ 无理性项目（Sprint \#40，凸几何 $\times$ 交换代数）\quad\textbar\quad 发现包：\texttt{euler\_gamma\_m3\_sprint40\_20261128.json}}
+\end{center}
+
+\begin{statusbox}
+\textbf{研究状态与诚实边界：}
+本猜想为经跨厂商对抗辩论（\texttt{openai:gpt-6.2-astra} vs.\ 独立隔离 \texttt{google:gemini-4-neon}）修补并审计通过的 \textbf{Zone B \texttt{SERIOUS\_CONJECTURE}}（总分 \textbf{9/12}：$V_1=2, V_2=2, V_3=1, V_4=1, V_5=2, V_6=1$，0 项阻断异议，Sprint \#40 Condorcet 循环赛第 3 名）。
+\textbf{关键诚实限权（$V_4=1$）}：受限于有尖锥盖缺乏中心对称性，单独的体积超越 $\mathrm{Vol}(K) \gg \det(\Lambda)$ \textbf{并不足以}蕴含格点存在（全支撑即在 $y=e_1$ 处呈极大体积却平坦的薄饼反例，\texttt{THM-M40-6}）；本猜想刻画的是必要的体积指数律基础，须与 \texttt{CONJ-601-r1} 的非平坦性配合。
+\textbf{明确声明}：\texttt{machine\_verified = False}，\texttt{release\_eligible = False}，\texttt{final\_target\_proved = False}。
+\end{statusbox}
+
+\section{凸几何与交换代数背景（\texttt{CRF2} 严格分离）}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{无约束 \texttt{FREE} 锥盖的二次指数体积（\texttt{THM-M40-4}）}：在全平衡实空间 $H_M^{\mathrm{bal}} = \{c \in \mathbb{R}^M : \sum c_m/m = 0\}$ 中，通过 Gauss--Lanczos 单纯形与内接 John 椭球测得 Vaaler 免疫锥盖 $K_M^{\mathrm{free}}(1/2)$ 的体积满足 $\ln\mathrm{Vol}(K_M^{\mathrm{free}}(1/2)) \sim +0.96\,M^2$（在 $M=24$ 处单纯形下界 $+551.14$、John 椭球下界 $+522.98$），而平衡无对数格的余体积仅为线性指数级 $\ln\det(\Lambda_M^{\mathrm{bal}}) \sim O(M)$（上半素数阶乘因子 $g_{\mathrm{bal}}(M)=\prod_{M/2<p\le M} p$，Lean 4.29.1 \texttt{CLM-026}）。
+  \item \textbf{无对数切片 \texttt{LOGFREE} 的 3.5--5.4 倍体积损耗与余量存续}：55 位高精度 Sonnevend Dikin 解析中心椭球测量显示，将锥盖切入无对数 $\mathfrak{m}^2$ 子空间 $V_M^{\mathrm{bal}}$ 后，对数体积较 \texttt{FREE} 显著衰减 3.5--5.4 倍：$M=16$ 处内界 $+43.63$ / 上界 $+74.08$（超 $\ln\det\Lambda_{16}^{\mathrm{bal}}$ 达 $+31.3$），$M=20$ 处内界 $+28.57$ / 上界 $+66.63$（仍超 $\ln\det\Lambda_{20}^{\mathrm{bal}}$ 达 $+15.8$）。这迫使我们在全支撑与移位支撑上严肃追问：切入 $\mathfrak{m}^2$ 无对数子空间究竟保持 $\Theta(M^2)$ 的二次指数体积，还是退化为次二次？
+\end{enumerate}
+
+\section{精确数学陈述（原子开放猜想 \texttt{CONJ-602}）}
+
+固定移位阈值 $\theta \in [0, 1/16)$，记无对数移位平衡子空间 $V_{M,\theta}^{\mathrm{bal}} = \{c \in V_M^{\mathrm{bal}} : c_m = 0\ \forall m \le \theta M\}$（维度 $d_M = \Theta(M)$）上的诱导欧氏勒贝格测度为 $\mathrm{Vol}_{d_M}$，记其移位 Vaaler 免疫锥盖为 $K_{M,\theta}(1/2) := K_M(1/2) \cap V_{M,\theta}^{\mathrm{bal}}$。
+
+\medskip
+\noindent\textbf{猜想 \texttt{CONJ-602}（无对数 $\mathfrak{m}^2$ 切片二次指数体积保持猜想）：}
+存在显式常数 $c_{\mathrm{vol}}(\theta) > 0$，使得对一切充分大的 $M$，无对数移位 Vaaler 免疫锥盖相对于格余体积的归一化对数体积仍保持二次指数增长：
+\[
+\liminf_{M \to \infty}\;
+\frac{1}{M^2}\,
+\ln\!\left(\frac{\mathrm{Vol}_{d_M}\!\bigl(K_{M,\theta}(1/2)\bigr)}{\det\!\bigl(\Lambda_{M,\theta}^{\mathrm{bal}}\bigr)}\right)
+\;\ge\;
+c_{\mathrm{vol}}(\theta)
+\;>\; 0.
+\]
+
+\section{跨厂商审验要点与独立科学价值}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{为什么不是单纯“体大即有整点”}：经红蓝双方严格审验（\texttt{OBJ-403}），\texttt{CONJ-602} 与“直接证明 $\gamma \notin \mathbb{Q}$”严格解耦（故仅赋 $V_4=1$）；即便在全支撑 $\theta=0$ 满足 $\mathrm{Vol} \gg \det(\Lambda)$，仍已被 $y=e_1$ 证明为薄饼平坦（\texttt{THM-M40-6}）。
+  \item \textbf{双向信息价值}：若 \texttt{CONJ-602} 成立，则排除无对数锥盖在 $d_M$ 维空间中发生“体积塌缩”，证明除被移位切去的低指标薄方向外，主体几何尺度稳定在 $\exp(\Theta(M))$ 级；若 \texttt{CONJ-602} 被反证（即切片对数体积退化为 $o(M^2)$ 甚至负值），则意味着在 $\mathfrak{m}^2$ 无对数切片内存在远比 $e_1$ 更深的高余维几何挤压，直接指导放弃连续体积-平坦路线、转向纯代数/模形式构造。
+\end{itemize}
+
+\end{document}

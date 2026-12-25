@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-911：第 10 领域一维正双曲纤维实 S 解耦与无约束整数 D 猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-911} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\sffamily\color{navy}}{\thesection.}{0.5em}{}[\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\sffamily\color{navy} 猜想 \texttt{CONJ-911}}\\[6pt]
+  {\large\sffamily\color{teal} 第 10 领域一维正双曲纤维实 $S$ 解耦与无约束整数 $D$ 猜想}\\[6pt]
+  {\small\color{slate} 归档学科：纯数学 $\cdot$ 数论与丢番图逼近 \quad\textbar\quad 版本：\texttt{Sprint \#45 / Zone B / 9/12 (Condorcet \#1)}}
+\end{center}
+
+\vspace{4pt}
+\noindent
+\begin{tabular}{@{}>{\bfseries\sffamily\color{navy}}p{3.6cm}p{12.4cm}@{}}
+  \toprule
+  目标问题 & 欧拉--马歇罗尼常数 $\gamma \notin \mathbb{Q}$ 的非循环直接证明桥梁（Module 3） \\
+  来源与演化 & Sprint \#45 深入解剖第 10 领域二维 \texttt{CONJ-910} 时发现\textbf{双曲纤维商空间与实-$S$ 解耦定理}（\texttt{THM-M45-1}）及\textbf{Abel 合数基 / Riesz 对偶测度定理}（\texttt{THM-M45-4}），将二维约束整数格彻底塌缩为一维无约束整数多项式 $D \in \mathbb{Z}^{M+1}$ 配合连续实辅助函数 $S \in \mathbb{R}[u]$（严格包摄 \texttt{CONJ-910}） \\
+  Aletheia 估值 & \texttt{SERIOUS\_CONJECTURE}（Zone B，诚实封顶 \texttt{9/12}：$V_1=2, V_2=2, V_3=1, V_4=2, V_5=1, V_6=1$，0 阻断异议） \\
+  跨厂商辩论定位 & 蓝队 \texttt{openai:gpt-6.2-astra}（Council \texttt{01a22308} / Prosecutor \texttt{01a2230c}）$\times$ 隔离红队 \texttt{google:gemini-4-neon}（\texttt{afd0bead}），\texttt{opus\_calls\_used = 0}，Condorcet 4--0 第 1 名 \\
+  诚实边界标注 & \texttt{machine\_verified = False}，\texttt{release\_eligible = False}，\texttt{final\_target\_proved = False}（Lean 4.29.1 \texttt{CLM-031} 仅认证 Sprint \#45 基础算术工具箱） \\
+  \bottomrule
+\end{tabular}
+
+\section{核心前置定理（已严格证明：\texttt{THM-M45-1} 与 \texttt{THM-M45-4}）}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{双曲纤维商定理（\texttt{THM-M45-1a}）}：沿双曲线 $xy = u$（$x = u^s, y = u^{1-s}$）取纤维平均，任意偏次数 $\le (M,M)$ 的对称二元多项式 $P(x,y) = \sum c_{ij} x^i y^j$ 精确投影为
+  \[
+    \bar{P}(u) \;:=\; \int_0^1 P(u^s, u^{1-s})\,ds \;=\; D(u) + \frac{S(u)}{\ln u},
+    \qquad
+    D(u) = \sum_{i=0}^M c_{ii} u^i,\quad S(u) = \sum_{j=0}^M \sigma_j u^j,\quad \sigma_j = \sum_{i \ne j}\frac{c_{ij}+c_{ji}}{j-i}.
+  \]
+  映射 $\Phi_M(P) = (D, S)$ 的精确核为 $\mathcal{T}_M := \bigl\{(x\partial_x - y\partial_y)((1-x)(1-y)A) : A \in \mathrm{Alt}_{M-1}\bigr\}$，维数恒为 $\frac{M(M-1)}{2}$（$M=1\dots 10$ 精确有理验证），由此把 $\Theta(M^2)$ 维二维空间无损压为 $2M+1$ 维一维对 $(D, S)$。
+  \item \textbf{实-$S$ 解耦定理（\texttt{THM-M45-1b}）}：对\textbf{任意}整系数多项式 $D(u) = \sum_{i=0}^M d_i u^i \in \mathbb{Z}[u]$（\textbf{不加任何素数对数整数方程}，完全自由地生活在单位余体积立方格 $\mathbb{Z}^{M+1}$ 中）与\textbf{任意实系数}多项式 $S(u) = \sum_{j=0}^M \sigma_j u^j \in \mathbb{R}[u]$（\textbf{零整性要求}），只要满足 $S(1)=0$、$S'(1)=-D(1)$ 且 $\sum_{j=2}^M \sigma_j v_p(j!) = 0$（$\forall p \le M$），则被积函数延拓至 $C([0,1])$ 且精确成立
+  \[
+    \mathcal{I}(D, S) \;:=\; \int_0^1 \frac{D(u) + S(u)/\ln u}{1 - u}\,du \;=\; D(1)\,\gamma \;-\; \sum_{i=0}^M d_i H_i \;\in\; \mathbb{Z}\gamma + L_M^{-1}\mathbb{Z}
+  \]
+  （$M=5$ 取无理数 $\sigma_4 = \sqrt{2}$ 的 80 位无相消数值积分验证残差为 $6.70\times 10^{-79}$）。
+  \item \textbf{Abel 合数基与 Riesz--Hahn--Banach 对偶测度刻画（\texttt{THM-M45-4}）}：令 $S(u) = (1-u)\tilde{T}(u)$，则全部 $\pi(M)$ 条素数方程等价于 $\tilde{T}(u) = D(1) + \sum_{4 \le k \le M\text{ 合数}} \beta_k E_k(u)$，其中
+  \[
+    E_k(u) \;:=\; (u^{k-1} - 1) \;-\; \sum_{p \mid k} v_p(k)\,(u^{p-1} - 1)
+  \]
+  构成 $\mathcal{S}_M(0)$ 的稀疏显式整数基（维数 $M - 1 - \pi(M)$，$M=4\dots 20$ 全过），并且对一切大素数 $p \in (M/2, M]$ 恒有 $t_p = 0$。进一步，记正双曲纤维锥为 $\mathcal{F}_M^+ := \{(D, S) : S \in \mathcal{S}_M(D(1)),\; D(u) + S(u)/\ln u \ge 0\ \forall u \in (0,1)\}$，$\mathcal{C}_M^+ := \mathrm{proj}_D(\mathcal{F}_M^+)$，则 $D \in \mathcal{C}_M^+$ 当且仅当对一切满足\textbf{完全加性 $\mu$-对数条件} $L_\mu(k) = \sum_{p\mid k} v_p(k) L_\mu(p)$（$L_\mu(k) := \int_0^1 \frac{1-u^{k-1}}{-\ln u}\,d\mu$）的非负 Borel 测度 $\mu \in \mathcal{M}_M^+$ 均有 $I_\mu(D) := D(1)\gamma_\mu - \sum d_i H_i(\mu) \ge 0$。
+\end{enumerate}
+
+\section{猜想 \texttt{CONJ-911} 的精确数学表述}
+
+\noindent\textbf{猜想 \texttt{CONJ-911}（第 10 领域一维正双曲纤维实 $S$ 解耦与无约束整数 $D$ 猜想）}：
+存在无界正整数序列 $\{M_k\}_{k \ge 1}$、相应的非零整系数一元多项式 $D_{M_k}(u) = \sum_{i=0}^{M_k} d_i u^i \in \mathbb{Z}[u]$ 以及实系数辅助多项式 $S_{M_k}(u) = (1-u)\bigl(D_{M_k}(1) + \sum_{4 \le r \le M_k\text{ 合数}} \beta_r E_r(u)\bigr) \in \mathbb{R}[u]$，同时满足：
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{一维正双曲纤维非负性}：对一切 $u \in (0, 1)$ 恒有 $D_{M_k}(u) + \frac{S_{M_k}(u)}{\ln u} \ge 0$（等价于单侧 Stieltjes--Markov 不等式 $\tilde{T}_{M_k}(u) \le D_{M_k}(u)\frac{-\ln u}{1-u}$）；
+  \item \textbf{超临界全谱清分母衰减}：
+  \[
+    \lim_{k \to \infty} L_{M_k}\,\int_0^1 \frac{D_{M_k}(u) + S_{M_k}(u)/\ln u}{1 - u}\,du \;=\; 0.
+  \]
+\end{enumerate}
+
+\section{双向信息增益、逻辑包摄与诚实未解障碍}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{严格包摄 \texttt{CONJ-910}}：$\Phi_M(\texttt{CONJ-910}) \subsetneq \texttt{CONJ-911}$（分离见证 $D=1, S=1-u$ 给出 $\mathcal{I}=\gamma > 0$ 而 $D(0)=1 \ne 0$），且把二维 \texttt{CONJ-910} 必须承担的 $\pi(M)$ 条整数素数方程从整数未知数中彻底清除。
+  \item \textbf{若为真}：因 $\ln u$ 超越于 $\mathbb{R}[u]$，非零 $(D, S) \in \mathcal{F}_M^+$ 必有 $\mathcal{I}(D, S) > 0$（无条件排除平凡核 $\Gamma_M \cap \mathcal{C}_M^+ = \{0\}$），结合 \texttt{THM-M45-1} 与 Lean 4.29.1 纯核心定理 \texttt{CLM-031(ii)} \textbf{无条件、非循环地直接推出 $\gamma \notin \mathbb{Q}$}。
+  \item \textbf{若为假}：给出显式 Riesz 对偶测度障碍 $\mu_M^* \in \mathcal{M}_M^+$ 或整数高度下界 $h(D_M) \ge \mu_+^{\mathrm{real}}(M) - 1$，一次性同时封死全部一维正纤维与全部二维正 Sondow--Gram / Bernstein 构造（\texttt{CONJ-910}）。
+  \item \textbf{已冻结见证与诚实限权（\texttt{9/12}）}：180 位 0-对称 $M_{\mathrm{eff}}$ 几何均值速率已达 $1.54225 \to 3\ln 2$（虽被余维 2 核 $\Gamma_M$ 吸收，\texttt{THM-M45-3}）；$M=30$ 二维 Bernstein 投影在 $\mathcal{F}_{30}^+$ 内认证实衰减率 $1.9666$（对 $\|D\|_\infty$）/ $2.0134$（对 $|D(1)|$）；$M=2$ 解析对偶极值 $\mu^*=\delta_{1/2}$ 给出 $\gamma - (2 - 1/\ln 2) = 0.0199107$（60 位零误差）。但\textbf{尚未构造出任何满足 $0 < L_M \mathcal{I}(D_M, S_M) < 1$ 的超临界整数多项式 $D_M \in \mathbb{Z}[u]$}，且黑箱体积论证仍受平面格宽度障碍制约，故依蓝红双方共识严格封顶在 \texttt{9/12}（$V_3=1, V_5=1$），待 Sprint \#46 开展高精度 Remez 对偶测度剖析与对数均值有理包络整数搜索。
+\end{itemize}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnborder,boxrule=0.8pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+\small\textbf{诚实边界声明}：本文档归档的是通过 Sprint \#45 跨厂商 Stage 2b 辩论与密码学审计的\textbf{开放猜想}（\texttt{Zone B, 9/12}），绝不构成 $\gamma \notin \mathbb{Q}$ 的证明或发布许可。当前全局状态仍为 \texttt{final\_target\_proved = False}、\texttt{machine\_verified = False}、\texttt{release\_eligible = False}。
+\end{tcolorbox}
+
+\end{document}

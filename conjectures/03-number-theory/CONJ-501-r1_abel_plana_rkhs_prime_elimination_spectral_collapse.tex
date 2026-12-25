@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\xeCJKsetup{CJKmath=true}
+
+\definecolor{navy}{HTML}{16324F}
+\definecolor{teal}{HTML}{0B6E75}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{warnbg}{HTML}{FFF8EB}
+\definecolor{warnborder}{HTML}{C07A1C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={猜想 CONJ-501-r1：Abel-Plana L2 RKHS 全素数消去谱塌缩精确 Theta(pi(M)/M) 速率猜想},
+  pdfauthor={Aletheia 欧拉常数无理性研究项目}
+]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}猜想 \texttt{CONJ-501-r1} \textbar\ 完整中文描述}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}2026-11-28}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}状态：开放猜想（未证明）\quad\textbullet\quad \texttt{machine\_verified=False} \quad\textbullet\quad \texttt{release\_eligible=False}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}第 \thepage\ 页 / 共 \pageref*{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\renewcommand{\thesection}{\chinese{section}、}
+\makeatletter
+\def\chinese#1{\expandafter\@chinese\csname c@#1\endcsname}
+\def\@chinese#1{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\makeatother
+
+\newtcolorbox{statusbox}{
+  colback=warnbg, colframe=warnborder, boxrule=0.7pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{navy} 猜想 \texttt{CONJ-501-r1}}\\[6pt]
+  {\Large\sffamily\bfseries\color{teal} Abel--Plana $L^2$ RKHS 全素数消去谱塌缩的精确 $\Theta(\pi(M)/M)$ 速率猜想}\\[6pt]
+  {\small\color{slate} Aletheia 欧拉常数 $\gamma$ 无理性项目（Sprint \#39，定量深化 \texttt{CONJ-401-r1}）\quad\textbar\quad 发现包：\texttt{euler\_gamma\_m3\_sprint39\_20261128.json}}
+\end{center}
+
+\begin{statusbox}
+\textbf{研究状态与诚实边界：}
+本猜想为经跨厂商对抗辩论与 260 位高精度条件数审计通过的 \textbf{Zone B \texttt{SERIOUS\_CONJECTURE}}（总分 \textbf{9/12}：$V_1=1, V_2=2, V_3=2, V_4=1, V_5=2, V_6=1$，0 项阻断异议，Condorcet 循环赛第 2 名）。
+\textbf{明确声明}：\texttt{machine\_verified = False}，\texttt{release\_eligible = False}，\texttt{final\_target\_proved = False}；仅刻画实子空间 $V_M$ 的 $L^2$ RKHS 谱塌缩速率，不含定号非零认证。
+\end{statusbox}
+
+\section{发现背景与拉卡托斯自我证伪（\texttt{THM-M39-5}）}
+
+在 Sprint \#38 发现无对数 Abel--Plana $L^2$ 能量对偶表示 $\eta_{\mathrm{lf}}(M)=\frac{1}{2M}\ln\bigl(\min_{f\in\mathcal{A}_M}\|1-f\|_{G_M^{-1}}^2\bigr)$ 并提出饱和猜想 \texttt{CONJ-401-r1} 后，Sprint \#39 在 \textbf{260 位十进制精度}（积分误差 $<10^{-200}$，保留 $94$--$238$ 位安全有效数字）下对 $M=12..60$ 进行了完整条件数与有符号权恒等式审计：
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{精确有符号权恒等式（\texttt{THM-M39-5a}）}：令 $S = V_M G_M^{-1} V_M^\top$、$\ell_p = \ln p$、$\lambda^* = S^{-1}b$、$\lambda_{1\text{-log}} = (\ell^\top b)/(\ell^\top S \ell)$，则精确成立 $\lambda_{1\text{-log}} = \sum_{p\le M} w_p (\lambda^*_p/\ln p)$（$\sum w_p = 1$）。在 $M=60$ 处，跨全部 17 个素数的极差低至 $\mathrm{spread}(60) = 2.057\times 10^{-14}$，而权向量 $L^1$ 范数高达 $\|w\|_1 = 2.370\times 10^{23}$，条件数 $\operatorname{cond}(S) = 1.750\times 10^{81}$，恒等式误差仅为 $7.02\times 10^{-94}$。
+  \item \textbf{随机高斯分割对照实验（\texttt{THM-M39-5b}，拉卡托斯自我证伪）}：将素数赋值矩阵 $W_{\mathrm{prime}}$ 替换为将光滑向量 $(\ln m)$ 随机零和分割为 $\pi(M)$ 行的完全非算术矩阵 $W_{\mathrm{rand}}$ 后，在 120 位精度下复现出几乎一致的容量塌缩与乘子锁定（$M=24$：$\eta_{\mathrm{lf}}=1.4742$ vs.\ $\eta_{\mathrm{rand}}=1.4921$；$M=30$：$\eta_{\mathrm{lf}}=1.6398$ vs.\ $\eta_{\mathrm{rand}}=1.6158$，$\mathrm{spread}=2.08\times 10^{-8}$ vs.\ $1.67\times 10^{-7}$）。由此\textbf{严格证伪}了初稿中的“素数共振超对消”与“常数阶 $O(1)$ 持久落差”假说，揭示其本质为 $G_M^{-1}$ 指数级谱刚度下的通用线性代数投影塌缩。
+\end{enumerate}
+
+\section{精确数学陈述（原子开放猜想 \texttt{CONJ-501-r1}）}
+
+设 $G_M$ 为 $M\times M$ 正定 Abel--Plana Gram 矩阵，其矩阵元为
+\[
+(G_M)_{a,b} = \frac{1}{4ab} + \frac{1}{12}\int_0^\infty \frac{1}{(a^2+y^2)(b^2+y^2)}\,\frac{2y\,dy}{e^{2\pi y}-1},
+\qquad 1 \le a,b \le M.
+\]
+记无约束容量 $\eta_{\mathrm{free}}(M) := \frac{1}{2M}\ln(\mathbf{1}^\top G_M^{-1}\mathbf{1}) \to 2\ln(2+\sqrt{3}) \approx 2.63391579$，以及全素数无对数子空间 $V_M = \ker_{\mathbb{R}}([v_p(m)]_{p\le M,\,1\le m\le M})$ 上的容量 $\eta_{\mathrm{lf}}(M) := \frac{1}{2M}\ln\bigl(\mathbf{1}^\top (G_M|_{V_M})^{-1}\mathbf{1}\bigr)$。
+
+\medskip
+\noindent\textbf{猜想 \texttt{CONJ-501-r1}：}
+确定性全素数赋值消去在 Abel--Plana $L^2$ RKHS 中不引起 $O(1)$ 渐近容量损失，并精确服从一阶余维谱塌缩速率：
+\[
+\eta_{\mathrm{free}}(M) - \eta_{\mathrm{lf}}(M) \;=\; \Theta\!\left(\frac{\pi(M)}{M}\right) \;=\; \Theta\!\left(\frac{1}{\ln M}\right)
+\qquad (M \to \infty),
+\]
+从而特别有 $\lim_{M\to\infty}\bigl(\eta_{1\text{-log}}(M)-\eta_{\mathrm{lf}}(M)\bigr)=0$ 且 $\lim_{M\to\infty}\eta_{\mathrm{lf}}(M) = 2\ln(2+\sqrt{3})$。
+
+\section{数值锚定与辩论诚实降级}
+
+在 260 位认证数据 $M=12,18,24,30,36,48,60$ 上，比值 $\bigl(\eta_{\mathrm{free}}(M)-\eta_{\mathrm{lf}}(M)\bigr)/(\pi(M)/M)$ 稳定于 $3.27 \to 2.74$（接近 $2\ln(2+\sqrt{3}) \approx 2.634$）。尽管随机对照实验揭示了机制的线性代数普遍性（因而诚实将 $V_1$ 降为 1），但要对\textbf{确定性算术矩阵 $V_M$}严格证明其与 $G_M^{-1}$ Saff--Totik 极值模态之间的谱非相干性，仍远非朴素 Cauchy--Schwarz（已验证在 $M=24,30$ 失败）或随机矩阵集中所能直接覆盖。
+
+\end{document}
